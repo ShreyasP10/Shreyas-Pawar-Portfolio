@@ -1,0 +1,203 @@
+/* ── Tokens ─────────────────────────────────────────────────────────────── */
+
+/* One palette, written once. Every colour is a `light-dark()` pair, so the
+   system theme and a manually picked one can never drift apart: the theme
+   toggle only changes `color-scheme`, and the browser picks the side. */
+:root {
+  color-scheme: light dark;
+
+  --font-sans: var(--font-manrope-latin), 'Manrope Variable', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', monospace;
+  /* Headings: a serif with some warmth, against the sans of the text. */
+  --font-display: var(--font-fraunces-latin), 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+
+  /* Type scale — nothing that is meant to be read goes below 12px. */
+  --fs-xs: 12px;
+  --fs-sm: 13.5px;
+  --fs-base: 15px;
+  --fs-md: 16.5px;
+  --fs-lg: 19px;
+  --fs-xl: 24px;
+  --fs-2xl: clamp(26px, 2.6vw, 32px);
+  --fs-display: clamp(30px, 4.2vw, 44px);
+
+  /* Spacing steps; layouts pick from these rather than inventing values. */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+
+  --radius-lg: 12px;
+  --radius: 10px;
+  --radius-sm: 7px;
+  --shell-max: 1160px;
+  --gutter: 24px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Overshoots and settles back — kept small so controls feel pressed
+     rather than bouncy. */
+  --spring: cubic-bezier(0.34, 1.3, 0.64, 1);
+
+  /* Warm paper in the light theme, neutral graphite in the dark one — no
+     blue tint in the greys. The one accent is the blue of the QLink mark,
+     deepened in light mode to stay readable on white. */
+  --bg: light-dark(#f6f5f1, #0e0f11);
+  --bg-panel: light-dark(#ffffff, #16181b);
+  --bg-inset: light-dark(#f0eee9, #1c1e22);
+  --bg-hover: light-dark(#e9e6df, #222428);
+  --border: light-dark(#e2dfd7, #26282d);
+  --border-strong: light-dark(#cbc6bb, #383b42);
+  --text: light-dark(#17181c, #ececec);
+  --text-muted: light-dark(#4c4f57, #a5a8af);
+  --text-faint: light-dark(#66696f, #878a91);
+  /* Rust red: 5.7:1 on the light page, 7:1+ on the dark one. */
+  --accent: light-dark(#a83f12, #ec8a5c);
+  --accent-2: light-dark(#8f3510, #f0a07a);
+  --accent-soft: light-dark(#f6e8e0, #2a1b14);
+  --accent-text: light-dark(#ffffff, #0e0f11);
+  /* The primary action is ink, not a second blue: one strong button style,
+     with the accent left to links, selection and active states. */
+  --ink: light-dark(#17181c, #ececec);
+  --ink-hover: light-dark(#2c2e34, #ffffff);
+  --ink-text: light-dark(#ffffff, #0e0f11);
+  --request: var(--ink);
+  --request-hover: var(--ink-hover);
+  --request-soft: var(--accent-soft);
+  --request-text: var(--ink-text);
+  --success: light-dark(#2b7a4b, #5cc28e);
+  --star: light-dark(#b0761b, #e0a84a);
+  --warn: light-dark(#9a5800, #e0a84a);
+  --grid-line: light-dark(rgba(14, 20, 34, 0.045), rgba(160, 175, 255, 0.05));
+  --shadow-color: light-dark(rgba(23, 24, 28, 0.06), rgba(0, 0, 0, 0.4));
+  --shadow-color-strong: light-dark(rgba(23, 24, 28, 0.14), rgba(0, 0, 0, 0.6));
+  /* Edges do the separating; shadows only for what floats (menus, dialogs). */
+  --shadow-sm: 0 0 0 transparent;
+  --shadow-md: 0 2px 10px var(--shadow-color);
+  --shadow-lg: 0 2px 6px var(--shadow-color), 0 24px 64px var(--shadow-color-strong);
+  --scrim: light-dark(rgba(23, 24, 28, 0.4), rgba(0, 0, 0, 0.66));
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  /* Nothing on this page is meant to scroll sideways — this is a backstop so a
+     stray overflow never turns into a horizontally pannable page. */
+  overflow-x: hidden;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Quiet atmosphere behind everything: two soft accent glows falling in from
+   the top plus a fine grid that fades out. Fixed and non-interactive, so it
+   costs nothing while scrolling. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(1100px 520px at 16% -12%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 62%),
+    radial-gradient(900px 460px at 86% -14%, color-mix(in srgb, var(--accent-2) 7%, transparent), transparent 62%);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: 440px;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, #000 20%, transparent);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: 'zero' 1;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

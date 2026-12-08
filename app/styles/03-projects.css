@@ -1,0 +1,478 @@
+/* ── Toolbar ────────────────────────────────────────────────────────────── */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.search {
+  position: relative;
+  flex: 1 1 240px;
+  min-width: 200px;
+}
+
+.search input {
+  width: 100%;
+  height: 36px;
+  padding: 0 32px 0 34px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+.search input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.search input::placeholder {
+  color: var(--text-faint);
+}
+
+.search__icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-faint);
+  pointer-events: none;
+  display: flex;
+}
+
+.search__clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  padding: 4px;
+  color: var(--text-faint);
+  cursor: pointer;
+  line-height: 0;
+  border-radius: 4px;
+}
+
+.search__clear:hover {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+
+.select {
+  height: 36px;
+  padding: 0 30px 0 10px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  appearance: none;
+  font-size: 14px;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 15px) 16px, calc(100% - 11px) 16px;
+  background-size: 4px 4px, 4px 4px;
+  background-repeat: no-repeat;
+  color: var(--text-muted);
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.select:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.chip {
+  height: 28px;
+  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.22s var(--spring), box-shadow 0.15s;
+}
+
+.chip:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.chip:active {
+  transform: translateY(0) scale(0.95);
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.chip__n {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.65;
+}
+
+/* ── Project grid ───────────────────────────────────────────────────────── */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 10px;
+}
+
+/* One card shape for the grid and the overview gallery. Four fixed rows —
+   head, description, tags, foot — so a row of cards lines up on every band
+   instead of only on the outer edges. */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px 16px 13px;
+  text-align: left;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.24s var(--spring), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
+  /* Cards fade in with a slight stagger; --i is set per card from JS. */
+  animation: card-in 0.4s var(--ease) both;
+  animation-delay: min(calc(var(--i, 0) * 30ms), 300ms);
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  box-shadow: var(--shadow-md), 0 10px 30px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.card:active {
+  transform: translateY(-1px) scale(0.985);
+}
+
+/* A hairline along the top edge instead of the old notched badge — it marks
+   the card without pushing anything out of alignment. */
+.card--featured {
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
+}
+
+.card--featured::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.card__head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+/* Only projects that actually have artwork carry one, so the row has to look
+   right with and without it. */
+.card__icon {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  border-radius: 7px;
+  object-fit: contain;
+  background: var(--bg-inset);
+}
+
+.card__icon--language {
+  display: grid;
+  place-items: center;
+}
+
+.card__icon--language .language-logo {
+  width: 18px;
+  height: 18px;
+}
+
+.card__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card__flag {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.card__flag--private { color: var(--request); background: var(--request-soft); }
+.card__flag--research { color: #8a5a00; background: color-mix(in srgb, var(--star) 14%, var(--bg-panel)); }
+.card__flag--preview { color: var(--accent); background: var(--accent-soft); }
+.card__flag--archived { color: var(--text-faint); background: var(--bg-inset); }
+
+/* Two lines, always — reserved even when the repo has no description, so the
+   tags and the foot start at the same height on every card. */
+.card__desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  height: calc(2 * 1.5em);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tagrow--card {
+  min-height: 19px;
+}
+
+.card__foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 12.5px;
+  color: var(--text-faint);
+}
+
+.card__stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.card__stat svg {
+  width: 13px;
+  height: 13px;
+}
+
+.card__stat:first-child svg {
+  color: var(--star);
+}
+
+.card__when {
+  margin-left: auto;
+  padding-left: 6px;
+  white-space: nowrap;
+}
+
+/* The arrow only takes up room once the card is hovered, so the foot reads as
+   metadata rather than as a control. */
+.card__go {
+  flex: 0 0 auto;
+  display: inline-flex;
+  width: 0;
+  opacity: 0;
+  color: var(--accent);
+  transition: width 0.2s var(--ease), opacity 0.2s var(--ease), margin 0.2s var(--ease);
+}
+
+.card:hover .card__go,
+.card:focus-visible .card__go {
+  width: 14px;
+  margin-left: 7px;
+  opacity: 1;
+}
+
+.lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 550;
+  color: var(--text-muted);
+}
+
+.lang__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: hsl(var(--hue) 62% 58%);
+  flex-shrink: 0;
+}
+
+.tagrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--bg-inset);
+  color: var(--text-muted);
+  border: 1px solid transparent;
+}
+
+.tag--more {
+  color: var(--text-faint);
+}
+
+.tag--language {
+  padding-left: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tag--language .language-logo {
+  width: 16px;
+  height: 16px;
+}
+
+.tag--language .tag__n {
+  margin-left: 0;
+}
+
+/* ── States ─────────────────────────────────────────────────────────────── */
+
+.skeleton {
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, var(--bg-inset) 25%, var(--bg-hover) 50%, var(--bg-inset) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.card--skeleton {
+  height: 152px;
+  cursor: default;
+  box-shadow: none;
+}
+
+.card--skeleton:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--border);
+}
+
+.empty {
+  padding: 56px 20px;
+  text-align: center;
+  color: var(--text-muted);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+}
+
+.empty p {
+  margin: 0 0 14px;
+}
+
+.btn {
+  height: 34px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.22s var(--spring), box-shadow 0.15s;
+}
+
+.btn:hover {
+  background: var(--bg-hover);
+  text-decoration: none;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.965);
+}
+
+.btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.btn--primary:hover {
+  background: color-mix(in srgb, var(--accent) 88%, var(--text));
+  border-color: color-mix(in srgb, var(--accent) 88%, var(--text));
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.btn--request {
+  background: var(--request);
+  border-color: var(--request);
+  color: var(--request-text);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--request) 24%, transparent);
+}
+
+.btn--request:hover {
+  background: var(--request-hover);
+  border-color: var(--request-hover);
+  color: var(--request-text);
+  box-shadow: 0 5px 14px color-mix(in srgb, var(--request) 24%, transparent);
+}
+
+.btn--request svg {
+  stroke-width: 1.75;
+}
+
+.showall {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}

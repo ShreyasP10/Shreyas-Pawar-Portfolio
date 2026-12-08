@@ -1,138 +1,34 @@
-@import "tailwindcss";
-
-@theme inline {
-  --color-ink: #0a0a0a;
-  --color-panel: #151515;
-  --color-accent: #ffd700;
-  --color-accent-dim: #b8860b;
-  --color-muted: #9ca3af;
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-html {
-  scroll-behavior: smooth;
-  overflow-x: clip;
-}
-
-body {
-  overflow-x: clip;
-  background: var(--color-ink);
-  color: #e5e5e5;
-  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  -webkit-text-size-adjust: 100%;
-}
-
-::selection {
-  background: #ffd700;
-  color: #0a0a0a;
-}
-
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #0a0a0a;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #ffd700;
-  border-radius: 4px;
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee-track {
-  animation: marquee 30s linear infinite;
-}
-
-.marquee-track:hover {
-  animation-play-state: paused;
-}
-
-@keyframes caret-blink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes loader-slide {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(300%);
-  }
-}
-
-.animate-loader {
-  animation: loader-slide 1.1s ease-in-out infinite;
-}
-
-@keyframes panel-pop {
-  from {
-    opacity: 0;
-    transform: scale(0.94);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.animate-panel-pop {
-  animation: panel-pop 260ms ease-out;
-}
-
-.caret-blink {
-  animation: caret-blink 1s step-end infinite;
-}
-
-@utility neo-raised {
-  box-shadow: 4px 4px 10px #040404, -4px -4px 10px #151515;
-}
-
-@utility neo-pressed {
-  box-shadow: inset 4px 4px 10px #040404, inset -4px -4px 10px #151515;
-}
-
-@utility neo-inset {
-  box-shadow: inset 3px 3px 6px #040404, inset -3px -3px 6px #151515;
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  .marquee-track {
-    animation: none !important;
-  }
-}
+/*
+ * The site's styles, split into files in cascade order. Later files refine
+ * earlier ones (the design system, restraint, editorial and open-layout
+ * passes override the base rules on purpose), so the order of the imports
+ * below is part of the design: add new sections in a new file at the end,
+ * or at the end of the file whose area they belong to.
+ */
+@import './styles/00-tokens-base.css';
+@import './styles/01-shell.css';
+@import './styles/02-overview.css';
+@import './styles/03-projects.css';
+@import './styles/04-panel-search.css';
+@import './styles/05-stack-charts.css';
+@import './styles/06-about-contact-request.css';
+@import './styles/07-footer-motion.css';
+@import './styles/08-design-system.css';
+@import './styles/09-responsive.css';
+@import './styles/10-request-dialog.css';
+@import './styles/11-timeline.css';
+@import './styles/12-social-restraint-editorial.css';
+@import './styles/13-project-pages-layout.css';
+@import './styles/14-type-scale.css';
+@import './styles/15-timeline-posts.css';
+@import './styles/16-stack-dashboard.css';
+@import './styles/17-qlink.css';
+@import './styles/18-a11y-display-face.css';
+@import './styles/19-deepvision.css';
+@import './styles/20-repo-docs-tables-history.css';
+@import './styles/21-tags-new-heatmap-compare.css';
+@import './styles/22-print-contrast.css';
+@import './styles/23-review.css';
+@import './styles/24-qlink-contribute.css';
+@import './styles/25-request-compact.css';
+@import './styles/26-qlink-medical.css';

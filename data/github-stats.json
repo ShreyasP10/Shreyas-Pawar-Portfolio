@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-08",
+  "followers": 22,
+  "publicRepos": 44,
+  "ownRepos": 35,
+  "ownPublicRepos": 31,
+  "ownPrivateRepos": 4,
+  "ownStars": 117,
+  "forkedRepos": 13,
+  "languages": [
+    { "name": "Java", "repos": 10, "stars": 40 },
+    { "name": "Python", "repos": 7, "stars": 22 },
+    { "name": "TypeScript", "repos": 4, "stars": 16 },
+    { "name": "JavaScript", "repos": 3, "stars": 14 },
+    { "name": "Jupyter Notebook", "repos": 3, "stars": 7 },
+    { "name": "Kotlin", "repos": 2, "stars": 9 },
+    { "name": "CSS", "repos": 1, "stars": 5 },
+    { "name": "HTML", "repos": 1, "stars": 0 }
+  ]
+}

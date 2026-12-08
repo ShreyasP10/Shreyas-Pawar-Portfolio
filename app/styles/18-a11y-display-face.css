@@ -1,0 +1,158 @@
+/* ── Accessibility fixes (axe) ──────────────────────────────────────────── */
+
+/* Small counts read at full muted contrast, not faded. */
+.tab__count,
+.chip__n {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.chip[aria-pressed='true'] .chip__n {
+  color: inherit;
+}
+
+/* Links inside running text are underlined, not told apart by colour alone. */
+.now__more,
+.readme a,
+.post__p a,
+.prose a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.card__title {
+  display: block;
+}
+
+/* Project page: the latest release and its files. */
+.pp-release {
+  margin-bottom: 40px;
+}
+
+.pp-release__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--text-faint);
+}
+
+.pp-release__head a {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.pp-release__head a:hover {
+  color: var(--accent);
+}
+
+.pp-release__files {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.pp-release__files li {
+  border-bottom: 1px solid var(--border);
+}
+
+.pp-release__files a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 16px;
+  align-items: center;
+  padding: 10px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.pp-release__file {
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pp-release__size {
+  font-size: 13px;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.pp-release__get {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.pp-release__files a:hover .pp-release__file {
+  color: var(--accent);
+}
+
+.pp-release__none {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.pp-release__notes {
+  margin-top: 12px;
+}
+
+.pp-release__notes summary {
+  width: fit-content;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.pp-release__notes .readme {
+  margin-top: 12px;
+}
+
+/* ── Display face ───────────────────────────────────────────────────────── */
+
+/* Titles in Fraunces; text, labels and figures in tables stay in the sans. */
+h1,
+h2,
+h3,
+.brand__name,
+.hero__name,
+.pane__title,
+.band__title,
+.now__title,
+.tile__title,
+.card__title,
+.latest__title,
+.metric__v,
+.pp-head__title,
+.post__title,
+.tl-title,
+.tl-group__title,
+.qlp__feature-title,
+.prow__title,
+.profile__name,
+.channel__name,
+.panel__title,
+.footer__brand > span:first-of-type {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Small headings that act as labels keep the sans. */
+.section__title,
+.pp-label,
+.now__label,
+.help__label,
+.qlp__col-title {
+  font-family: var(--font-sans);
+  letter-spacing: -0.005em;
+}

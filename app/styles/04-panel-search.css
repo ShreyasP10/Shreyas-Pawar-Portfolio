@@ -1,0 +1,468 @@
+/* ── Detail panel ───────────────────────────────────────────────────────── */
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--scrim);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  animation: fade 0.25s ease-out;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.panel {
+  position: fixed;
+  z-index: 51;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(560px, 100vw);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-panel);
+  border-left: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  animation: slide 0.32s var(--ease-snap);
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(48px);
+    opacity: 0;
+  }
+}
+
+/* While the panel itself slides in, its content follows in a short cascade. */
+.panel__body > * {
+  animation: rise 0.4s var(--ease) both;
+}
+
+.panel__body > :nth-child(1) {
+  animation-delay: 0.08s;
+}
+
+.panel__body > :nth-child(2) {
+  animation-delay: 0.13s;
+}
+
+.panel__body > :nth-child(3) {
+  animation-delay: 0.18s;
+}
+
+.panel__body > :nth-child(4) {
+  animation-delay: 0.23s;
+}
+
+.panel__body > :nth-child(n + 5) {
+  animation-delay: 0.28s;
+}
+
+/* Invisible drag strip on the left edge; the line lights up on hover. */
+.panel__grip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -5px;
+  width: 12px;
+  z-index: 2;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.panel__grip::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 5px;
+  width: 2px;
+  border-radius: 2px;
+  background: transparent;
+  transition: background 0.15s;
+}
+
+.panel__grip:hover::after,
+.panel__grip:focus-visible::after,
+.panel__grip[data-dragging='true']::after {
+  background: var(--accent);
+}
+
+.panel--dragging {
+  user-select: none;
+}
+
+.panel--dragging .panel__body {
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .panel {
+    top: 44px;
+    width: 100vw !important;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  .panel__grip {
+    display: none;
+  }
+
+  @keyframes slide {
+    from {
+      transform: translateY(48px);
+      opacity: 0;
+    }
+  }
+}
+
+.panel__head {
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.panel__icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  border-radius: 9px;
+  object-fit: contain;
+  background: var(--bg-inset);
+}
+
+.panel__title {
+  margin: 0 0 3px;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.panel__sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Step to the project before or after this one without going back first. */
+.panel__step {
+  flex: 0 0 auto;
+  display: inline-flex;
+  gap: 4px;
+}
+
+.panel__step .iconbtn {
+  padding: 0 6px;
+  min-width: 28px;
+}
+
+.panel__body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 16px 26px;
+}
+
+.panel__section {
+  margin-bottom: 16px;
+}
+
+.panel__label {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+.stat {
+  padding: 8px 11px;
+  background: var(--bg-inset);
+  border-radius: var(--radius-sm);
+}
+
+.stat__v {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.stat__k {
+  font-size: 11px;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* GitHub-rendered README, scoped so it cannot leak app styles. */
+.readme {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.readme :is(h1, h2, h3, h4) {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  margin: 20px 0 8px;
+  letter-spacing: -0.01em;
+}
+
+.readme h1 {
+  font-size: 17px;
+}
+
+.readme p {
+  margin: 0 0 12px;
+}
+
+.readme :is(ul, ol) {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+.readme li {
+  margin-bottom: 4px;
+}
+
+.readme code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 1px 5px;
+  background: var(--bg-inset);
+  border-radius: 4px;
+}
+
+.readme pre {
+  padding: 12px;
+  background: var(--bg-inset);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  margin: 0 0 12px;
+}
+
+.readme pre code {
+  padding: 0;
+  background: none;
+}
+
+.readme img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Images are held back until the visitor opts in; until then they must not
+   show a broken-image glyph or take up layout space. */
+.readme--noimg img[data-src] {
+  display: none;
+}
+
+.readme table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+  display: block;
+  overflow-x: auto;
+}
+
+.readme :is(th, td) {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  text-align: left;
+  font-size: 13px;
+}
+
+.readme th {
+  background: var(--bg-inset);
+  color: var(--text);
+}
+
+.readme blockquote {
+  margin: 0 0 12px;
+  padding-left: 12px;
+  border-left: 3px solid var(--border-strong);
+  color: var(--text-faint);
+}
+
+.readme hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 18px 0;
+}
+
+/* ── Topbar search ──────────────────────────────────────────────────────── */
+
+/* A button that expands into an inline input sliding out to the left, with
+   results in a dropdown anchored below — replaces the old modal palette. */
+.tsearch {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.tsearch__input {
+  width: 0;
+  height: 32px;
+  padding: 0;
+  margin-right: 0;
+  opacity: 0;
+  background: var(--bg-panel);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  transition: width 0.3s var(--ease-snap), opacity 0.2s, padding 0.3s var(--ease-snap),
+    margin 0.3s var(--ease-snap), border-color 0.15s, box-shadow 0.15s;
+}
+
+.tsearch--open .tsearch__input {
+  width: min(340px, calc(100vw - 220px));
+  padding: 0 11px;
+  margin-right: 6px;
+  opacity: 1;
+  border-color: var(--border-strong);
+}
+
+.tsearch__input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.tsearch__input::placeholder {
+  color: var(--text-faint);
+}
+
+.tsearch--open .tsearch__toggle {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.tsearch__drop {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(440px, calc(100vw - 28px));
+  max-height: min(480px, 70vh);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: drop-in 0.22s var(--ease-snap);
+}
+
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
+.palette__list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.palette__group {
+  padding: 8px 10px 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.palette__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  background: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.1s;
+}
+
+.palette__item[data-active='true'] {
+  background: var(--bg-hover);
+}
+
+/* Name stays on one line; the description truncates after it. */
+.palette__item > span:first-child {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+}
+
+.palette__item-name {
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.palette__item-desc {
+  font-size: 12px;
+  color: var(--text-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.palette__item-meta {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.palette__empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--text-faint);
+  font-size: 14px;
+}
+
+.palette__foot {
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 14px;
+  font-size: 11px;
+  color: var(--text-faint);
+  background: var(--bg-inset);
+}

@@ -1,0 +1,254 @@
+/* ── Year in review ─────────────────────────────────────────────────────── */
+
+.rv {
+  max-width: 820px;
+  margin: 0 auto;
+  padding-top: 24px;
+}
+
+.rv__head .pp-actions {
+  margin-top: 20px;
+}
+
+.rv__figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0;
+  margin: 32px 0 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+  overflow: hidden;
+}
+
+.rv__figure {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 18px;
+  /* A hairline between cells without knowing how many fit a row. */
+  box-shadow: 1px 0 0 var(--border), 0 1px 0 var(--border);
+}
+
+.rv__figure dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.rv__figure dt {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.rv__section {
+  margin-top: 44px;
+}
+
+.rv__section > .pp-label {
+  margin: 0 0 14px;
+}
+
+/* Posts per month: twelve columns, the busiest one full height. */
+.rv__months {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rv__month {
+  display: grid;
+  grid-template-rows: 18px 120px auto;
+  justify-items: center;
+  align-items: end;
+  gap: 4px;
+  min-width: 0;
+}
+
+.rv__month-n {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.rv__month-bar {
+  width: 100%;
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  background: var(--accent);
+}
+
+.rv__month[data-empty] .rv__month-bar {
+  background: var(--border-strong);
+}
+
+.rv__month-k {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Projects by number of posts. */
+.rv__ranks {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rv__ranks li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 96px;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.rv__ranks a,
+.rv__started a,
+.rv__posts a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+
+.rv__ranks a:hover,
+.rv__started a:hover,
+.rv__posts a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.rv__ranks li > :first-child {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.rv__rank-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bg-inset);
+  overflow: hidden;
+}
+
+.rv__rank-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.rv__rank-n {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.rv__started {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 6px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rv__started li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.rv__started time,
+.rv__posts time {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.rv__group {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 8px 24px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+
+.rv__group-k {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.rv__posts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rv__posts li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+
+.rv__posts time {
+  text-align: right;
+}
+
+.rv__posts svg {
+  width: 12px;
+  height: 12px;
+  margin-left: 6px;
+  vertical-align: -1px;
+  color: var(--text-faint);
+}
+
+@media (max-width: 640px) {
+  .rv__months {
+    gap: 3px;
+  }
+
+  .rv__month {
+    grid-template-rows: 18px 90px auto;
+  }
+
+  /* Twelve three-letter names do not fit a phone: the first letter does. */
+  .rv__month-k {
+    width: 1ch;
+    overflow: hidden;
+  }
+
+  .rv__ranks li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .rv__rank-bar {
+    display: none;
+  }
+
+  .rv__group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

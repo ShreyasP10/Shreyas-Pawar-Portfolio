@@ -1,0 +1,1036 @@
+/* ── Timeline tab ───────────────────────────────────────────────────────── */
+
+/* One rail down the left with a node per entry: a tick when done, a pulse
+   while in progress, a dashed ring while planned. The card beside it places
+   its pictures by named grid areas, so every layout collapses to the same
+   picture-then-text order on a phone without extra markup. */
+
+.tl-group {
+  margin-top: 32px;
+}
+
+.tl-group__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  font-size: var(--fs-lg);
+  font-weight: 740;
+  letter-spacing: -0.02em;
+}
+
+.tl-dot {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.tl-dot--done {
+  background: var(--success);
+}
+
+.tl-dot--now {
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.tl-dot--planned {
+  border: 1.5px dashed var(--text-faint);
+}
+
+.tl-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-entry {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 18px;
+}
+
+.tl-rail {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.tl-rail::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--border);
+}
+
+.tl-group--planned .tl-rail::before {
+  background: repeating-linear-gradient(to bottom, var(--border-strong) 0 5px, transparent 5px 10px);
+}
+
+.tl-entry:first-child .tl-rail::before {
+  top: 8px;
+}
+
+.tl-entry:last-child .tl-rail::before {
+  bottom: auto;
+  height: 12px;
+}
+
+.tl-node {
+  position: relative;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.tl-node--done {
+  background: var(--success);
+  color: light-dark(#fff, #0b0e14);
+}
+
+.tl-node--done svg {
+  width: 11px;
+  height: 11px;
+  stroke-width: 2.4;
+}
+
+.tl-node--now {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.tl-node--now::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  animation: tl-pulse 2.2s var(--ease) infinite;
+}
+
+@keyframes tl-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.tl-node--planned {
+  border: 2px dashed var(--text-faint);
+}
+
+.tl-main {
+  min-width: 0;
+  padding-bottom: 32px;
+}
+
+.tl-when {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 22px;
+  color: var(--text-faint);
+}
+
+.tl-entry--now .tl-when {
+  color: var(--accent);
+}
+
+/* Cards and their layouts */
+
+.tl-card {
+  display: grid;
+  grid-template-areas: 'body';
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.tl-entry--now .tl-card {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+}
+
+.tl-entry--planned .tl-card {
+  border-style: dashed;
+  border-color: var(--border-strong);
+  background: color-mix(in srgb, var(--bg-panel) 60%, transparent);
+  box-shadow: none;
+}
+
+.tl-card--image-left {
+  grid-template-areas: 'a body';
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+}
+
+.tl-card--image-right {
+  grid-template-areas: 'body a';
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+}
+
+.tl-card--images-sides {
+  grid-template-areas: 'a body b';
+  grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.3fr) minmax(0, 0.55fr);
+}
+
+.tl-card--image-center {
+  grid-template-areas: 'body a aside';
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1fr);
+}
+
+.tl-card--gallery {
+  grid-template-areas: 'body' 'gallery';
+}
+
+.tl-body {
+  grid-area: body;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 26px;
+}
+
+.tl-body--aside {
+  grid-area: aside;
+}
+
+.tl-figure--a {
+  grid-area: a;
+}
+
+.tl-figure--b {
+  grid-area: b;
+}
+
+.tl-title {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: 740;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.tl-text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.tl-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-top: 6px;
+}
+
+.tl-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-left: auto;
+}
+
+.tl-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.tl-feed {
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tl-link svg {
+  transition: transform 0.18s var(--ease);
+}
+
+.tl-link:hover {
+  text-decoration: none;
+}
+
+.tl-link:hover svg {
+  transform: translateX(3px);
+}
+
+/* Pictures */
+
+.tl-figure {
+  position: relative;
+  min-width: 0;
+  min-height: 220px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-inset);
+  overflow: hidden;
+}
+
+.tl-figure__zoom {
+  flex: 1;
+  display: block;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.tl-figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+
+.tl-figure[data-fit='contain'] img {
+  object-fit: contain;
+  padding: 24px;
+}
+
+.tl-figure__zoom:hover img {
+  transform: scale(1.04);
+}
+
+/* The blurred stand-in: a 16 px copy stretched over the frame (set inline),
+   which the browser's smoothing turns into a soft hint of the picture. */
+.tl-figure__zoom[style] {
+  background-size: cover;
+  background-position: center;
+}
+
+.tl-figure img {
+  opacity: 1;
+  filter: none;
+  transition:
+    transform 0.5s var(--ease),
+    opacity 0.35s ease,
+    filter 0.5s ease;
+}
+
+.tl-figure img[data-loading] {
+  opacity: 0;
+  filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-figure img {
+    transition: none;
+  }
+}
+
+.tl-figure figcaption {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: rgba(8, 10, 16, 0.72);
+  backdrop-filter: blur(6px);
+  font-size: 12px;
+  font-weight: 600;
+  color: #eef1f6;
+  pointer-events: none;
+}
+
+/* The picture in the middle sits on a soft panel rather than running to the
+   card's edges, so the two text columns read as one entry around it. */
+.tl-card--image-center .tl-figure {
+  margin: 18px 0;
+  border-radius: var(--radius);
+}
+
+.tl-card--images-sides .tl-figure[data-fit='contain'] img {
+  padding: 18px;
+}
+
+.tl-gallery {
+  grid-area: gallery;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0 26px 26px;
+}
+
+.tl-gallery[data-count='3'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tl-gallery .tl-figure {
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Lightbox */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 56px 24px 32px;
+  background: rgba(5, 7, 12, 0.86);
+  backdrop-filter: blur(8px);
+  animation: fade 0.2s var(--ease);
+  cursor: zoom-out;
+}
+
+.lightbox__figure {
+  margin: 0;
+  max-width: min(1200px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  cursor: default;
+  animation: modal-pop 0.28s var(--ease-snap);
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.lightbox__figure img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 140px);
+  border-radius: 12px;
+  object-fit: contain;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+/* With its size known the box has the picture's shape before it loads;
+   the smaller copy fills it (set inline) until the original covers it. */
+.lightbox__figure img[width] {
+  width: min(var(--w), calc(100vw - 48px), calc((100dvh - 140px) * var(--ratio)));
+  height: auto;
+  background: center / contain no-repeat;
+}
+
+.lightbox__figure figcaption {
+  font-size: 14px;
+  color: #d6dbe5;
+  text-align: center;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+/* Phones and narrow tablets: pictures first, text below. */
+@media (max-width: 760px) {
+  .tl-entry {
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .tl-node {
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+  }
+
+  .tl-card--image-left,
+  .tl-card--image-right {
+    grid-template-areas: 'a' 'body';
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tl-card--images-sides {
+    grid-template-areas: 'a b' 'body body';
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tl-card--image-center {
+    grid-template-areas: 'a' 'body' 'aside';
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tl-card--image-center .tl-figure {
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .tl-card--image-center .tl-body--aside {
+    padding-top: 0;
+  }
+
+  .tl-card .tl-figure {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .tl-card--images-sides .tl-figure {
+    aspect-ratio: 1;
+  }
+
+  .tl-body {
+    padding: 18px 18px 20px;
+  }
+
+  .tl-gallery,
+  .tl-gallery[data-count='3'] {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 18px 18px;
+  }
+}
+
+/* Six tabs need the second header row a little earlier. */
+@media (max-width: 1240px) {
+  .topbar__row,
+  .topbar[data-scrolled='true'] .topbar__row {
+    height: auto;
+    min-height: 56px;
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-top: 10px;
+  }
+
+  .tabs {
+    order: 10;
+    flex: 1 0 100%;
+    margin: 10px 0 10px;
+    justify-content: space-between;
+  }
+
+  .tab {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+.brand {
+  flex: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 1400px) {
+  .tab__count {
+    display: none;
+  }
+}
+
+/* Side pictures follow the text's height instead of setting it: the image
+   is laid over its frame, so a square picture cannot stretch the card. */
+.tl-card:not(.tl-card--gallery) .tl-figure__zoom {
+  position: relative;
+}
+
+.tl-card:not(.tl-card--gallery) .tl-figure img {
+  position: absolute;
+  inset: 0;
+}
+
+.tl-card--image-left .tl-figure,
+.tl-card--image-right .tl-figure {
+  min-height: 260px;
+}
+
+.tl-card--image-center .tl-figure {
+  min-height: 200px;
+}
+
+@media (max-width: 760px) {
+  .tl-card .tl-figure {
+    min-height: 0;
+  }
+}
+
+/* Timeline videos: a 16:9 frame wherever the layout puts them. Until a
+   YouTube video is played it is only a button — poster or a quiet dark
+   panel, a play mark and a line saying where it will load from. */
+
+.tl-video {
+  background: #0b0e14;
+}
+
+.tl-video__frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+}
+
+.tl-video__frame iframe,
+.tl-video__frame video,
+.tl-video__facade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.tl-video__frame video {
+  object-fit: contain;
+  background: #000;
+}
+
+.tl-video__facade {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  color: #eef1f6;
+  background:
+    radial-gradient(120% 90% at 20% 0%, rgba(134, 163, 255, 0.28), transparent 60%),
+    radial-gradient(90% 80% at 100% 100%, rgba(255, 70, 70, 0.18), transparent 60%),
+    #0e121b;
+}
+
+.tl-video__facade img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease), filter 0.3s;
+}
+
+.tl-video__facade:hover img {
+  transform: scale(1.03);
+  filter: brightness(0.85);
+}
+
+.tl-video__play {
+  position: relative;
+  z-index: 1;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  padding-left: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0e1422;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  transition: transform 0.25s var(--spring), background 0.2s;
+}
+
+.tl-video__facade:hover .tl-video__play {
+  transform: scale(1.08);
+  background: #fff;
+}
+
+.tl-video__label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 28px 16px 12px;
+  background: linear-gradient(to top, rgba(5, 7, 12, 0.85), transparent);
+  text-align: left;
+  font-size: 12px;
+  color: rgba(238, 241, 246, 0.75);
+}
+
+.tl-video__label strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.tl-figure .tl-video__meta {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+  padding: 9px 14px;
+  border-radius: 0;
+  background: var(--bg-panel);
+  border-top: 1px solid var(--border);
+  backdrop-filter: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  pointer-events: auto;
+}
+
+.tl-figure .tl-video__meta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--accent);
+}
+
+/* In side layouts the frame keeps 16:9 and centres in its column. */
+.tl-card:not(.tl-card--gallery) .tl-video {
+  justify-content: center;
+  min-height: 0;
+}
+
+.tl-card:not(.tl-card--gallery) .tl-video .tl-video__frame {
+  flex: none;
+}
+
+.tl-gallery .tl-video {
+  aspect-ratio: auto;
+}
+
+@media (max-width: 760px) {
+  .tl-card .tl-video {
+    aspect-ratio: auto;
+  }
+
+  .tl-video__play {
+    width: 54px;
+    height: 54px;
+  }
+}
+
+/* A gallery that opens with a video gives it the full width, pictures below. */
+.tl-gallery[data-count='3']:has(> .tl-video:first-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tl-gallery > .tl-video:first-child {
+  grid-column: 1 / -1;
+}
+
+.chip svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Overview: the three newest timeline entries. */
+
+.latest {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.latest__item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 0 16px;
+  text-align: left;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.24s var(--spring), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.latest__item:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
+  box-shadow: var(--shadow-md);
+}
+
+.latest__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 6px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 20% 0%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 60%),
+    var(--bg-inset);
+}
+
+.latest__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+
+.latest__item:hover .latest__media img {
+  transform: scale(1.04);
+}
+
+.latest__badge {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--accent);
+}
+
+/* A video gets a play mark over its poster; an entry without a picture
+   gets its mark in the middle of the empty frame. */
+.latest__badge[data-video='true'] {
+  left: 12px;
+  bottom: 12px;
+  width: 34px;
+  height: 34px;
+  padding-left: 2px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0e1422;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.latest__badge[data-video='true'] svg {
+  width: 15px;
+  height: 15px;
+}
+
+.latest__badge[data-video='false'] {
+  display: none;
+}
+
+.latest__media[data-empty='true'] .latest__badge {
+  display: grid;
+  inset: 0;
+  margin: auto;
+  width: 46px;
+  height: 46px;
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-md);
+  color: var(--accent);
+}
+
+.latest__meta,
+.latest__title {
+  padding: 0 16px;
+}
+
+.latest__meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-faint);
+}
+
+.latest__title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+
+.tiles {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.tl-entry {
+  scroll-margin-top: 140px;
+}
+
+@media (max-width: 1100px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .latest {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .latest__item {
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 4px 14px;
+    padding: 0;
+  }
+
+  .latest__media {
+    grid-row: 1 / 3;
+    margin: 0;
+    aspect-ratio: auto;
+    min-height: 84px;
+  }
+
+  .latest__meta,
+  .latest__title {
+    padding: 0 14px 0 0;
+  }
+
+  .latest__meta {
+    align-self: end;
+    padding-top: 12px;
+  }
+
+  .latest__title {
+    padding-bottom: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Year marker between done entries: the rail runs through it. */
+.tl-year {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+
+.tl-year__rail {
+  position: relative;
+  align-self: stretch;
+  min-height: 44px;
+}
+
+.tl-year__rail::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--border);
+}
+
+.tl-year__label {
+  justify-self: start;
+  margin: 0 0 32px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+@media (max-width: 760px) {
+  .tl-year {
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+.tl-group__note {
+  margin: -10px 0 18px 19px;
+  font-size: 13px;
+  color: var(--text-faint);
+}
+
+/* A year with a review page: its marker is the way there. */
+a.tl-year__label {
+  text-decoration: none;
+}
+
+a.tl-year__label:hover,
+a.tl-year__label:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* A card whose post is part of a series: the name narrows the timeline to it. */
+.tl-series {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 10px 0 0;
+  font-size: var(--fs-sm);
+}
+
+.tl-series__name {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 650;
+  color: var(--text-muted);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.tl-series__name:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.tl-series__n {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+}
+
+/* The rest of the done list, on request. */
+.tl-older {
+  display: flex;
+  margin: 8px auto 0;
+}
+
+/* Paging through an entry's pictures in the enlarged view. */
+.lightbox__step {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox__step--prev {
+  left: 14px;
+}
+
+.lightbox__step--next {
+  right: 14px;
+}
+
+.lightbox__count {
+  margin-right: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #a9b0bd;
+}

@@ -1,0 +1,766 @@
+/* ── Prose panes (about / contact) ──────────────────────────────────────── */
+
+.prose {
+  max-width: 68ch;
+}
+
+.prose p {
+  margin: 0 0 11px;
+  color: var(--text-muted);
+}
+
+.prose strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
+/* ── About pane ─────────────────────────────────────────────────────────── */
+
+/* Trained for / available for. Two equal columns so neither reads as the
+   footnote of the other; the freelance side carries the accent because it is
+   the one a visitor can act on. */
+/* The text keeps its column; the facts sit alongside instead of pushing the
+   reading down the page. */
+/* Profile header: the portrait carries the introduction, so it is allowed to
+   be large. Sits on the page rather than in a card, which keeps it clearly
+   apart from the bands below. */
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.profile__avatar {
+  width: 112px;
+  height: 112px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: var(--bg-inset);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 11%, transparent), var(--shadow-md);
+}
+
+.profile__text {
+  min-width: 0;
+}
+
+.profile__name {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 780;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.profile__role {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Marks the line as the present state rather than a career summary. */
+.profile__lede {
+  margin: 9px 0 0;
+  max-width: 58ch;
+  font-size: 14.5px;
+  color: var(--text-muted);
+}
+
+.profile__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 12px;
+}
+
+@media (max-width: 560px) {
+  .profile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .profile__avatar {
+    width: 88px;
+    height: 88px;
+  }
+
+  .profile__name {
+    font-size: 25px;
+  }
+}
+
+/* Every block on this page is a band, so the spacing between them is the
+   page's only rhythm. */
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.about .band {
+  margin: 0;
+}
+
+/* The prose keeps the slab's two-column split: reading on the left, the way
+   to reach me on the right. */
+.slab--prose {
+  align-items: start;
+}
+
+.slab--prose .prose {
+  max-width: 64ch;
+}
+
+.slab--prose .prose p:last-child {
+  margin-bottom: 0;
+}
+
+.slab__note {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-faint);
+}
+
+.slab__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+/* One hairline grid instead of five stacked boxes — the borders come from the
+   gap, so the columns stay flush however many there are. */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.fact {
+  padding: 13px 14px 14px;
+  background: var(--bg-panel);
+}
+
+.fact .section__title {
+  margin-bottom: 8px;
+}
+
+.fact__note {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text-faint);
+}
+
+/* ── Contact pane ───────────────────────────────────────────────────────── */
+
+.channels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.channel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 15px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.channel:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* A channel that cannot be used should not compete with the two that can. */
+.channel__head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.channel__name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 720;
+  letter-spacing: -0.01em;
+}
+
+.channel__text {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.channel__actions {
+  margin-top: auto;
+  padding-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.pill--quiet {
+  color: var(--text-faint);
+  background: var(--bg-inset);
+  border-color: var(--border);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.key {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 15px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+/* The fingerprint is the one value people actually compare, so it gets the
+   room to be read in one go. */
+.key__print {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 13px;
+  background: var(--bg-inset);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+}
+
+.key__label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.key__value {
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.keyfold summary {
+  width: fit-content;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.keyfold .keyblock {
+  margin-top: 10px;
+}
+
+.deflist {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(88px, auto) 1fr;
+  gap: 6px 14px;
+  font-size: 13.5px;
+}
+
+.deflist dt {
+  color: var(--text-faint);
+}
+
+.deflist dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+.callout {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-inset);
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.callout--warn {
+  border-color: color-mix(in srgb, var(--star) 45%, var(--border));
+  background: color-mix(in srgb, var(--star) 8%, var(--bg-inset));
+}
+
+.callout strong {
+  color: var(--text);
+}
+
+.keyblock {
+  position: relative;
+  margin: 0;
+  padding: 14px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-x: auto;
+  color: var(--text-muted);
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+/* ── Request form ───────────────────────────────────────────────────────── */
+
+.input {
+  width: 100%;
+  height: 38px;
+  padding: 0 11px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+.input--area {
+  height: auto;
+  padding: 10px 11px;
+  line-height: 1.55;
+  resize: vertical;
+  min-height: 120px;
+  font-family: inherit;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.input::placeholder {
+  color: var(--text-faint);
+}
+
+.btn--disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Selectable service cards */
+
+.pick__box {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--accent-text);
+}
+
+/* ── Request modal ──────────────────────────────────────────────────────── */
+
+.modal {
+  position: fixed;
+  z-index: 56;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(920px, calc(100vw - 32px));
+  max-height: min(780px, calc(100dvh - 48px));
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: modal-in 0.28s var(--ease-snap);
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 16px)) scale(0.97);
+  }
+}
+
+.modal__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.modal__sub {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.modal__heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.modal__mark {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  color: var(--request);
+  background: var(--request-soft);
+  border: 1px solid color-mix(in srgb, var(--request) 24%, var(--border));
+  border-radius: 10px;
+}
+
+.modal__mark svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.75;
+}
+
+.modal__cols {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.modal__form {
+  padding: 14px 16px 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.modal__preview {
+  padding: 14px 16px 18px;
+  border-left: 1px solid var(--border);
+  background: var(--bg-inset);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* One uniform labelled row for every control in the modal. */
+
+.frow {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.frow:last-child {
+  border-bottom: 0;
+}
+
+.frow__label {
+  padding-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-faint);
+  line-height: 1.2;
+}
+
+.frow__field {
+  min-width: 0;
+}
+
+/* Searchable area list. The search starts as a single icon over the list and
+   expands only when needed, leaving the default form pleasantly compact. */
+
+.picker {
+  position: relative;
+  min-width: 0;
+}
+
+.picker__search {
+  position: relative;
+  z-index: 2;
+  height: 0;
+  transition: height 0.28s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.picker--searching .picker__search {
+  height: 36px;
+}
+
+.picker__searchbox {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 26px;
+  height: 26px;
+  overflow: hidden;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  box-shadow: var(--shadow-sm);
+  transition:
+    top 0.28s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    right 0.28s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    width 0.32s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    height 0.28s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color 0.16s,
+    box-shadow 0.16s;
+}
+
+.picker--searching .picker__searchbox {
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 30px;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.picker__searchbox input {
+  width: 100%;
+  height: 100%;
+  padding: 0 10px 0 31px;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s ease 0s;
+}
+
+.picker--searching .picker__searchbox input {
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 0.1s;
+}
+
+.picker__searchbox input::placeholder {
+  color: var(--text-faint);
+}
+
+.picker__searchbox input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+.picker__search-toggle {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.14s, background 0.14s;
+}
+
+.picker__search-toggle:hover {
+  color: var(--accent);
+  background: var(--bg-hover);
+}
+
+.picker__search-toggle svg {
+  width: 14px;
+  height: 14px;
+}
+
+.picker:not(.picker--searching) .arealist {
+  padding-right: 34px;
+}
+
+.arealist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 3px;
+  max-height: 112px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  /* Rows wrap to two lines at different points, so the scroll edge would
+     otherwise slice a title in half and read as a rendering fault. */
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), transparent);
+}
+
+.areaitem {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 7px;
+  text-align: left;
+  font-size: 12.5px;
+  line-height: 1.25;
+  color: var(--text-muted);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.areaitem:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.areaitem[aria-pressed='true'] {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.areaitem .pick__box {
+  width: 15px;
+  height: 15px;
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+.areaitem[aria-pressed='true'] .pick__box {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.areaitem__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.areaitem__meta {
+  margin-left: auto;
+  padding-left: 6px;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-faint);
+}
+
+.arealist__empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 14px 8px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--text-faint);
+}
+
+.modal__foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-inset);
+}
+
+.modal__actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 800px) {
+  .modal {
+    inset: 12px;
+    top: 12px;
+    left: 12px;
+    transform: none;
+    width: auto;
+    max-height: none;
+  }
+
+  @keyframes modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  .modal__cols {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    overflow-y: auto;
+  }
+
+  .modal__preview {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .modal__form,
+  .modal__preview {
+    overflow: visible;
+  }
+
+  .modal__foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .modal__actions .btn {
+    flex: 1;
+    justify-content: center;
+  }
+}

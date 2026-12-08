@@ -1,0 +1,520 @@
+/* ── Request dialog, compact ─────────────────────────────────────────────── */
+
+/* Three numbered steps — what it is about, the message, who you are — and
+   everything optional folded below them. Denser than before: one-line type
+   options, a shorter message box, and the preview as a slimmer column. */
+
+@media (min-width: 801px) {
+  .modal.rq {
+    width: min(1040px, calc(100vw - 32px));
+    max-height: min(760px, calc(100dvh - 40px));
+  }
+
+  .rq .modal__cols {
+    grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
+  }
+}
+
+.rq .modal__head {
+  gap: 12px;
+  padding: 14px 20px;
+}
+
+.rq .modal__mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.rq .modal__title {
+  font-size: 18px;
+}
+
+.rq .modal__sub {
+  font-size: 13px;
+}
+
+.rq .modal__form {
+  gap: 18px;
+  padding: 18px 20px 20px;
+}
+
+.rq .modal__preview {
+  padding: 18px 20px;
+}
+
+/* Step headings */
+
+.rq-step {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.rq-step__n {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--ink-text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.rq-step__title {
+  flex: 1;
+  min-width: 0;
+}
+
+.rq .rq-label {
+  width: 100%;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.rq .rq-group {
+  gap: 9px;
+}
+
+/* Type options: one line each, two columns. */
+
+.rq .rq-types {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.rq .rq-type,
+.rq .rq-type:last-child:nth-child(3n + 1),
+.rq .rq-type:last-child:nth-child(odd) {
+  grid-column: auto;
+}
+
+.rq .rq-type {
+  min-height: 40px;
+  gap: 9px;
+  padding: 6px 10px 6px 7px;
+  border-radius: 10px;
+}
+
+.rq .rq-type__icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+}
+
+.rq .rq-type__icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.rq .rq-type__label {
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+/* A sub-step that belongs to the type above it (asset areas). */
+.rq-sub {
+  margin-top: -6px !important;
+  padding: 12px !important;
+  background: color-mix(in srgb, var(--accent-soft) 45%, var(--bg-panel)) !important;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border)) !important;
+  border-radius: 10px;
+}
+
+.rq-sub .rq-label {
+  float: left;
+  margin-bottom: 9px;
+  font-size: 12.5px;
+}
+
+.rq-sub .rq-chips {
+  clear: both;
+}
+
+/* Chips (timing, asset areas) */
+
+.rq .rq-chip {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 12.5px;
+}
+
+.rq-chip--check {
+  gap: 6px;
+  padding-left: 8px !important;
+}
+
+.rq-chip__tick {
+  width: 15px;
+  height: 15px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 4px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.rq-chip__tick svg {
+  width: 10px;
+  height: 10px;
+  stroke-width: 2.6;
+  opacity: 0;
+}
+
+.rq-chip--check:has(input:checked) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.rq-chip--check:has(input:checked) .rq-chip__tick {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.rq-chip--check:has(input:checked) .rq-chip__tick svg {
+  opacity: 1;
+}
+
+/* Fields: a small label above each input, the row shares one step. */
+
+.rq .modal__form .input {
+  height: 38px;
+  font-size: 14px;
+}
+
+.rq .modal__form .rq-message {
+  min-height: 100px;
+  padding: 10px 12px;
+}
+
+.rq .rq-row {
+  gap: 10px;
+}
+
+.rq .rq-row--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.rq-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rq-field__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Optional details: timing moved in here, so the hint shows it. */
+
+.rq .request-more summary {
+  min-height: 42px;
+}
+
+.rq .request-more__hint {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rq .request-more__body .frow:first-child {
+  padding-top: 6px;
+}
+
+/* Preview: a plain header instead of window dots. */
+
+.rq .rq-mail__bar {
+  padding: 9px 14px;
+  color: var(--text-faint);
+}
+
+.rq .rq-mail__bar svg {
+  width: 14px;
+  height: 14px;
+}
+
+.rq .rq-mail__bar em {
+  margin-left: 0;
+}
+
+.rq .rq-mail__head {
+  padding: 10px 14px;
+  font-size: 13px;
+}
+
+.rq .rq-mail__body {
+  padding: 12px 14px;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.rq .modal__foot {
+  padding: 12px 20px;
+}
+
+@media (max-width: 860px) {
+  .rq .rq-row--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rq .rq-row--3 .rq-field:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 800px) {
+  .rq .modal__head {
+    padding: 12px 16px;
+  }
+
+  .rq .modal__sub {
+    display: none;
+  }
+
+  .rq .modal__form {
+    padding: 16px 16px 18px;
+    gap: 16px;
+  }
+
+  .rq .modal__preview {
+    padding: 0 16px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .rq .rq-types {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  .rq .rq-type {
+    min-height: 38px;
+  }
+
+  .rq .rq-row,
+  .rq .rq-row--3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Encryption switch */
+
+.rq-encrypt {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 12px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.rq-encrypt:hover {
+  border-color: var(--border-strong);
+}
+
+.rq-encrypt input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rq-encrypt:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.rq-encrypt__switch {
+  position: relative;
+  width: 32px;
+  height: 18px;
+  flex: none;
+  margin-top: 1px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  transition: background 0.18s;
+}
+
+.rq-encrypt__switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg-panel);
+  transition: transform 0.18s var(--ease-snap);
+}
+
+.rq-encrypt:has(input:checked) {
+  border-color: var(--success);
+  background: color-mix(in srgb, var(--success) 8%, var(--bg-panel));
+}
+
+.rq-encrypt:has(input:checked) .rq-encrypt__switch {
+  background: var(--success);
+}
+
+.rq-encrypt:has(input:checked) .rq-encrypt__switch::after {
+  transform: translateX(14px);
+}
+
+.rq-encrypt__text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rq-encrypt__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.rq-encrypt__hint {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.rq-mail__body--sealed {
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--text-faint);
+  word-break: break-all;
+}
+
+/* Small text buttons: discard, change, copy. */
+.rq-linkbtn {
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.rq-linkbtn:hover {
+  color: var(--text);
+}
+
+/* A draft brought back from an earlier visit. */
+.rq-restored {
+  margin: 0 0 -4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  background: var(--bg-inset);
+  border-radius: 9px;
+}
+
+/* "Change" only matters where the type list folds: phones. */
+.rq-change {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .rq-change {
+    display: inline;
+  }
+
+  .rq [data-collapsed='true'] .rq-type:not(:has(input:checked)) {
+    display: none;
+  }
+}
+
+/* The footer list: each entry jumps to its field. */
+.rq-checks li button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.rq-checks li[data-done='false'] button:hover {
+  color: var(--text);
+}
+
+.rq-checks li button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* After the mail app was opened. */
+.rq-sent {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.rq-sent .rq-checks__dot {
+  flex: none;
+  margin-top: 1px;
+  background: var(--success);
+  border-color: var(--success);
+  color: light-dark(#fff, #0b0e14);
+}
+
+.rq-sent .mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* Keyboard shortcut on the send button, for mouse and keyboard users only. */
+.rq-kbd {
+  margin-left: 4px;
+  padding: 1px 5px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 4px;
+  opacity: 0.75;
+}
+
+@media (pointer: coarse), (max-width: 800px) {
+  .rq-kbd {
+    display: none;
+  }
+}

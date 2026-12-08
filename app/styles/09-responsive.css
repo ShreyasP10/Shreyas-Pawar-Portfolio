@@ -1,0 +1,306 @@
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 1080px) {
+  .tab__count {
+    display: none;
+  }
+
+  .tab {
+    padding: 6px 10px;
+  }
+}
+
+/* Below this the tabs get a row of their own. */
+@media (max-width: 860px) {
+  .topbar__row,
+  .topbar[data-scrolled='true'] .topbar__row {
+    height: auto;
+    min-height: 56px;
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-top: 10px;
+  }
+
+  .tabs {
+    order: 10;
+    flex: 1 0 100%;
+    margin: 10px 0 10px;
+    justify-content: space-between;
+  }
+
+  .tab {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .tab__count {
+    display: inline;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 32px;
+  }
+
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reasons {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reasons__side {
+    padding: 22px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fact--focus {
+    grid-row: auto;
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 16px;
+  }
+
+  .main {
+    padding: 24px var(--gutter) 56px;
+  }
+
+  .over {
+    gap: 36px;
+  }
+
+  .hero {
+    padding: 24px 20px;
+    border-radius: var(--radius);
+  }
+
+  .hero__name {
+    margin-top: 20px;
+  }
+
+  .hero__actions .btn--lg {
+    height: 42px;
+    padding: 0 16px;
+  }
+
+  .now {
+    padding: 20px;
+  }
+
+  .metric {
+    padding: 14px 16px;
+  }
+
+  .metric__v,
+  .metric__v--text {
+    font-size: 22px;
+  }
+
+  .channels,
+  .checklist,
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reasons,
+  .slab--prose {
+    padding: 22px 20px;
+  }
+
+  .role,
+  .channel,
+  .key {
+    padding: 20px;
+  }
+
+  .profile__avatar {
+    width: 88px;
+    height: 88px;
+  }
+
+  .footer__link {
+    margin-left: 0;
+  }
+
+  .tab:not([aria-selected='true']) .tab__count {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .slab--prose .slab__side {
+    padding: 18px 0 0;
+  }
+}
+
+.gallery__slide,
+.gallery__slide .card,
+.grid > * {
+  min-width: 0;
+}
+
+.contact .band + .band {
+  margin-top: 48px;
+}
+
+@media (max-width: 640px) {
+  .footer__sep {
+    display: none;
+  }
+
+  .footer__muted {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .key__value {
+    white-space: normal;
+    word-spacing: 2px;
+  }
+}
+
+/* Detail panel — the same stat tiles and type ramp as the rest of the site. */
+
+.panel__head {
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+}
+
+.panel__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+}
+
+.panel__icon--mono {
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 18%, transparent);
+  font-size: 18px;
+  font-weight: 780;
+  color: var(--accent);
+}
+
+.panel__title {
+  font-size: 21px;
+  font-weight: 760;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.panel__sub {
+  font-size: 13px;
+  color: var(--text-faint);
+}
+
+.panel__body {
+  padding: 20px;
+}
+
+.panel__desc {
+  margin: 0 0 18px;
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.panel__label {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.09em;
+}
+
+.stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.stat {
+  padding: 12px 14px;
+  background: var(--bg-panel);
+  border-radius: 0;
+}
+
+.stat + .stat {
+  border-left: 1px solid var(--border);
+}
+
+.stat__v {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 760;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat__v--text {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.stat__k {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+}
+
+@media (max-width: 520px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat:nth-child(3) {
+    border-left: 0;
+  }
+
+  .stat:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
+  }
+
+  .panel__head {
+    padding: 14px 16px;
+  }
+
+  .panel__body {
+    padding: 16px;
+  }
+}
+
+.panel__section {
+  margin-bottom: 24px;
+}
+
+.modal__form .frow {
+  grid-template-columns: 112px minmax(0, 1fr);
+}
+
+/* The tags follow the text; the card may run taller than its content when
+   its neighbour is long, and empty space reads better at the bottom. */
+@media (max-width: 480px) {
+  .modal__form .frow {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Phones: two compact columns of languages instead of one tall list, and a
+   ring that does not take the whole screen. */

@@ -1,84 +1,116 @@
-import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/react";
-import { VisitTracker } from "@/components/VisitTracker";
-import { CustomCursor } from "@/components/CustomCursor";
-import "./globals.css";
+import type { Metadata, Viewport } from 'next'
+import { SITE_URL, asset } from '@/lib/site/basePath'
+import { fraunces, manrope } from '@/lib/fonts'
+import { SOCIALS } from '@/lib/site/socials'
+import '@fontsource-variable/manrope'
+import '@fontsource-variable/jetbrains-mono'
+import '@fontsource-variable/fraunces'
+import './globals.css'
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://shreyas-pawar-portfolio.vercel.app";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const DESCRIPTION =
+  'Portfolio of Shreyas Pawar — computer-vision, geospatial and full-stack engineer building AI systems that make sense of the world.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: "Shreyas Pawar | Developer Portfolio",
-  description:
-    "Data Science & DSA | Built ML & Mobile Solutions for Real-World Use Cases. Portfolio of Shreyas Pawar — projects, experience and contact.",
-  keywords: [
-    "Shreyas Pawar",
-    "Portfolio",
-    "Data Science",
-    "Machine Learning",
-    "Android Development",
-    "Next.js",
-    "Flutter",
-  ],
-  authors: [{ name: "Shreyas Pawar", url: "https://github.com/ShreyasP10" }],
-  alternates: { canonical: "/" },
+  metadataBase: new URL(SITE_URL),
+  title: 'Shreyas Pawar — AI, geospatial and full-stack developer',
+  description: DESCRIPTION,
+  authors: [{ name: 'Shreyas Pawar', url: 'https://github.com/ShreyasP10' }],
+  alternates: { canonical: '/' },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Shreyas Pawar | Developer Portfolio",
-    description:
-      "Data Science & DSA | Built ML & Mobile Solutions for Real-World Use Cases.",
-    type: "website",
-    locale: "en_US",
-    siteName: "Shreyas Pawar Portfolio",
-    url: "/",
+    title: 'Shreyas Pawar — AI, geospatial and full-stack developer',
+    description: DESCRIPTION,
+    url: `${SITE_URL}/`,
+    siteName: 'Shreyas Pawar',
+    type: 'website',
+    locale: 'en_US',
+    images: [{ url: asset('/avatar-large.jpg'), width: 460, height: 460, alt: 'Shreyas Pawar' }],
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Shreyas Pawar | Developer Portfolio",
-    description:
-      "Data Science & DSA | Built ML & Mobile Solutions for Real-World Use Cases.",
+    card: 'summary',
+    title: 'Shreyas Pawar — AI, geospatial and full-stack developer',
+    description: DESCRIPTION,
+    images: [asset('/avatar-large.jpg')],
   },
-};
+}
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
-  colorScheme: "dark",
-};
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f6f5f1' },
+    { media: '(prefers-color-scheme: dark)', color: '#0e0f11' },
+  ],
+  width: 'device-width',
+  initialScale: 1,
+}
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+const SCRIPT_SRC =
+  process.env.NODE_ENV === 'development'
+    ? "'self' 'unsafe-inline' 'unsafe-eval'"
+    : "'self' 'unsafe-inline'"
+
+const CSP = [
+  "default-src 'self'",
+  "connect-src 'self' https://api.github.com",
+  "img-src 'self' data: https://*.githubusercontent.com https://github.com",
+  `script-src ${SCRIPT_SRC}`,
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
+  "media-src 'self'",
+  "frame-src 'none'",
+  "manifest-src 'self'",
+  "form-action 'none'",
+  "object-src 'none'",
+  "base-uri 'none'",
+].join('; ')
+
+const themeBootstrap = `
+try {
+  var t = localStorage.getItem('theme');
+  if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+} catch (e) {}
+`
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Shreyas Pawar',
+  alternateName: 'ShreyasP10',
+  url: `${SITE_URL}/`,
+  sameAs: SOCIALS.map((s) => s.href),
+  jobTitle: 'AI and full-stack developer',
+  description:
+    'Builds computer-vision, geospatial and full-stack systems — from satellite super-resolution to encrypted messaging.',
+  knowsAbout: [
+    'Machine Learning',
+    'Computer Vision',
+    'Remote Sensing',
+    'Full-stack Development',
+    'Android Development',
+  ],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Thane',
+    addressRegion: 'Maharashtra',
+    addressCountry: 'IN',
+  },
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${manrope.variable} ${fraunces.variable}`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">
-        <CustomCursor />
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-ink focus:shadow-lg focus:outline-none"
-        >
-          Skip to main content
-        </a>
-        {children}
-        <VisitTracker />
-        <Analytics />
-      </body>
+      <head>
+        <meta httpEquiv="Content-Security-Policy" content={CSP} />
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+      </head>
+      <body>{children}</body>
     </html>
-  );
+  )
 }

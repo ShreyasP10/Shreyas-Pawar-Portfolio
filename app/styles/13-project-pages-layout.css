@@ -1,0 +1,715 @@
+/* ── Project pages ──────────────────────────────────────────────────────── */
+
+.pp-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.pp-back:hover {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+
+.pp {
+  padding-top: 24px;
+}
+
+.pp-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.pp-head__icon {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.pp-head__icon--mono {
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: 760;
+  color: var(--text-muted);
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+}
+
+.pp-head__text {
+  min-width: 0;
+}
+
+.pp-head__kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-faint);
+}
+
+.pp-head__kicker a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pp-head__kicker a:hover {
+  color: var(--accent);
+}
+
+.pp-head__kicker .card__flag {
+  margin-left: 4px;
+}
+
+.pp-head__title {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 780;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.pp-head__lede {
+  max-width: 68ch;
+  margin: 12px 0 0;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.pp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 32px 76px;
+}
+
+.pp-metrics {
+  margin-bottom: 40px;
+}
+
+.pp-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 48px;
+  align-items: start;
+}
+
+.pp-label {
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.pp-side {
+  display: grid;
+  gap: 36px;
+  position: sticky;
+  top: 96px;
+}
+
+.pp-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.pp-list li {
+  border-bottom: 1px solid var(--border);
+}
+
+.pp-entry {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.pp-entry__media {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--bg-inset);
+  color: var(--text-faint);
+}
+
+.pp-entry__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pp-entry__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pp-entry__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-faint);
+}
+
+.pp-entry__title {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.pp-entry:hover .pp-entry__title,
+.pp-related:hover .pp-related__title {
+  color: var(--accent);
+}
+
+.pp-related {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  align-items: center;
+  padding: 12px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.pp-related__title {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.pp-related__desc {
+  grid-column: 1;
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pp-related svg {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--text-faint);
+}
+
+.pp-side .deflist {
+  margin: 0;
+}
+
+.shell > .footer a.footer__brand {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (max-width: 960px) {
+  .pp-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pp-side {
+    position: static;
+    order: -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .pp-head {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .pp-actions {
+    margin-left: 0;
+  }
+
+  .pp-back {
+    margin-left: 0;
+  }
+}
+
+/* Where a list wraps, separators would start lines: space instead. */
+.deflist .tagrow,
+.fact .tagrow {
+  gap: 3px 14px;
+}
+
+.deflist .tag + .tag::before,
+.fact .tag + .tag::before {
+  content: none;
+}
+
+/* ── Open layout ────────────────────────────────────────────────────────── */
+
+/* Navigation is words: no icon per tab, no frame around the row. Phones
+   keep the icons, which stand in for the labels there. */
+@media (min-width: 641px) {
+  .tab__icon {
+    display: none;
+  }
+}
+
+.tabs {
+  border-color: transparent;
+}
+
+.tab__count {
+  background: none;
+  padding: 0;
+  color: var(--text-faint);
+}
+
+/* Section labels in sentence case instead of spaced capitals. */
+.panel__label,
+.section__title,
+.now__label,
+.help__label,
+.key__label,
+.pp-label,
+.modal__form .frow__label {
+  text-transform: none;
+  letter-spacing: -0.005em;
+  font-size: 13.5px;
+  font-weight: 680;
+  color: var(--text);
+}
+
+.key__label {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+/* Small annotations are plain text, not pills. */
+.pill {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-faint);
+}
+
+/* Lists marked with a dash rather than a row of ticks. */
+.checklist svg {
+  display: none;
+}
+
+.checklist li::before {
+  content: '–';
+  margin-right: 10px;
+  color: var(--text-faint);
+}
+
+/* Help wanted: the areas as one line of text. */
+.help__areas {
+  gap: 2px 16px;
+}
+
+.help__area {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-weight: 600;
+}
+
+/* Boxes become sections: a rule above, no frame around. */
+.channel,
+.fact,
+.reasons,
+.slab,
+.worklist,
+.key {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.channel,
+.fact {
+  padding: 20px 0 4px;
+  border-top: 1px solid var(--border);
+}
+
+.channels,
+.facts {
+  column-gap: 40px;
+}
+
+.reasons,
+.slab {
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.slab--prose {
+  padding: 28px 0;
+}
+
+.worklist {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.worklist li {
+  padding: 14px 0;
+}
+
+.key {
+  padding: 0;
+}
+
+/* Stack: rows and plain text instead of tiles and chips. */
+.chart {
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+}
+
+.domain-grid {
+  gap: 0 32px;
+}
+
+.domain-card {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.domain-card__count {
+  background: none;
+  padding: 0;
+  color: var(--text-faint);
+}
+
+.cloud {
+  gap: 6px 18px;
+}
+
+.cloud__tag {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--text-muted);
+}
+
+.cloud__tag:hover {
+  background: none;
+  color: var(--accent);
+}
+
+/* Buttons say what they do in words; a leading line icon only repeats it.
+   Brand marks (filled) and trailing arrows stay; icon-only controls are
+   .iconbtn. Phones keep icons where labels are hidden. */
+@media (min-width: 641px) {
+  .btn > svg[stroke]:first-child,
+  .btn > .btn__icon:first-child {
+    display: none;
+  }
+}
+
+/* Latest: pictures with a caption under them, no card around. */
+.latest {
+  gap: 28px;
+}
+
+.latest__item,
+.latest__item:hover {
+  padding: 0;
+  gap: 10px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.latest__media {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.latest__meta,
+.latest__title {
+  padding: 0;
+}
+
+.latest__item:hover .latest__title {
+  color: var(--accent);
+}
+
+@media (max-width: 860px) {
+  .latest {
+    gap: 0;
+  }
+
+  .latest__item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .latest__item:first-child {
+    border-top: 1px solid var(--border);
+  }
+
+  .latest__meta,
+  .latest__title {
+    padding: 0;
+  }
+}
+
+/* Explore: the titles carry it; no icon column. */
+.tile {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tile__icon {
+  display: none;
+}
+
+.tile > :not(.tile__icon) {
+  grid-column: 1;
+}
+
+/* Hero: the current project is a column beside the intro, not a card. */
+.now {
+  background: none;
+  border: 0;
+  border-left: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 4px 0 4px 32px;
+}
+
+@media (max-width: 860px) {
+  .now {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    padding: 24px 0 0;
+  }
+}
+
+/* Help wanted: a warm rule at the side instead of a tinted box. */
+.help {
+  padding: 2px 0 2px 14px;
+  border: 0;
+  border-left: 2px solid var(--warn);
+  border-radius: 0;
+  background: none;
+}
+
+/* Timeline: entries read like posts, pictures beside or under the text. */
+.tl-card,
+.tl-entry--now .tl-card,
+.tl-entry--planned .tl-card {
+  gap: 28px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.tl-body,
+.tl-body--aside {
+  padding: 4px 0;
+}
+
+.tl-card .tl-figure {
+  border-radius: 10px;
+}
+
+.tl-gallery {
+  padding: 0;
+}
+
+@media (max-width: 860px) {
+  .tl-card,
+  .tl-entry--now .tl-card {
+    gap: 16px;
+  }
+
+  .tl-body,
+  .tl-body--aside {
+    padding: 0;
+  }
+}
+
+/* ── Projects: grid or list ─────────────────────────────────────────────── */
+
+.viewtoggle {
+  display: inline-flex;
+  height: 40px;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-panel);
+}
+
+.viewtoggle button {
+  padding: 0 12px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.viewtoggle button:hover {
+  color: var(--text);
+}
+
+.viewtoggle button[aria-pressed='true'] {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.plist {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.plist li {
+  border-bottom: 1px solid var(--border);
+}
+
+.prow {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 110px 64px 120px;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  padding: 14px 4px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.prow:hover .prow__title {
+  color: var(--accent);
+}
+
+.prow__icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.prow__icon--language,
+.prow__icon--mono {
+  display: grid;
+  place-items: center;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.prow__main {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.prow__title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 680;
+  letter-spacing: -0.01em;
+}
+
+.prow__desc {
+  overflow: hidden;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prow__lang,
+.prow__stars,
+.prow__when {
+  font-size: 13px;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.prow__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.prow__stars svg {
+  color: var(--star);
+}
+
+.prow__when {
+  text-align: right;
+}
+
+@media (max-width: 760px) {
+  .prow {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: 4px 12px;
+  }
+
+  .prow__lang,
+  .prow__when {
+    display: none;
+  }
+
+  .viewtoggle {
+    margin-left: auto;
+  }
+}

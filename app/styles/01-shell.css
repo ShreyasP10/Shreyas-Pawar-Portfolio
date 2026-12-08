@@ -1,0 +1,284 @@
+/* ── App shell ──────────────────────────────────────────────────────────── */
+
+.shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(1.5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar__row {
+  max-width: var(--shell-max);
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 52px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+.brand__mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: var(--bg-inset);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.brand:hover .brand__mark {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.topbar__spacer {
+  flex: 1;
+}
+
+.iconbtn {
+  height: 32px;
+  min-width: 32px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.22s var(--spring);
+}
+
+.iconbtn:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.iconbtn:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 1px 5px;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  color: var(--text-faint);
+  background: var(--bg-inset);
+  white-space: nowrap;
+}
+
+/* Tabs — a segmented control rather than a row of underlined words: one pill
+   travels to whatever you press, and each section carries its own mark so a
+   phone can drop the labels without the row turning into initials. */
+
+.tabs {
+  position: relative;
+  max-width: var(--shell-max);
+  margin: 0 auto;
+  padding: 5px 12px 7px;
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.18s var(--ease), transform 0.22s var(--spring);
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+/* The press is the point: it gives way under the finger and springs back. */
+.tab:active {
+  transform: scale(0.93);
+}
+
+.tab[aria-selected='true'] {
+  color: var(--text);
+}
+
+.tab__icon {
+  display: inline-flex;
+  line-height: 0;
+  color: var(--text-faint);
+  transition: color 0.2s var(--ease), transform 0.35s var(--spring);
+}
+
+.tab:hover .tab__icon {
+  color: var(--text-muted);
+}
+
+.tab[aria-selected='true'] .tab__icon {
+  color: var(--accent);
+  transform: scale(1.08);
+}
+
+/* The pill the active tab sits on; position and width come from JS. Tinted
+   glass rather than a solid chip — during a tab change it travels as its own
+   layer over the bar, and a label has to stay readable underneath it. */
+.tabs__pill {
+  position: absolute;
+  top: 5px;
+  bottom: 7px;
+  left: 0;
+  z-index: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  pointer-events: none;
+  transition: left 0.42s var(--spring), width 0.42s var(--spring);
+}
+
+.tab__count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-faint);
+}
+
+/* Narrow: only the tab you are on says what it is, the rest are marks. The
+   label slides open rather than appearing, so the pill has something to
+   follow. */
+@media (max-width: 640px) {
+  .tab__label {
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-width 0.38s var(--ease), opacity 0.28s var(--ease);
+  }
+
+  .tab[aria-selected='true'] .tab__label {
+    max-width: 8em;
+    opacity: 1;
+  }
+
+  .tab {
+    gap: 0;
+    padding: 6px 10px;
+  }
+
+  .tab[aria-selected='true'] {
+    gap: 7px;
+  }
+
+  .tab:not([aria-selected='true']) .tab__count {
+    display: none;
+  }
+}
+
+/* Content */
+
+.main {
+  flex: 1;
+  max-width: var(--shell-max);
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 20px 48px;
+}
+
+.pane {
+  animation: rise 0.35s var(--ease) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.pane__head {
+  margin: 0 0 14px;
+}
+
+/* The heading arrives a beat after the pane it belongs to, its line behind
+   it — small enough not to hold anything up, enough to read as arriving. */
+.pane__head > * {
+  animation: rise-sm 0.42s var(--ease) both;
+}
+
+.pane__title {
+  animation-delay: 0.05s;
+}
+
+.pane__lede {
+  animation-delay: 0.12s;
+}
+
+@keyframes rise-sm {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+}
+
+.pane__title {
+  margin: 0 0 5px;
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.pane__lede {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+  max-width: 62ch;
+}

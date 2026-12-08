@@ -1,0 +1,237 @@
+/* ── Overview pane ──────────────────────────────────────────────────────── */
+
+/* Three bands with air between them: who I am, the projects, the way in to
+   everything else. Nothing here repeats what its own tab already does well. */
+.over {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--accent) 7%, transparent),
+      transparent 55%
+    ),
+    var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.hero__avatar {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: var(--bg-inset);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.hero__text {
+  min-width: 0;
+}
+
+.hero__name {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 780;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.hero__lede {
+  margin: 12px 0 16px;
+  max-width: 60ch;
+  font-size: 14.5px;
+  color: var(--text-muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* The metric strip is the stack tab's, reused so the numbers read the same in
+   both places; here it sits in a gapped column and brings its own spacing. */
+.over .metrics {
+  margin-bottom: 0;
+}
+
+.metric__v--text {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+/* Band heading: title and hint on the left, controls on the right. */
+
+.band__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 11px;
+}
+
+.band__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 720;
+  letter-spacing: -0.01em;
+}
+
+.band__hint {
+  margin: 1px 0 0;
+  font-size: 12.5px;
+  color: var(--text-faint);
+}
+
+.band__nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Two ways of being unavailable: the gallery arrows stay in the tab order and
+   only say so (see the note in OverviewPane), the panel's step buttons are
+   really disabled because there is nothing on the other side of them. */
+.iconbtn[aria-disabled='true'],
+.iconbtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+  transform: none;
+  background: var(--bg-panel);
+  border-color: var(--border);
+  color: var(--text-faint);
+}
+
+/* Swipeable project gallery */
+
+.gallery__track {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* overflow-x: auto also clips vertically, so the room a card needs when it
+     lifts on hover has to be padded in and pulled back out again. */
+  padding: 8px 2px 16px;
+  margin: -8px -2px -16px;
+  /* The card peeking past the right edge fades out, so it reads as "there is
+     more" rather than as a card that got cut off. Snapping keeps the left
+     edge flush, so only this side needs it. */
+  mask-image: linear-gradient(to left, transparent, #000 30px);
+}
+
+.gallery__track[data-end='true'] {
+  mask-image: none;
+}
+
+.gallery__track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery__track--dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.gallery__slide {
+  flex: 0 0 clamp(268px, 31%, 320px);
+  scroll-snap-align: start;
+  display: flex;
+}
+
+.gallery__slide .card {
+  width: 100%;
+}
+
+.gallery__slide .card__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.gallery__slide .card__icon--language .language-logo {
+  width: 24px;
+  height: 24px;
+}
+
+/* Section rows: description on the left, the way in on the right third. */
+
+.slab {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 18px;
+  padding: 15px 18px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.slab:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.slab__side {
+  min-width: 0;
+  padding-left: 18px;
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tag__n {
+  margin-left: 5px;
+  color: var(--text-faint);
+}
+
+@media (max-width: 700px) {
+  .hero {
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .hero__name {
+    font-size: 22px;
+  }
+
+  .slab {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .slab__side {
+    padding: 12px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .band__head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .gallery__slide {
+    flex-basis: min(280px, 82%);
+  }
+}

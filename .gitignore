@@ -53,5 +53,6 @@ docs
 *.tsbuildinfo
 next-env.d.ts
 
-# visitor logs
-/data/
+# visitor logs (JSON fixtures are versioned)
+/data/*
+!/data/*.json

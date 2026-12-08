@@ -1,0 +1,559 @@
+/* ── Social links ───────────────────────────────────────────────────────── */
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.socials__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s, color 0.15s, transform 0.2s var(--spring);
+}
+
+.socials__link:hover {
+  text-decoration: none;
+}
+
+.socials--pills .socials__link {
+  height: 36px;
+  padding: 0 14px 0 12px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  font-size: 13.5px;
+  font-weight: 650;
+}
+
+.socials--pills .socials__link:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.socials__handle {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-faint);
+}
+
+/* Each mark takes its own colour on hover, nowhere else. */
+.socials__link[data-id='youtube']:hover svg,
+.btn--youtube svg {
+  color: #ff0033;
+}
+
+.socials__link[data-id='mastodon']:hover svg {
+  color: #6364ff;
+}
+
+.socials__link[data-id='bluesky']:hover svg {
+  color: #0085ff;
+}
+
+.socials--icons {
+  gap: 4px;
+}
+
+.socials--icons .socials__link {
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+  border-radius: 8px;
+  color: var(--text-muted);
+}
+
+.socials--icons .socials__link:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.hero__socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 22px;
+}
+
+.hero__socials-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-faint);
+}
+
+.contact__socials {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 48px;
+}
+
+.contact__socials .socials {
+  margin-top: 12px;
+}
+
+.footer__link {
+  display: inline-flex;
+}
+
+@media (max-width: 640px) {
+  .socials__handle {
+    display: none;
+  }
+}
+
+/* "Help wanted": a warm box that stands apart from the cool accent. */
+.help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 4px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--warn) 40%, var(--border));
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--warn) 8%, var(--bg-panel));
+}
+
+.help__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--warn);
+}
+
+.help__areas {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.help__area {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--bg-panel);
+  border: 1px solid color-mix(in srgb, var(--warn) 30%, var(--border));
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.help__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ink-text);
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background 0.15s, transform 0.2s var(--spring);
+}
+
+.help__cta:hover {
+  background: var(--ink-hover);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.now .help {
+  margin: 4px 0 0;
+}
+
+/* Project marks next to titles: the now card and timeline entries. */
+.now__title,
+.tl-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.now__icon,
+.tl-title__icon {
+  flex: none;
+  object-fit: contain;
+  border-radius: 9px;
+}
+
+.now__icon {
+  width: 40px;
+  height: 40px;
+}
+
+.tl-title__icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+}
+
+/* ── Restraint ──────────────────────────────────────────────────────────── */
+
+/* The last word on decoration. Edges separate, colour marks only what is
+   active or clickable, and nothing jumps when the pointer passes over it:
+   no glows behind the page, no grid, no gradients on panels, no lifting
+   cards. The hero stands on the page itself instead of in another box. */
+
+body::before,
+body::after {
+  display: none;
+}
+
+.topbar {
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+}
+
+.topbar__progress {
+  background: var(--accent);
+  height: 2px;
+}
+
+/* Tabs: a quiet segmented control; the selected tab is set in ink, not blue. */
+.tabs {
+  background: transparent;
+  border-color: var(--border);
+}
+
+.tabs__pill {
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.tab[aria-selected='true'] .tab__icon {
+  color: var(--text);
+  transform: none;
+}
+
+/* Hero: no card, no gradient. */
+.hero {
+  padding: 28px 0 8px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  gap: 56px;
+}
+
+.hero__name {
+  font-weight: 720;
+  letter-spacing: -0.035em;
+}
+
+.hero__avatar {
+  box-shadow: none;
+  border: 1px solid var(--border);
+}
+
+.now {
+  background: var(--bg-panel);
+}
+
+.now__label,
+.tl-entry--now .tl-when {
+  color: var(--text-muted);
+}
+
+.now__label::before {
+  background: var(--accent);
+}
+
+/* Panels: a hairline edge, no shadow at rest. */
+.card,
+.tile,
+.latest__item,
+.metrics,
+.channel,
+.fact,
+.key,
+.reasons,
+.slab,
+.tl-card,
+.worklist,
+.domain-card,
+.chart {
+  box-shadow: none;
+}
+
+/* Hover says "clickable" with the edge alone. */
+.card:hover,
+.tile:hover,
+.latest__item:hover,
+.channel:hover,
+.domain-card:hover,
+.cloud__tag:hover,
+.chip:hover,
+.btn:hover,
+.iconbtn:hover,
+.rq-type:hover,
+.socials--pills .socials__link:hover,
+.help__cta:hover {
+  transform: none;
+}
+
+.card:hover,
+.tile:hover,
+.latest__item:hover {
+  border-color: var(--border-strong);
+  box-shadow: none;
+}
+
+.latest__item:hover .latest__media img,
+.tl-figure__zoom:hover img {
+  transform: none;
+}
+
+.card--featured,
+.tl-entry--now .tl-card {
+  border-color: var(--border);
+}
+
+.tl-entry--now .tl-card {
+  border-left: 2px solid var(--accent);
+}
+
+/* Icons sit plain, not in tinted squares. */
+.tile__icon {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.card__icon--mono,
+.panel__icon--mono {
+  background: var(--bg-inset);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+/* Buttons: flat. */
+.btn,
+.iconbtn,
+.search input,
+.select,
+.modal .input,
+.rq-type,
+.socials--pills .socials__link,
+.modal .request-more {
+  box-shadow: none;
+}
+
+.btn--primary,
+.btn--request,
+.btn--primary:hover,
+.btn--request:hover {
+  box-shadow: none;
+}
+
+.chip[aria-pressed='true'] {
+  box-shadow: none;
+}
+
+/* Media placeholders: neutral, not a blue glow. */
+.latest__media,
+.tl-video__facade {
+  background: var(--bg-inset);
+}
+
+.tl-video__facade {
+  background: linear-gradient(160deg, #1d2025, #0e0f11);
+}
+
+.footer {
+  background: none;
+}
+
+/* Text links and accents read as one colour. */
+.tile__link,
+.tl-link,
+.keyfold summary {
+  color: var(--accent);
+}
+
+/* Timeline filters: project and year above the status chips. */
+.tl-toolbar {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 10px;
+}
+
+.tl-toolbar .select {
+  flex: 0 1 220px;
+  min-width: 0;
+}
+
+.tl-toolbar__reset {
+  margin-left: 4px;
+}
+
+.tl-toolbar__reset svg {
+  width: 14px;
+  height: 14px;
+}
+
+.tl-empty {
+  margin: 24px 0;
+  color: var(--text-muted);
+}
+
+/* ── Editorial ──────────────────────────────────────────────────────────── */
+
+/* Topics read as a line of text, not a row of chips. Language tags keep
+   their logo, which already sets them apart. */
+.tagrow {
+  gap: 4px 0;
+}
+
+.tag {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-faint);
+}
+
+.tag + .tag::before {
+  content: '·';
+  margin: 0 7px;
+  color: var(--border-strong);
+}
+
+.tag--language {
+  padding: 0;
+  gap: 6px;
+  color: var(--text-muted);
+}
+
+.tag--language + .tag--language::before {
+  content: none;
+}
+
+.tagrow:has(.tag--language) {
+  gap: 6px 14px;
+}
+
+.tag--language .tag__n {
+  color: var(--text-faint);
+}
+
+/* Status flags: a word in the status colour, sentence case. */
+.card__flag {
+  display: inline-block;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.card__flag::first-letter {
+  text-transform: uppercase;
+}
+
+.card__flag--private,
+.card__flag--research,
+.card__flag--preview,
+.card__flag--archived {
+  background: none;
+}
+
+/* Metrics: an open row between two hairlines. */
+.metrics {
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+}
+
+.metric {
+  padding: 16px 22px;
+}
+
+.metric:first-child {
+  padding-left: 0;
+}
+
+@media (max-width: 720px) {
+  .metric {
+    padding: 14px 16px;
+  }
+
+  .metric:nth-child(odd) {
+    padding-left: 0;
+  }
+}
+
+/* Explore: a quiet directory, two columns with rules between the entries. */
+.tiles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+  border-top: 1px solid var(--border);
+}
+
+.tile {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 6px;
+  align-items: start;
+  padding: 22px 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+}
+
+.tile > :not(.tile__icon) {
+  grid-column: 2;
+}
+
+.tile__icon {
+  grid-row: 1 / span 4;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.tile__tags {
+  margin-top: 4px;
+}
+
+.tile__link {
+  margin-top: 6px;
+}
+
+.tile:hover {
+  border-color: var(--border);
+}
+
+.tile:hover .tile__title {
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

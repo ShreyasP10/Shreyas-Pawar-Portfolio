@@ -1,0 +1,315 @@
+/* ── Stack pane ─────────────────────────────────────────────────────────── */
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 4px;
+  margin-bottom: 16px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.metric {
+  min-width: 0;
+  padding: 8px 13px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.metric + .metric {
+  border-left: 1px solid var(--border);
+}
+
+.metric__v {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.metric__k {
+  min-width: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.language-logo {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 1px 1px rgba(10, 12, 20, 0.16));
+}
+
+.domain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+}
+
+.domain-card {
+  min-width: 0;
+  min-height: 38px;
+  padding: 6px 8px 6px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease),
+    transform 0.24s var(--spring);
+}
+
+.domain-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.domain-card__name {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 650;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.domain-card__count {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  background: var(--bg-inset);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--text-muted);
+}
+
+.cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cloud__tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s, transform 0.24s var(--spring);
+}
+
+.cloud__tag:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: var(--accent-soft);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+/* Everything that can be pressed gives way and springs back, so the whole
+   page answers a click the way the tabs do. */
+.cloud__tag:active,
+.domain-card:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.cloud__tag b {
+  color: var(--text-faint);
+  font-weight: 500;
+  margin-left: 5px;
+}
+
+.section {
+  margin-bottom: 22px;
+}
+
+.section__title {
+  margin: 0 0 9px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.stack-pane .section {
+  margin-bottom: 18px;
+}
+
+.section__hint {
+  margin: -3px 0 11px;
+  max-width: 74ch;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ── Charts ─────────────────────────────────────────────────────────────── */
+
+/* All drawn in components/Charts.tsx as plain SVG. Colour lives here rather
+   than in the markup, so the charts follow the theme like everything else;
+   only the per-language hues are set on the elements themselves. */
+
+.chart {
+  margin: 0;
+  padding: 12px 12px 10px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Axis labels are sized in the viewBox's units, so a chart squeezed into a
+     phone would scale them down to nothing. Below this it scrolls instead. */
+  min-width: 600px;
+}
+
+.chart__grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.chart__tick {
+  fill: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+/* Bars are deliberately neutral: the accent belongs to the area, which is the
+   line worth reading, and two accent-coloured series would fight. */
+.chart__bar {
+  fill: color-mix(in srgb, var(--text-faint) 42%, transparent);
+}
+
+.chart__area {
+  fill: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.chart__line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  /* pathLength is 1 on the element, so one dash covers the whole line and the
+     draw-in animation is a single offset from 1 to 0. */
+  stroke-dasharray: 1;
+}
+
+.chart__dot {
+  fill: var(--accent);
+  stroke: var(--bg-panel);
+  stroke-width: 1.4;
+}
+
+.chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 8px 2px 0;
+  font-size: 11.5px;
+  color: var(--text-faint);
+}
+
+.chart__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart__key::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.chart__key--area::before {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  border: 1.5px solid var(--accent);
+}
+
+.chart__key--bar::before {
+  background: color-mix(in srgb, var(--text-faint) 42%, transparent);
+}
+
+/* The timeline needs a minimum width to stay readable; below that it scrolls
+   inside its own card rather than shrinking the labels into nothing. */
+.chart--lanes {
+  padding: 10px 6px 8px;
+}
+
+.chart__scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.chart--lanes svg {
+  min-width: 680px;
+}
+
+.lane {
+  cursor: pointer;
+}
+
+.lane:focus {
+  outline: none;
+}
+
+.lane__hit {
+  fill: transparent;
+  transition: fill 0.15s var(--ease);
+}
+
+.lane:hover .lane__hit {
+  fill: var(--bg-hover);
+}
+
+.lane:focus-visible .lane__hit {
+  fill: var(--bg-hover);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.lane__name {
+  fill: var(--text-muted);
+  font-size: 10.5px;
+  font-weight: 650;
+}
+
+.lane:hover .lane__name {
+  fill: var(--text);
+}
+
+.lane__bar {
+  transition: filter 0.2s var(--ease);
+}
+
+.lane:hover .lane__bar {
+  filter: brightness(1.15);
+}
+
+.lane__end {
+  stroke: var(--bg-panel);
+  stroke-width: 1.6;
+}

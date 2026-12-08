@@ -1,0 +1,142 @@
+/* ── More contrast on request ───────────────────────────────────────────── */
+
+/* A visitor who asked the system for more contrast gets stronger edges and
+   darker secondary text. Only the tokens change, so both themes follow. */
+@media (prefers-contrast: more) {
+  :root {
+    --bg: light-dark(#ffffff, #000000);
+    --bg-panel: light-dark(#ffffff, #0b0c0d);
+    --border: light-dark(#6e6a61, #8d9097);
+    --border-strong: light-dark(#17181c, #ececec);
+    --text: light-dark(#000000, #ffffff);
+    --text-muted: light-dark(#23252a, #dcdde0);
+    --text-faint: light-dark(#34363c, #c6c8cc);
+    --accent: light-dark(#7d2d0a, #ffab85);
+    --accent-2: light-dark(#6a2608, #ffbfa2);
+  }
+
+  :focus-visible {
+    outline-width: 3px;
+  }
+
+  .post__step-t,
+  .tl-link,
+  .pp-related__title {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+/* ── Print ──────────────────────────────────────────────────────────────── */
+
+/* A post or a project page on paper or as a PDF: the content in ink on
+   white, without the bars, buttons and the ways to other pages. */
+@media print {
+  @page {
+    margin: 18mm 16mm;
+  }
+
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --bg-panel: #ffffff;
+    --bg-inset: #f3f3f3;
+    --border: #b9b9b9;
+    --border-strong: #6f6f6f;
+    --text: #000000;
+    --text-muted: #1f1f1f;
+    --text-faint: #3d3d3d;
+    --accent: #7d2d0a;
+    --shadow-md: none;
+    --shadow-lg: none;
+  }
+
+  html,
+  body {
+    background: #ffffff;
+    overflow: visible;
+  }
+
+  body {
+    font-size: 11pt;
+  }
+
+  .topbar,
+  .footer,
+  .scrim,
+  .lightbox,
+  .pp-actions,
+  .post__actions,
+  .post__nav,
+  .post__related,
+  .tl-feed,
+  .tl-video__play,
+  .btn {
+    display: none !important;
+  }
+
+  /* A video without a still is a dark box on paper; its title and link stay. */
+  .tl-video__frame:not(:has(img, video)) {
+    display: none;
+  }
+
+  /* Nothing waits for a scroll or an entrance on paper. */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  [data-reveal],
+  .card,
+  .pane {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .main,
+  .post {
+    max-width: none;
+    padding-top: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  .pp-label {
+    break-after: avoid;
+  }
+
+  figure,
+  table,
+  pre,
+  .metric,
+  .pp-entry,
+  .pp-release,
+  .help {
+    break-inside: avoid;
+  }
+
+  /* Folded sections (features, changelog, release notes) print opened. */
+  details::details-content {
+    display: block;
+    content-visibility: visible;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  /* Where a link in the text leads, since paper cannot be clicked. */
+  .post__p a[href^='http']::after,
+  .readme a[href^='http']::after,
+  .prose a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+    color: var(--text-faint);
+    word-break: break-all;
+  }
+}
