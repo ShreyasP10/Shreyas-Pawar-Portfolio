@@ -1034,3 +1034,15 @@ a.tl-year__label:focus-visible {
   font-size: 12px;
   color: #a9b0bd;
 }
+
+/* Tag filters are buttons in the timeline tab, not links to tag pages. */
+button.tagp__chip {
+  background: none;
+  cursor: pointer;
+}
+
+button.tagp__chip[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}

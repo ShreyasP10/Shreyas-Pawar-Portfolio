@@ -11,6 +11,7 @@ import ProjectPanel from './ProjectPanel'
 import ProjectsPane from './ProjectsPane'
 import RequestModal from './RequestModal'
 import ThemeToggle from './ThemeToggle'
+import TimelinePane from './TimelinePane'
 import { I18nProvider, useI18n } from '@/lib/site/i18n'
 import SocialLinks from './SocialLinks'
 import TopSearch from './TopSearch'
@@ -271,6 +272,8 @@ function ShellContent() {
             />
           ) : tab === 'projects' ? (
             <ProjectsPane projects={projects} onOpen={openDetail} />
+          ) : tab === 'timeline' ? (
+            <TimelinePane projects={projects} onOpenProject={openDetail} />
           ) : (
             <section className="pane">
               <h1 className="band__title">{labels[tab]}</h1>
