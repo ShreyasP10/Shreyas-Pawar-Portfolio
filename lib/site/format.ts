@@ -15,6 +15,12 @@ export function formatRelative(iso: string): string {
   return `${years} year${years === 1 ? '' : 's'} ago`
 }
 
+export function formatMonth(iso: string): string {
+  const date = new Date(iso)
+  if (!iso || !Number.isFinite(date.getTime())) return '—'
+  return date.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+}
+
 const LANGUAGE_HUES: Record<string, number> = {
   Python: 214,
   'C++': 238,

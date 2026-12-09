@@ -67,7 +67,7 @@ export default function ProjectCard({
         )}
         <span className="card__title">{project.title}</span>
         {project.isPrivate ? (
-          <span className="card__private">{t('private')}</span>
+          <span className="card__flag card__flag--private">{t('private')}</span>
         ) : (
           project.status !== 'active' && (
             <span className={`card__flag card__flag--${project.status}`}>{t(project.status)}</span>

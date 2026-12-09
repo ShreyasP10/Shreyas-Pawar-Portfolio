@@ -37,6 +37,6 @@ export const PRIVATE_PROJECTS: Project[] = [
     'CropIQ',
     'AI-powered crop disease detection platform with an Android app (Java + Kotlin) and admin dashboard. A TensorFlow/TensorFlow Lite CNN identifies crop diseases, recommends treatment and prevention, and pushes updates through Firebase.',
     ['android', 'tensorflow', 'firebase', 'computer-vision'],
-    { language: 'Kotlin', noRequests: true },
+    { language: 'Kotlin' },
   ),
 ]

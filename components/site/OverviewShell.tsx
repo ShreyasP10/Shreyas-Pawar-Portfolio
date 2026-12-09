@@ -2,11 +2,13 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { asset } from '@/lib/site/basePath'
-import { loadProjects, snapshotProjects } from '@/lib/site/github'
+import { loadProjects, snapshotProjects, sortProjects } from '@/lib/site/github'
 import type { DataSource, Project } from '@/lib/site/types'
 import { usePrefersReducedMotion, useRevealRoot } from '@/lib/site/useMotion'
 import { TABS, useAppState, type Tab } from '@/lib/site/useAppState'
 import OverviewPane from './OverviewPane'
+import ProjectPanel from './ProjectPanel'
+import ProjectsPane from './ProjectsPane'
 import RequestModal from './RequestModal'
 import ThemeToggle from './ThemeToggle'
 import { I18nProvider, useI18n } from '@/lib/site/i18n'
@@ -52,7 +54,7 @@ export default function OverviewShell() {
 
 function ShellContent() {
   const { labels, t } = useI18n()
-  const [{ tab, request, requestFor }, navigate] = useAppState()
+  const [{ tab, project: openName, request, requestFor }, navigate] = useAppState()
   const [projects, setProjects] = useState<Project[]>(snapshotProjects)
   const [source, setSource] = useState<DataSource>('snapshot')
   const tabsRef = useRef<HTMLElement>(null)
@@ -116,13 +118,9 @@ function ShellContent() {
 
   const openDetail = useCallback(
     (name: string) => {
-      const project = projects.find((p) => p.name === name)
-      if (!project) return
-      const url = project.homepage || project.html_url
-      if (!url) return
-      window.open(url, '_blank', 'noopener,noreferrer')
+      navigate({ project: name })
     },
-    [projects],
+    [navigate],
   )
 
   const startRequest = useCallback(
@@ -142,6 +140,9 @@ function ShellContent() {
   )
 
   const closeRequest = useCallback(() => navigate({ request: false }), [navigate])
+
+  const orderedProjects = sortProjects(projects, 'featured')
+  const panelProject = openName ? projects.find((p) => p.name === openName) ?? null : null
 
   const selectTab = useCallback(
     (next: Tab) => {
@@ -268,6 +269,8 @@ function ShellContent() {
               onOpenProject={openDetail}
               onStartRequest={() => startRequest()}
             />
+          ) : tab === 'projects' ? (
+            <ProjectsPane projects={projects} onOpen={openDetail} />
           ) : (
             <section className="pane">
               <h1 className="band__title">{labels[tab]}</h1>
@@ -276,6 +279,16 @@ function ShellContent() {
           )}
         </div>
       </main>
+
+      {panelProject && (
+        <ProjectPanel
+          project={panelProject}
+          projects={orderedProjects}
+          onClose={() => navigate({ project: null })}
+          onOpen={openDetail}
+          onRequest={startRequest}
+        />
+      )}
 
       <footer className="footer">
         <div className="footer__inner">

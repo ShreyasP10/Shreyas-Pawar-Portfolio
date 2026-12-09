@@ -40,7 +40,7 @@ const config: SiteConfig = {
 
   showForks: false,
   showArchived: false,
-  showAllByDefault: false,
+  showAllByDefault: true,
 
   overrides: {
     Resolvance: {
