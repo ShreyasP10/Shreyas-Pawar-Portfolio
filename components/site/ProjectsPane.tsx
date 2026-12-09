@@ -27,15 +27,28 @@ const VISIBILITY: { key: Visibility; label: string }[] = [
 export default function ProjectsPane({
   projects,
   onOpen,
+  query: queryProp,
+  onQueryChange,
+  language: languageProp,
+  onLanguageChange,
 }: {
   projects: Project[]
   onOpen: (name: string) => void
+  /** Controlled by the shell so the Stack tab can hand over a filter. */
+  query?: string
+  onQueryChange?: (value: string) => void
+  language?: string
+  onLanguageChange?: (value: string) => void
 }) {
   const { t, labels } = useI18n()
-  const [query, setQuery] = useState('')
+  const [localQuery, setLocalQuery] = useState('')
   const [category, setCategory] = useState<string>('all')
   const [visibility, setVisibility] = useState<Visibility>('all')
-  const [language, setLanguage] = useState('all')
+  const [localLanguage, setLocalLanguage] = useState('all')
+  const query = queryProp ?? localQuery
+  const language = languageProp ?? localLanguage
+  const setQuery = onQueryChange ?? setLocalQuery
+  const setLanguage = onLanguageChange ?? setLocalLanguage
   const [sort, setSort] = useState<SortKey>('featured')
   const [showAll, setShowAll] = useState(config.showAllByDefault)
   const [view, setView] = useState<'grid' | 'list'>(() => {

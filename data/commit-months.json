@@ -1,0 +1,339 @@
+{
+  "generatedAt": "2026-12-09T14:32:54.741Z",
+  "repos": {
+    "LifeLensIQ-Web": {
+      "months": {
+        "2026-12": 3,
+        "2026-11": 21,
+        "2026-10": 1,
+        "2026-09": 18,
+        "2026-08": 44
+      },
+      "total": 87,
+      "first": "2026-08",
+      "last": "2026-12",
+      "mode": "owner"
+    },
+    "Resolvance": {
+      "months": {
+        "2026-09": 36,
+        "2026-08": 9
+      },
+      "total": 45,
+      "first": "2026-08",
+      "last": "2026-09",
+      "mode": "owner"
+    },
+    "Offline-Mesh-Communication-Android-Application": {
+      "months": {
+        "2026-09": 21
+      },
+      "total": 21,
+      "first": "2026-09",
+      "last": "2026-09",
+      "mode": "owner"
+    },
+    "Checkerboard-Rendering": {
+      "months": {
+        "2026-12": 30,
+        "2026-11": 83,
+        "2026-10": 41,
+        "2026-09": 2
+      },
+      "total": 156,
+      "first": "2026-09",
+      "last": "2026-12",
+      "mode": "contributor"
+    },
+    "KAN": {
+      "months": {},
+      "total": 0,
+      "first": null,
+      "last": null,
+      "mode": "owner"
+    },
+    "Edge-Optimized-POS-Analytics": {
+      "months": {
+        "2026-11": 3
+      },
+      "total": 3,
+      "first": "2026-11",
+      "last": "2026-11",
+      "mode": "contributor"
+    },
+    "Kepler-404": {
+      "months": {
+        "2026-07": 7,
+        "2026-06": 4
+      },
+      "total": 11,
+      "first": "2026-06",
+      "last": "2026-07",
+      "mode": "owner"
+    },
+    "Notes-Application-using-JavaFX": {
+      "months": {
+        "2026-09": 1,
+        "2026-07": 5,
+        "2026-06": 1,
+        "2026-05": 1,
+        "2025-09": 1,
+        "2025-07": 2,
+        "2025-06": 1,
+        "2025-05": 3,
+        "2025-01": 1,
+        "2024-12": 3
+      },
+      "total": 19,
+      "first": "2024-12",
+      "last": "2026-09",
+      "mode": "owner"
+    },
+    "Data-Science": {
+      "months": {
+        "2026-07": 1,
+        "2026-06": 7
+      },
+      "total": 8,
+      "first": "2026-06",
+      "last": "2026-07",
+      "mode": "owner"
+    },
+    "ConeectLink": {
+      "months": {
+        "2025-06": 7
+      },
+      "total": 7,
+      "first": "2025-06",
+      "last": "2025-06",
+      "mode": "owner"
+    },
+    "Smart-City-Traffic-Forcasting": {
+      "months": {
+        "2026-10": 7
+      },
+      "total": 7,
+      "first": "2026-10",
+      "last": "2026-10",
+      "mode": "owner"
+    },
+    "AURA-AGI": {
+      "months": {
+        "2026-10": 16,
+        "2026-09": 22
+      },
+      "total": 38,
+      "first": "2026-09",
+      "last": "2026-10",
+      "mode": "owner"
+    },
+    "SIH-Internal": {
+      "months": {
+        "2026-09": 2
+      },
+      "total": 2,
+      "first": "2026-09",
+      "last": "2026-09",
+      "mode": "owner"
+    },
+    "Tensorflow": {
+      "months": {
+        "2026-10": 6,
+        "2026-09": 14,
+        "2026-08": 8,
+        "2026-07": 8
+      },
+      "total": 36,
+      "first": "2026-07",
+      "last": "2026-10",
+      "mode": "owner"
+    },
+    "camptel-ai": {
+      "months": {
+        "2026-08": 1,
+        "2026-07": 16
+      },
+      "total": 17,
+      "first": "2026-07",
+      "last": "2026-08",
+      "mode": "owner"
+    },
+    "Sportify-Web-API": {
+      "months": {
+        "2026-04": 1,
+        "2025-07": 4
+      },
+      "total": 5,
+      "first": "2025-07",
+      "last": "2026-04",
+      "mode": "owner"
+    },
+    "MSBTE-Result-Fetcher": {
+      "months": {
+        "2026-07": 3
+      },
+      "total": 3,
+      "first": "2026-07",
+      "last": "2026-07",
+      "mode": "owner"
+    },
+    "GeoGuide": {
+      "months": {
+        "2026-07": 2,
+        "2026-06": 3,
+        "2025-07": 3,
+        "2025-06": 1,
+        "2025-04": 1,
+        "2025-03": 2,
+        "2025-02": 10,
+        "2025-01": 3
+      },
+      "total": 25,
+      "first": "2025-01",
+      "last": "2026-07",
+      "mode": "owner"
+    },
+    "ML-": {
+      "months": {
+        "2026-07": 1,
+        "2026-06": 1
+      },
+      "total": 2,
+      "first": "2026-06",
+      "last": "2026-07",
+      "mode": "owner"
+    },
+    "PlantIQ": {
+      "months": {
+        "2025-02": 8
+      },
+      "total": 8,
+      "first": "2025-02",
+      "last": "2025-02",
+      "mode": "owner"
+    },
+    "QuizApp": {
+      "months": {
+        "2025-02": 1,
+        "2025-01": 2
+      },
+      "total": 3,
+      "first": "2025-01",
+      "last": "2025-02",
+      "mode": "owner"
+    },
+    "CropIQ-Web-Portal": {
+      "months": {
+        "2026-09": 5,
+        "2026-08": 7,
+        "2026-07": 12,
+        "2026-06": 5,
+        "2026-05": 7
+      },
+      "total": 36,
+      "first": "2026-05",
+      "last": "2026-09",
+      "mode": "owner"
+    },
+    "Hotel-Management-Application---StayEase": {
+      "months": {
+        "2025-09": 1,
+        "2025-07": 1,
+        "2025-04": 3
+      },
+      "total": 5,
+      "first": "2025-04",
+      "last": "2025-09",
+      "mode": "owner"
+    },
+    "SeatWise": {
+      "months": {
+        "2026-04": 5,
+        "2025-09": 1,
+        "2025-08": 2,
+        "2025-07": 7
+      },
+      "total": 15,
+      "first": "2025-07",
+      "last": "2026-04",
+      "mode": "owner"
+    },
+    "Smart-Browser-Home-Page": {
+      "months": {
+        "2026-06": 12
+      },
+      "total": 12,
+      "first": "2026-06",
+      "last": "2026-06",
+      "mode": "owner"
+    },
+    "Blog-App": {
+      "months": {
+        "2026-07": 4,
+        "2026-06": 3,
+        "2025-05": 1,
+        "2025-04": 1
+      },
+      "total": 9,
+      "first": "2025-04",
+      "last": "2026-07",
+      "mode": "owner"
+    },
+    "7Segment-Display-Controller": {
+      "months": {
+        "2026-07": 1
+      },
+      "total": 1,
+      "first": "2026-07",
+      "last": "2026-07",
+      "mode": "owner"
+    },
+    "Ecommerce-Application-using-Java-Angular": {
+      "months": {
+        "2026-07": 1
+      },
+      "total": 1,
+      "first": "2026-07",
+      "last": "2026-07",
+      "mode": "owner"
+    },
+    "Algorithm": {
+      "months": {
+        "2026-07": 1
+      },
+      "total": 1,
+      "first": "2026-07",
+      "last": "2026-07",
+      "mode": "owner"
+    },
+    "PayNow": {
+      "months": {
+        "2026-07": 11,
+        "2026-06": 1
+      },
+      "total": 12,
+      "first": "2026-06",
+      "last": "2026-07",
+      "mode": "contributor"
+    },
+    "LifeLensIQ-App": {
+      "months": {
+        "2026-08": 29
+      },
+      "total": 29,
+      "first": "2026-08",
+      "last": "2026-08",
+      "mode": "owner"
+    },
+    "Chatrix": {
+      "months": {
+        "2026-08": 16,
+        "2026-07": 44
+      },
+      "total": 60,
+      "first": "2026-07",
+      "last": "2026-08",
+      "mode": "owner"
+    }
+  }
+}

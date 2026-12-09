@@ -15,6 +15,24 @@ export function commitWeeks(): CommitWeek[] {
   return (data as { weeks: CommitWeek[] }).weeks
 }
 
+/** The weeks starting on or after `since` (epoch ms). */
+export function weeksSince(weeks: readonly CommitWeek[], since: number): CommitWeek[] {
+  return weeks.filter((w) => Date.parse(w.week) >= since)
+}
+
+export function commitSummary(weeks: readonly CommitWeek[]): {
+  total: number
+  perWeek: number
+  peak: number
+} {
+  const total = weeks.reduce((sum, w) => sum + w.commits, 0)
+  return {
+    total,
+    perWeek: weeks.length ? Math.round((total / weeks.length) * 10) / 10 : 0,
+    peak: Math.max(0, ...weeks.map((w) => w.commits)),
+  }
+}
+
 /** Latest push anywhere on the public profile, newer than any featured repo. */
 export function latestPush(): string {
   return (data as { latestPush?: string }).latestPush ?? ''

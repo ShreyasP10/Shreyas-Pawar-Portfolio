@@ -222,41 +222,54 @@
   background: color-mix(in srgb, var(--text-faint) 45%, transparent);
 }
 
-/* Table view: every number of the chart, for reading and for screen readers. */
-.chart__table {
-  margin-top: 10px;
-  font-size: 13px;
+/* Year controls for the project timeline. January is always the first column,
+   so paging years is the only way the month axis moves. */
+.chart__yearbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 2px 8px 10px;
 }
 
-.chart__table summary {
-  width: fit-content;
-  color: var(--accent);
-  font-weight: 600;
+.chart__yearbtn {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 14px;
   cursor: pointer;
 }
 
-.chart__table table {
-  width: 100%;
-  max-width: 520px;
-  margin-top: 10px;
-  border-collapse: collapse;
+.chart__yearbtn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.chart__yearbtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.chart__yearbtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.chart__yearlabel {
+  min-width: 4ch;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 650;
+  text-align: center;
   font-variant-numeric: tabular-nums;
-}
-
-.chart__table th,
-.chart__table td {
-  padding: 6px 10px 6px 0;
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-}
-
-.chart__table thead th {
-  font-weight: 600;
-  color: var(--text-faint);
-}
-
-.chart__table tbody th {
-  font-weight: 500;
 }
 
 /* Lanes: the accent for what is current, quiet ink for the rest. */

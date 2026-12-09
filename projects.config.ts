@@ -13,6 +13,7 @@ export interface ProjectOverride {
 export interface SiteConfig {
   username: string
   featured: string[]
+  contributions: string[]
   hidden: string[]
   showForks: boolean
   showArchived: boolean
@@ -35,6 +36,8 @@ const config: SiteConfig = {
     'camptel-ai',
     'Notes-Application-using-JavaFX',
   ],
+
+  contributions: ['Checkerboard-Rendering', 'Edge-Optimized-POS-Analytics', 'PayNow'],
 
   hidden: ['ShreyasP10', 'Shreyas-Pawar-Portfolio'],
 
@@ -109,6 +112,30 @@ const config: SiteConfig = {
         'Lightweight JavaFX desktop app for creating, organizing and managing notes through a clean, intuitive interface.',
       category: 'Desktop',
       topics: ['java', 'javafx', 'desktop', 'notes'],
+      status: 'active',
+    },
+    'Checkerboard-Rendering': {
+      title: 'Checkerboard Rendering',
+      description:
+        'Open-source contribution to a native Vulkan/DX12 graphics mod that reconstructs PS4 Pro-style checkerboard frames in Red Dead Redemption 2 on PC.',
+      category: 'Desktop',
+      topics: ['c++', 'vulkan', 'graphics', 'open-source'],
+      status: 'active',
+    },
+    'Edge-Optimized-POS-Analytics': {
+      title: 'Edge POS Analytics',
+      description:
+        'Open-source contribution to a hybrid edge-cloud POS analytics architecture with a KAN gate, circuit breakers, rate limiting and idempotency.',
+      category: 'AI & Data',
+      topics: ['python', 'edge-ai', 'analytics', 'open-source'],
+      status: 'active',
+    },
+    PayNow: {
+      title: 'PayNow',
+      description:
+        'Open-source contribution to a local-only Flutter digital-wallet demo covering payments, budgets, investments, loans and rewards.',
+      category: 'Mobile',
+      topics: ['flutter', 'dart', 'fintech', 'open-source'],
       status: 'active',
     },
   },

@@ -82,6 +82,18 @@ export function snapshotProjects(): Project[] {
   return build(snapshot as GitHubRepo[])
 }
 
+/**
+ * Forked repositories Shreyas has actually committed to. They are part of the
+ * Stack view but stay out of the projects tab, where every card means his own
+ * project.
+ */
+export function contributionProjects(): Project[] {
+  const names = new Set(config.contributions)
+  return (snapshot as GitHubRepo[])
+    .filter((repo) => names.has(repo.name))
+    .map(toProject)
+}
+
 export async function loadProjects(signal?: AbortSignal): Promise<ProjectsResult> {
   try {
     const res = await fetch(

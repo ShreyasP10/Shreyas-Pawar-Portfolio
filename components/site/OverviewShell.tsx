@@ -1,8 +1,13 @@
 'use client'
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { asset } from '@/lib/site/basePath'
-import { loadProjects, snapshotProjects, sortProjects } from '@/lib/site/github'
+import {
+  contributionProjects,
+  loadProjects,
+  snapshotProjects,
+  sortProjects,
+} from '@/lib/site/github'
 import type { DataSource, Project } from '@/lib/site/types'
 import { usePrefersReducedMotion, useRevealRoot } from '@/lib/site/useMotion'
 import { TABS, useAppState, type Tab } from '@/lib/site/useAppState'
@@ -10,6 +15,7 @@ import OverviewPane from './OverviewPane'
 import ProjectPanel from './ProjectPanel'
 import ProjectsPane from './ProjectsPane'
 import RequestModal from './RequestModal'
+import StackPane from './StackPane'
 import ThemeToggle from './ThemeToggle'
 import TimelinePane from './TimelinePane'
 import { I18nProvider, useI18n } from '@/lib/site/i18n'
@@ -35,6 +41,8 @@ const TAB_ICONS: Record<Tab, () => React.ReactNode> = {
   contact: MailIcon,
 }
 
+const CONTRIBUTIONS = contributionProjects()
+
 function tick() {
   if (typeof navigator === 'undefined' || !navigator.vibrate) return
   if (!matchMedia('(pointer: coarse)').matches) return
@@ -58,6 +66,11 @@ function ShellContent() {
   const [{ tab, project: openName, request, requestFor }, navigate] = useAppState()
   const [projects, setProjects] = useState<Project[]>(snapshotProjects)
   const [source, setSource] = useState<DataSource>('snapshot')
+  // Search text and the language filter live here rather than in the projects
+  // tab, so the Stack tab can hand either one over when you pick a topic or a
+  // language there.
+  const [query, setQuery] = useState('')
+  const [language, setLanguage] = useState('all')
   const tabsRef = useRef<HTMLElement>(null)
   const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null)
   const shellRef = useRevealRoot<HTMLDivElement>()
@@ -143,7 +156,15 @@ function ShellContent() {
   const closeRequest = useCallback(() => navigate({ request: false }), [navigate])
 
   const orderedProjects = sortProjects(projects, 'featured')
-  const panelProject = openName ? projects.find((p) => p.name === openName) ?? null : null
+
+  const stackProjects = useMemo(() => {
+    const names = new Set(projects.map((p) => p.name))
+    return [...projects, ...CONTRIBUTIONS.filter((p) => !names.has(p.name))]
+  }, [projects])
+
+  const panelProject = openName
+    ? stackProjects.find((p) => p.name === openName) ?? null
+    : null
 
   const selectTab = useCallback(
     (next: Tab) => {
@@ -173,6 +194,17 @@ function ShellContent() {
       tabsRef.current?.querySelectorAll<HTMLElement>('[role="tab"]')[next]?.focus()
     },
     [selectTab, tab],
+  )
+
+  // A language is a filter rather than a search term: "C" as free text matches
+  // every description with a c in it.
+  const showLanguage = useCallback(
+    (name: string) => {
+      setQuery('')
+      setLanguage(name)
+      selectTab('projects')
+    },
+    [selectTab],
   )
 
   return (
@@ -271,9 +303,22 @@ function ShellContent() {
               onStartRequest={() => startRequest()}
             />
           ) : tab === 'projects' ? (
-            <ProjectsPane projects={projects} onOpen={openDetail} />
+            <ProjectsPane
+              projects={projects}
+              onOpen={openDetail}
+              query={query}
+              onQueryChange={setQuery}
+              language={language}
+              onLanguageChange={setLanguage}
+            />
           ) : tab === 'timeline' ? (
             <TimelinePane projects={projects} onOpenProject={openDetail} />
+          ) : tab === 'stack' ? (
+            <StackPane
+              projects={stackProjects}
+              onLanguageSelect={showLanguage}
+              onOpenProject={openDetail}
+            />
           ) : (
             <section className="pane">
               <h1 className="band__title">{labels[tab]}</h1>
