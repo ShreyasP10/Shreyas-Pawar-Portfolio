@@ -23,9 +23,10 @@ export const profile: Profile = {
   socialLinks: {
     linkedin: "https://www.linkedin.com/in/shreyaspawar10/",
     github: "https://github.com/ShreyasP10",
+    indiedb: "https://www.indiedb.com/members/shreyaspawar/",
     instagram: "https://www.instagram.com/shreyas_p10",
     leetcode: "https://leetcode.com/u/ShreyasPawar10/",
-    twitter: "https://x.com/ShreyasP10",
+    twitter: "https://x.com/ShreyasPawar_",
     whatsapp: "https://wa.me/919999999999",
   },
   bio: "I began my journey in technology at the start of my Diploma in Information Technology after 10th, building a strong foundation in C, C++, Java, Python, Kotlin, HTML, CSS, JavaScript, ReactJS and MySQL. I am currently pursuing a B.Tech in Computer Engineering at A.P. Shah Institute of Technology, Thane.\n\nOver the years I have gained hands-on experience in Android development (Java & Kotlin), Flutter app development through an internship during my diploma, and Data Science projects. I have a solid grasp of Java, Kotlin and Python, and I am actively enhancing my problem-solving skills by learning Data Structures and Algorithms in Python.\n\nMy goal is to leverage my programming expertise to create impactful, real-world applications — from encrypted messaging apps and satellite-imagery AI prototypes to campus intelligence platforms and crop disease detection — and continue growing with modern technologies.",

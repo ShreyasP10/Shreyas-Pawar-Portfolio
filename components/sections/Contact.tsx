@@ -7,9 +7,11 @@ import { Reveal } from "../Reveal";
 import { SectionHeading } from "../SectionHeading";
 import {
   GitHubIcon,
+  IndieDBIcon,
   LinkedInIcon,
   MailIcon,
   MapPinIcon,
+  XIcon,
 } from "../icons";
 
 type Status = { type: "idle" | "loading" | "success" | "error"; text: string };
@@ -88,6 +90,18 @@ export function Contact() {
       value: "linkedin.com/in/shreyaspawar10",
       href: profile.socialLinks.linkedin,
       Icon: LinkedInIcon,
+    },
+    {
+      label: "IndieDB",
+      value: "indiedb.com/members/shreyaspawar",
+      href: profile.socialLinks.indiedb,
+      Icon: IndieDBIcon,
+    },
+    {
+      label: "X",
+      value: "@ShreyasPawar_",
+      href: profile.socialLinks.twitter,
+      Icon: XIcon,
     },
   ];
 

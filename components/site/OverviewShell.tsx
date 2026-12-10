@@ -18,6 +18,8 @@ import RequestModal from './RequestModal'
 import StackPane from './StackPane'
 import ThemeToggle from './ThemeToggle'
 import TimelinePane from './TimelinePane'
+import AboutPane from './AboutPane'
+import ContactPane from './ContactPane'
 import { I18nProvider, useI18n } from '@/lib/site/i18n'
 import SocialLinks from './SocialLinks'
 import TopSearch from './TopSearch'
@@ -319,6 +321,10 @@ function ShellContent() {
               onLanguageSelect={showLanguage}
               onOpenProject={openDetail}
             />
+          ) : tab === 'about' ? (
+            <AboutPane projects={projects} onStartRequest={() => startRequest()} />
+          ) : tab === 'contact' ? (
+            <ContactPane onStartRequest={() => startRequest()} />
           ) : (
             <section className="pane">
               <h1 className="band__title">{labels[tab]}</h1>

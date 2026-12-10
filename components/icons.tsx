@@ -108,6 +108,34 @@ export function InstagramIcon({ className }: IconProps) {
   );
 }
 
+export function XIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.96 6.82H1.69l7.73-8.84L1.25 2.25h6.82l4.71 6.23 5.46-6.23Zm-1.16 17.52h1.83L7.01 4.12H5.04l12.04 15.65Z" />
+    </svg>
+  );
+}
+
+export function IndieDBIcon({ className }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M7.2 8.2h9.6c1.6 0 2.9 1.2 3.1 2.8l.7 4.6a2.2 2.2 0 0 1-3.8 1.9l-1.6-1.7H8.8l-1.6 1.7a2.2 2.2 0 0 1-3.8-1.9l.7-4.6c.2-1.6 1.5-2.8 3.1-2.8Z" />
+      <path d="M7.8 12h2.4M9 10.8v2.4" />
+      <circle cx="15.2" cy="11.5" r="0.7" fill="currentColor" stroke="none" />
+      <circle cx="16.8" cy="13.1" r="0.7" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 export function LeetCodeIcon({ className }: IconProps) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

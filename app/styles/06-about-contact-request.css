@@ -201,6 +201,9 @@
 }
 
 .channel__name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
   margin: 0;
   font-size: 15px;
   font-weight: 720;

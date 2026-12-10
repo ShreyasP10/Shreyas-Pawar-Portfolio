@@ -1,6 +1,7 @@
 export interface SocialLinks {
   linkedin: string;
   github: string;
+  indiedb: string;
   instagram: string;
   leetcode: string;
   twitter: string;

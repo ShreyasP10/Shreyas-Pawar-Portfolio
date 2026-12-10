@@ -56,6 +56,14 @@ export function GitHubIcon({ size = 16 }: { size?: number }) {
   )
 }
 
+export function LinkedInIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden>
+      <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z" />
+    </svg>
+  )
+}
+
 export function LinkIcon() {
   return (
     <svg {...base} width={14} height={14}>
@@ -290,12 +298,25 @@ export function InstagramIcon({ size = 16 }: { size?: number }) {
   )
 }
 
+export function IndieDBIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg {...base} width={size} height={size}>
+      <path d="M4.8 5.5h6.4c1.3 0 2.3 1 2.5 2.3l.5 3.1a1.7 1.7 0 0 1-2.9 1.5l-1-1.1H5.7l-1 1.1a1.7 1.7 0 0 1-2.9-1.5l.5-3.1c.2-1.3 1.2-2.3 2.5-2.3Z" />
+      <path d="M5.3 8h1.8M6.2 7.1v1.8" />
+      <circle cx="10.1" cy="7.6" r="0.6" fill="currentColor" stroke="none" />
+      <circle cx="11.3" cy="8.8" r="0.6" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}
+
 export function SocialIcon({ id, size = 16 }: { id: string; size?: number }) {
   if (id === 'youtube') return <YouTubeIcon size={size} />
   if (id === 'x') return <XIcon size={size} />
   if (id === 'mastodon') return <MastodonIcon size={size} />
   if (id === 'bluesky') return <BlueskyIcon size={size} />
   if (id === 'instagram') return <InstagramIcon size={size} />
+  if (id === 'linkedin') return <LinkedInIcon size={size} />
+  if (id === 'indiedb') return <IndieDBIcon size={size} />
   return <GitHubIcon size={size} />
 }
 

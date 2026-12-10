@@ -1,8 +1,10 @@
 import {
   GitHubIcon,
+  IndieDBIcon,
   InstagramIcon,
   LeetCodeIcon,
   LinkedInIcon,
+  XIcon,
 } from "./icons";
 
 export function Footer() {
@@ -14,9 +16,19 @@ export function Footer() {
       Icon: LinkedInIcon,
     },
     {
+      label: "IndieDB",
+      href: "https://www.indiedb.com/members/shreyaspawar/",
+      Icon: IndieDBIcon,
+    },
+    {
       label: "Instagram",
       href: "https://www.instagram.com/shreyas_p10",
       Icon: InstagramIcon,
+    },
+    {
+      label: "X",
+      href: "https://x.com/ShreyasPawar_",
+      Icon: XIcon,
     },
     {
       label: "LeetCode",
