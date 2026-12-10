@@ -31,7 +31,8 @@ export interface TimelineEntry {
 }
 
 /** Shown under the "Planned" heading, if any planned entries are added. */
-export const plannedNote = 'Target dates are estimates, not promises.'
+export const plannedNote =
+  'New repositories whose first commit landed in the last 7 days. Some also appear in progress or done.'
 
 const timeline: TimelineEntry[] = [
   // ── In progress ────────────────────────────────────────────────────────
@@ -45,6 +46,22 @@ const timeline: TimelineEntry[] = [
     links: [
       { label: 'Repository', href: 'https://github.com/ShreyasP10/Shreyas-Pawar-Portfolio' },
     ],
+  },
+  {
+    id: 'samp-chat-in',
+    status: 'now',
+    title: 'Samp.Chat.In private communication platform',
+    text: 'A private communication and productivity platform with whitelisted access, built with Atharva Mahajan. It brings chat, records, sharing, meetings, schedules and AI assistance together on a personal server, with strong privacy and access-control defaults.',
+    tags: ['privacy', 'chat', 'ai', 'private'],
+    project: 'samp-chat-in',
+  },
+  {
+    id: 'dsa-practice',
+    status: 'now',
+    title: 'DSA practice and visualization software',
+    text: 'A private DSA practice tool built with Atharva Mahajan. It works standalone and alongside Samp.Chat.In, focusing on focused problem solving, progress tracking and clear visual explanations of data structures and algorithms.',
+    tags: ['dsa', 'algorithms', 'visualization', 'private'],
+    project: 'dsa-practice',
   },
 
   // ── Done ───────────────────────────────────────────────────────────────
@@ -126,6 +143,19 @@ const timeline: TimelineEntry[] = [
     text: 'Android mesh chat that discovers peers over BLE, connects over Wi-Fi Direct, relays messages hop by hop and adds store-and-forward plus delivery acknowledgements when the network drops.',
     tags: ['android', 'ble', 'wifi-direct'],
     project: 'Offline-Mesh-Communication-Android-Application',
+  },
+  {
+    id: 'cropiq-app',
+    status: 'done',
+    date: '2026-11',
+    title: 'CropIQ crop disease detection Android app',
+    text: 'The CropIQ Android app identifies crop diseases with an on-device TensorFlow Lite CNN, then recommends treatment and prevention. It pairs Firebase-synced updates with a Material 3 interface and a companion web portal. Built with Atharva Mahajan.',
+    tags: ['android', 'tensorflow', 'firebase', 'private'],
+    project: 'cropiq',
+    links: [
+      { label: 'Repository', href: 'https://github.com/ShreyasP10/CropIQ-Crop-Disease-Detection-App' },
+      { label: 'Website', href: 'https://cropiq-web-portal.vercel.app' },
+    ],
   },
   {
     id: 'cropiq-web',
@@ -238,6 +268,16 @@ const timeline: TimelineEntry[] = [
     text: 'TensorFlow/Keras project trained on a 13-class subset of Fruits-360 with MobileNetV2 and EfficientNetB0 transfer learning, then exported as TFLite and INT8 quantized edge models.',
     tags: ['tensorflow', 'tflite', 'computer-vision'],
     project: 'Tensorflow',
+  },
+  {
+    id: 'tactiq',
+    status: 'done',
+    date: '2026-10',
+    title: 'TactIQ B2B procurement negotiation platform',
+    text: 'A private procurement negotiation platform built with Atharva Mahajan and Maaz. Next.js and FastAPI handle the product surface while LangGraph agents model negotiation strategy, supplier trade-offs and structured deal recommendations.',
+    tags: ['nextjs', 'fastapi', 'langgraph', 'private'],
+    project: 'tactiq',
+    links: [{ label: 'Repository', href: 'https://github.com/The-Deep-99/TactIQ' }],
   },
   {
     id: 'ecommerce-upi',

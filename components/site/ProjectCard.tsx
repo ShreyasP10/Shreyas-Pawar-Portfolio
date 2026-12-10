@@ -77,6 +77,14 @@ export default function ProjectCard({
 
       <p className="card__desc">{project.description}</p>
 
+      {project.collaborators?.length ? (
+        <p className="card__collab">
+          {t('With {names}', {
+            names: project.collaborators.map((collaborator) => collaborator.name).join(', '),
+          })}
+        </p>
+      ) : null}
+
       <div className="tagrow tagrow--card">
         {topics.map((topic) => (
           <span key={topic} className="tag">

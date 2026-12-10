@@ -7,6 +7,7 @@ import { useI18n } from '@/lib/site/i18n'
 import { projectPageHref } from '@/lib/site/projectPages'
 import type { Project } from '@/lib/site/types'
 import { ChevronIcon, CloseIcon, GitHubIcon, LinkIcon, RequestIcon } from './Icons'
+import Collaborators from './Collaborators'
 import CopyProjectLink from './CopyProjectLink'
 import Readme from './Readme'
 import ProjectIcon from './ProjectIcon'
@@ -298,6 +299,14 @@ export default function ProjectPanel({
                   </dd>
                 </>
               )}
+              {project.collaborators?.length ? (
+                <>
+                  <dt>{t('Collaborators')}</dt>
+                  <dd>
+                    <Collaborators collaborators={project.collaborators} />
+                  </dd>
+                </>
+              ) : null}
             </dl>
           </section>
 

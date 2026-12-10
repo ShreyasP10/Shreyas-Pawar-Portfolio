@@ -15,6 +15,11 @@ export interface GitHubRepo {
   license: string | null
 }
 
+export interface Collaborator {
+  name: string
+  href?: string
+}
+
 export interface Project extends GitHubRepo {
   title: string
   category: string
@@ -23,6 +28,7 @@ export interface Project extends GitHubRepo {
   icon: string | null
   status: 'active' | 'research' | 'private' | 'preview' | 'archived'
   isPrivate: boolean
+  collaborators?: Collaborator[]
   page?: string
   iconDark?: string
   noRequests?: boolean

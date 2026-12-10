@@ -39,6 +39,13 @@ export default function ProjectRow({
             )}
           </span>
           {project.description && <span className="prow__desc">{project.description}</span>}
+          {project.collaborators?.length ? (
+            <span className="card__collab">
+              {t('With {names}', {
+                names: project.collaborators.map((collaborator) => collaborator.name).join(', '),
+              })}
+            </span>
+          ) : null}
         </span>
         <span className="prow__lang">{project.language ?? ''}</span>
         <span className="prow__stars">

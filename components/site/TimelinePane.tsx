@@ -10,9 +10,10 @@ import timeline, {
 } from '@/timeline.config'
 import {
   formatTimelineDate,
-  sortTimeline,
   STATUS_LABEL,
   STATUS_ORDER,
+  TIMELINE_AS_OF,
+  timelineDisplayEntries,
   timelineTags,
   timelineYears,
 } from '@/lib/site/timeline'
@@ -41,8 +42,10 @@ export default function TimelinePane({
   const [older, setOlder] = useState(false)
   const [zoomed, setZoomed] = useState<TimelineImage | null>(null)
 
-  const all = useMemo(() => sortTimeline(timeline), [])
-  const topics = useMemo(() => timelineTags(all, 2).slice(0, 14), [all])
+  const asOf = formatTimelineDate(TIMELINE_AS_OF)
+
+  const all = useMemo(() => timelineDisplayEntries(timeline), [])
+  const topics = useMemo(() => timelineTags(timeline, 2).slice(0, 14), [])
   const years = useMemo(() => timelineYears(all), [all])
   const known = useMemo(() => new Set(projects.map((p) => p.name)), [projects])
   const icons = useMemo(() => new Map(projects.map((p) => [p.name, p])), [projects])
@@ -95,7 +98,8 @@ export default function TimelinePane({
         <h1 className="pane__title">{labels.timeline}</h1>
         <p className="pane__lede">
           {t(
-            'A curated record of the projects I have built and contributed to, drawn from repository metadata and READMEs. Dates mark the latest push, or the latest contribution for fork-based open-source work.',
+            'Status comes from the committed history up to {date}. Planned means a first commit in the previous 7 days, in progress means a commit in the previous 5 days, and done means no commit in the last 5 days. Own repositories and fork contributions are both included.',
+            { date: asOf },
           )}
         </p>
       </div>

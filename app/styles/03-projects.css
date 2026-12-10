@@ -267,6 +267,14 @@
   overflow: hidden;
 }
 
+.card__collab {
+  display: block;
+  margin: 7px 0 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
 .tagrow--card {
   min-height: 19px;
 }
