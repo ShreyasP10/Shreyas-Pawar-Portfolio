@@ -8,29 +8,68 @@ import '@fontsource-variable/fraunces'
 import './globals.css'
 
 const DESCRIPTION =
-  'Portfolio of Shreyas Pawar — computer-vision, geospatial and full-stack engineer building AI systems that make sense of the world.'
+  'Portfolio of Shreyas Pawar - computer-vision, geospatial and full-stack engineer building AI systems that make sense of the world.'
+
+const SITE_TITLE = 'Shreyas Pawar | AI, Geospatial & Full-Stack Developer'
+
+const OG_IMAGE = {
+  url: asset('/og-image.png'),
+  width: 1200,
+  height: 630,
+  alt: 'Shreyas Pawar - AI, geospatial and full-stack developer',
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Shreyas Pawar — AI, geospatial and full-stack developer',
+  title: SITE_TITLE,
   description: DESCRIPTION,
+  applicationName: 'Shreyas Pawar Portfolio',
+  creator: 'Shreyas Pawar',
   authors: [{ name: 'Shreyas Pawar', url: 'https://github.com/ShreyasP10' }],
+  keywords: [
+    'Shreyas Pawar',
+    'AI developer',
+    'computer vision',
+    'geospatial',
+    'remote sensing',
+    'full-stack developer',
+    'Android developer',
+  ],
   alternates: { canonical: '/' },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
   openGraph: {
-    title: 'Shreyas Pawar — AI, geospatial and full-stack developer',
+    title: SITE_TITLE,
     description: DESCRIPTION,
     url: `${SITE_URL}/`,
     siteName: 'Shreyas Pawar',
     type: 'website',
     locale: 'en_US',
-    images: [{ url: asset('/avatar-large.jpg'), width: 460, height: 460, alt: 'Shreyas Pawar' }],
+    images: [OG_IMAGE],
   },
   twitter: {
-    card: 'summary',
-    title: 'Shreyas Pawar — AI, geospatial and full-stack developer',
+    card: 'summary_large_image',
+    title: SITE_TITLE,
     description: DESCRIPTION,
-    images: [asset('/avatar-large.jpg')],
+    creator: '@ShreyasPawar_',
+    images: [OG_IMAGE.url],
+  },
+  appleWebApp: {
+    capable: true,
+    title: 'Shreyas Pawar',
+    statusBarStyle: 'default',
   },
 }
 

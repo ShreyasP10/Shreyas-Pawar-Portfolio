@@ -27,7 +27,7 @@ export async function generateMetadata({
   const description =
     project.description ?? `${project.title}, a project by Shreyas Pawar.`
   const url = `${SITE_URL}${projectPagePath(project)}`
-  const image = { url: `${SITE_URL}/avatar-large.jpg`, width: 460, height: 460, alt: project.title }
+  const image = { url: `${SITE_URL}/og-image.png`, width: 1200, height: 630, alt: project.title }
 
   return {
     title,
@@ -41,7 +41,7 @@ export async function generateMetadata({
       type: 'website',
       images: [image],
     },
-    twitter: { card: 'summary', title, description, images: [image.url] },
+    twitter: { card: 'summary_large_image', title, description, images: [image.url] },
   }
 }
 
