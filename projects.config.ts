@@ -124,7 +124,13 @@ const config: SiteConfig = {
         'Open-source contribution to a native Vulkan/DX12 graphics mod that reconstructs PS4 Pro-style checkerboard frames in Red Dead Redemption 2 on PC.',
       category: 'Desktop',
       topics: ['c++', 'vulkan', 'graphics', 'open-source'],
-      collaborators: [{ name: 'Atharva Mahajan', href: 'https://github.com/mahajanatharva1042' }],
+      collaborators: [
+        {
+          name: 'Atharva Mahajan',
+          href: 'https://github.com/mahajanatharva1042',
+          avatar: 'https://avatars.githubusercontent.com/u/293110789?v=4',
+        },
+      ],
       access: {
         title: 'Contribute assets',
         intro:

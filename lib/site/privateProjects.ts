@@ -3,11 +3,13 @@ import type { Collaborator, Project } from './types'
 const ATHARVA: Collaborator = {
   name: 'Atharva Mahajan',
   href: 'https://github.com/mahajanatharva1042',
+  avatar: 'https://avatars.githubusercontent.com/u/293110789?v=4',
 }
 
 const MAAZ: Collaborator = {
   name: 'Maaz',
   href: 'https://github.com/The-Deep-99',
+  avatar: 'https://avatars.githubusercontent.com/u/165475741?v=4',
 }
 
 const privateProject = (
@@ -49,9 +51,10 @@ export const PRIVATE_PROJECTS: Project[] = [
     ['android', 'tensorflow', 'firebase', 'computer-vision'],
     {
       language: 'Java',
+      category: 'Mobile',
       html_url: 'https://github.com/ShreyasP10/CropIQ-Crop-Disease-Detection-App',
       homepage: 'https://cropiq-web-portal.vercel.app',
-      collaborators: [ATHARVA],
+      collaborators: [ATHARVA, MAAZ],
     },
   ),
   privateProject(
@@ -64,11 +67,12 @@ export const PRIVATE_PROJECTS: Project[] = [
     },
   ),
   privateProject(
-    'dsa-practice',
-    'DSA Practice',
-    'Private DSA practice and visualization software that works standalone and as part of Samp.Chat.In. It is designed around focused problem solving, progress tracking and clear visual explanations of data structures and algorithms.',
-    ['dsa', 'algorithms', 'visualization', 'education'],
+    'stryva',
+    'Stryva',
+    'Private DSA practice desktop app that works standalone and as part of Samp.Chat.In. It is designed around focused problem solving, progress tracking and clear visual explanations of data structures and algorithms.',
+    ['dsa', 'algorithms', 'visualization', 'education', 'desktop'],
     {
+      category: 'Desktop',
       collaborators: [ATHARVA],
     },
   ),

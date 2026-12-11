@@ -79,7 +79,7 @@ test.describe('E2E-09 LeetCode analytics', () => {
     )
   })
 
-  test('sits after Stack and renders submissions, DSA practice and badges', async ({ page }) => {
+  test('sits after Stack and renders submissions, Stryva and badges', async ({ page }) => {
     await page.goto('/?tab=stack')
 
     const tabs = page.getByRole('tab')
@@ -108,13 +108,13 @@ test.describe('E2E-09 LeetCode analytics', () => {
     )
     await expect(
       page.getByRole('heading', {
-        name: 'LeetCode is the scoreboard. DSA Practice is the workshop.',
+        name: 'LeetCode is the scoreboard. Stryva is the workshop.',
       }),
     ).toBeVisible()
     await expect(page.getByText('Dynamic programming')).toBeVisible()
-    await expect(page.getByRole('link', { name: /Explore DSA Practice/ })).toHaveAttribute(
+    await expect(page.getByRole('link', { name: /Explore Stryva/ })).toHaveAttribute(
       'href',
-      '/projects/dsa-practice',
+      '/projects/stryva',
     )
     await expect(page.getByRole('heading', { name: 'Badges' })).toBeVisible()
     await expect(page.locator('.lc-badge-col')).toHaveCount(3)

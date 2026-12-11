@@ -50,7 +50,7 @@ export default function LeetCodePane() {
           <h1 className="pane__title">LeetCode Analytics</h1>
           <p className="pane__lede">
             {t(
-              'Daily problem solving, streaks, difficulty mix and every earned badge. LeetCode is the scoreboard; DSA Practice is where the deeper learning happens.',
+              'Daily problem solving, streaks, difficulty mix and every earned badge. LeetCode is the scoreboard; Stryva is where the deeper learning happens.',
             )}
           </p>
         </div>
@@ -173,11 +173,11 @@ export default function LeetCodePane() {
                 <CodeIcon /> {t('The workshop')}
               </p>
               <h2 className="lc-dsa__title">
-                {t('LeetCode is the scoreboard. DSA Practice is the workshop.')}
+                {t('LeetCode is the scoreboard. Stryva is the workshop.')}
               </h2>
               <p className="lc-dsa__text">
                 {t(
-                  'My private DSA practice project goes deeper than daily reps. It combines focused problem sets, visual explanations and progress tracking so the patterns stick, not just the solved count.',
+                  'My private DSA desktop app, Stryva, goes deeper than daily reps. It combines focused problem sets, visual explanations and progress tracking so the patterns stick, not just the solved count.',
                 )}
               </p>
               <ul className="lc-dsa__topics" aria-label={t('Topics covered')}>
@@ -188,9 +188,9 @@ export default function LeetCodePane() {
               </ul>
             </div>
             <div className="lc-dsa__side">
-              <span className="lc-dsa__label">{t('Private project')}</span>
-              <a className="btn btn--primary" href={asset('/projects/dsa-practice')}>
-                {t('Explore DSA Practice')}
+              <span className="lc-dsa__label">{t('Private desktop app')}</span>
+              <a className="btn btn--primary" href={asset('/projects/stryva')}>
+                {t('Explore Stryva')}
                 <ArrowIcon />
               </a>
               <small>{t('Arrays, sorting, greedy and DP are covered. More topics are being added.')}</small>

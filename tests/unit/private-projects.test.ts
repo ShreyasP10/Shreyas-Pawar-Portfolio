@@ -8,7 +8,7 @@ describe("UT-06 private project collaborators", () => {
     expect(PRIVATE_PROJECTS.map((project) => project.name)).toEqual([
       "cropiq",
       "samp-chat-in",
-      "dsa-practice",
+      "stryva",
       "tactiq",
     ]);
   });
@@ -29,9 +29,24 @@ describe("UT-06 private project collaborators", () => {
       ]),
     );
 
-    expect(collaborators.cropiq).toEqual(["Atharva Mahajan"]);
+    expect(collaborators.cropiq).toEqual(["Atharva Mahajan", "Maaz"]);
     expect(collaborators["samp-chat-in"]).toEqual(["Atharva Mahajan"]);
-    expect(collaborators["dsa-practice"]).toEqual(["Atharva Mahajan"]);
+    expect(collaborators.stryva).toEqual(["Atharva Mahajan"]);
     expect(collaborators.tactiq).toEqual(["Atharva Mahajan", "Maaz"]);
+  });
+
+  it("names Stryva as the desktop DSA app and carries GitHub profile images", () => {
+    const byName = new Map(PRIVATE_PROJECTS.map((project) => [project.name, project]));
+
+    expect(byName.get("stryva")?.title).toBe("Stryva");
+    expect(byName.get("stryva")?.category).toBe("Desktop");
+    expect(byName.get("stryva")?.description).toContain("DSA practice desktop app");
+    expect(byName.get("cropiq")?.category).toBe("Mobile");
+
+    for (const project of PRIVATE_PROJECTS) {
+      for (const collaborator of project.collaborators ?? []) {
+        expect(collaborator.avatar).toMatch(/^https:\/\/avatars\.githubusercontent\.com\//);
+      }
+    }
   });
 });

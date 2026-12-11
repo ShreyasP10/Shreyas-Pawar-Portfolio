@@ -12,6 +12,22 @@
   text-underline-offset: 3px;
 }
 
+.collaborator {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.collaborator__avatar {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: var(--bg-inset);
+}
+
 .tagp__head {
   margin-bottom: 28px;
 }

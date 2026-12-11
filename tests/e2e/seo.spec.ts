@@ -28,6 +28,8 @@ test.describe("E2E-06 SEO and discovery", () => {
     const urls = await sitemap.text();
     expect(urls).toContain("/projects/tactiq");
     expect(urls).toContain("/projects/cropiq");
+    expect(urls).toContain("/projects/stryva");
+    expect(urls).toContain("/projects/samp-chat-in");
 
     const robots = await request.get("/robots.txt");
     expect(robots.ok()).toBe(true);

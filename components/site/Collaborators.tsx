@@ -1,27 +1,43 @@
 import type { Collaborator } from '@/lib/site/types'
 
+export function collaboratorAvatar(collaborator: Collaborator): string | undefined {
+  if (collaborator.avatar) return collaborator.avatar
+  const username = collaborator.href?.match(/github\.com\/([^/?#]+)/)?.[1]
+  return username ? `https://github.com/${username}.png?size=64` : undefined
+}
+
 export default function Collaborators({ collaborators }: { collaborators?: Collaborator[] }) {
   if (!collaborators?.length) return null
 
   return (
     <span className="tagrow">
-      {collaborators.map((collaborator) =>
-        collaborator.href ? (
+      {collaborators.map((collaborator) => {
+        const avatar = collaboratorAvatar(collaborator)
+        const content = (
+          <>
+            {avatar ? (
+              <img className="collaborator__avatar" src={avatar} alt="" width={18} height={18} loading="lazy" />
+            ) : null}
+            <span>{collaborator.name}</span>
+          </>
+        )
+
+        return collaborator.href ? (
           <a
-            key={collaborator.name}
-            className="tag tag--link"
+            key={`${collaborator.name}-${collaborator.href}`}
+            className="tag tag--link collaborator"
             href={collaborator.href}
             target="_blank"
             rel="noopener noreferrer"
           >
-            {collaborator.name}
+            {content}
           </a>
         ) : (
-          <span key={collaborator.name} className="tag">
-            {collaborator.name}
+          <span key={collaborator.name} className="tag collaborator">
+            {content}
           </span>
-        ),
-      )}
+        )
+      })}
     </span>
   )
 }

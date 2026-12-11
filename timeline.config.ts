@@ -1,8 +1,9 @@
 /**
  * The timeline tab: what is in motion and what is done.
  * Entries are curated here from repository metadata and READMEs — no roadmap
- * dates or unverified claims. Dates on done entries are the latest push to
- * that repository, not a release date.
+ * dates or unverified claims. Dated entries use the latest push to that
+ * repository; entries with an explicit `when` range describe the work period
+ * for that phase.
  */
 
 export type TimelineStatus = 'planned' | 'now' | 'done'
@@ -48,23 +49,95 @@ const timeline: TimelineEntry[] = [
     ],
   },
   {
-    id: 'samp-chat-in',
+    id: 'samp-chat-in-dec',
     status: 'now',
-    title: 'Samp.Chat.In private communication platform',
-    text: 'A private communication and productivity platform with whitelisted access, built with Atharva Mahajan. It brings chat, records, sharing, meetings, schedules and AI assistance together on a personal server, with strong privacy and access-control defaults.',
+    date: '2026-12',
+    when: 'Dec 2026 contributions',
+    title: 'Samp.Chat.In private communication platform — December contributions',
+    text: 'Continued work on the private communication and productivity platform with whitelisted access, built with Atharva Mahajan. It brings chat, records, sharing, meetings, schedules and AI assistance together on a personal server, with strong privacy and access-control defaults.',
     tags: ['privacy', 'chat', 'ai', 'private'],
     project: 'samp-chat-in',
   },
   {
-    id: 'dsa-practice',
+    id: 'stryva-dec',
     status: 'now',
-    title: 'DSA practice and visualization software',
-    text: 'A private DSA practice tool built with Atharva Mahajan. It works standalone and alongside Samp.Chat.In, focusing on focused problem solving, progress tracking and clear visual explanations of data structures and algorithms.',
-    tags: ['dsa', 'algorithms', 'visualization', 'private'],
-    project: 'dsa-practice',
+    date: '2026-12',
+    when: 'Dec 2026 contributions',
+    title: 'Stryva DSA desktop app — December contributions',
+    text: 'Continued December contributions to Stryva, the private DSA practice desktop app built with Atharva Mahajan. It works standalone and alongside Samp.Chat.In, with focused problem solving, progress tracking and clear visual explanations of data structures and algorithms.',
+    tags: ['dsa', 'algorithms', 'visualization', 'desktop', 'private'],
+    project: 'stryva',
+  },
+  {
+    id: 'cropiq-mobile-oct-dec',
+    status: 'now',
+    date: '2026-12',
+    when: 'Oct 2026 – Dec 2026 contributions',
+    title: 'CropIQ mobile app — October to December updates',
+    text: 'October to December updates to the CropIQ Android app, built with Atharva Mahajan and Maaz. The app identifies crop diseases with an on-device TensorFlow Lite CNN, recommends treatment and prevention, and pairs Firebase-synced updates with a Material 3 interface and companion web portal.',
+    tags: ['android', 'tensorflow', 'firebase', 'mobile', 'private'],
+    project: 'cropiq',
+    links: [
+      { label: 'Repository', href: 'https://github.com/ShreyasP10/CropIQ-Crop-Disease-Detection-App' },
+      { label: 'Website', href: 'https://cropiq-web-portal.vercel.app' },
+    ],
   },
 
   // ── Done ───────────────────────────────────────────────────────────────
+  {
+    id: 'samp-chat-in-jun-oct',
+    status: 'done',
+    date: '2026-10',
+    when: 'Jun 2026 – Oct 2026',
+    title: 'Samp.Chat.In private communication platform — Jun–Oct expansion',
+    text: 'Jun–Oct expansion of the private communication and productivity platform with Atharva Mahajan: chat, records, sharing, meetings, schedules and AI assistance on a personal server, with strong privacy and access-control defaults.',
+    tags: ['privacy', 'chat', 'ai', 'private'],
+    project: 'samp-chat-in',
+  },
+  {
+    id: 'stryva-jun-jul',
+    status: 'done',
+    date: '2026-07',
+    when: 'Jun 2026 – Jul 2026',
+    title: 'Stryva DSA desktop app — Jun–Jul practice build',
+    text: 'Jun–Jul build of Stryva with Atharva Mahajan: a private DSA practice desktop app with focused problem sets, progress tracking and visual explanations that also works alongside Samp.Chat.In.',
+    tags: ['dsa', 'algorithms', 'visualization', 'desktop', 'private'],
+    project: 'stryva',
+  },
+  {
+    id: 'cropiq-mobile-apr-may',
+    status: 'done',
+    date: '2026-05',
+    when: 'Apr 2026 – May 2026',
+    title: 'CropIQ mobile app — Apr–May disease detection build',
+    text: 'Apr–May build of the CropIQ Android app with Atharva Mahajan and Maaz. It identifies crop diseases with an on-device TensorFlow Lite CNN, recommends treatment and prevention, and pairs Firebase-synced updates with a Material 3 interface and companion web portal.',
+    tags: ['android', 'tensorflow', 'firebase', 'mobile', 'private'],
+    project: 'cropiq',
+    links: [
+      { label: 'Repository', href: 'https://github.com/ShreyasP10/CropIQ-Crop-Disease-Detection-App' },
+      { label: 'Website', href: 'https://cropiq-web-portal.vercel.app' },
+    ],
+  },
+  {
+    id: 'samp-chat-in-jan-apr',
+    status: 'done',
+    date: '2026-04',
+    when: 'Jan 2026 – Apr 2026',
+    title: 'Samp.Chat.In private communication platform — Jan–Apr foundations',
+    text: 'Jan–Apr foundations for the private communication and productivity platform with Atharva Mahajan: whitelisted access, chat, records and sharing on a personal server, with strong privacy and access-control defaults.',
+    tags: ['privacy', 'chat', 'ai', 'private'],
+    project: 'samp-chat-in',
+  },
+  {
+    id: 'stryva-jan-mar',
+    status: 'done',
+    date: '2026-03',
+    when: 'Jan 2026 – Mar 2026',
+    title: 'Stryva DSA desktop app — Jan–Mar foundations',
+    text: 'Jan–Mar foundations for Stryva with Atharva Mahajan: focused DSA problem solving, progress tracking and clear visual explanations in a private desktop app that also works alongside Samp.Chat.In.',
+    tags: ['dsa', 'algorithms', 'visualization', 'desktop', 'private'],
+    project: 'stryva',
+  },
   {
     id: 'lifelens-web',
     status: 'done',
@@ -143,19 +216,6 @@ const timeline: TimelineEntry[] = [
     text: 'Android mesh chat that discovers peers over BLE, connects over Wi-Fi Direct, relays messages hop by hop and adds store-and-forward plus delivery acknowledgements when the network drops.',
     tags: ['android', 'ble', 'wifi-direct'],
     project: 'Offline-Mesh-Communication-Android-Application',
-  },
-  {
-    id: 'cropiq-app',
-    status: 'done',
-    date: '2026-11',
-    title: 'CropIQ crop disease detection Android app',
-    text: 'The CropIQ Android app identifies crop diseases with an on-device TensorFlow Lite CNN, then recommends treatment and prevention. It pairs Firebase-synced updates with a Material 3 interface and a companion web portal. Built with Atharva Mahajan.',
-    tags: ['android', 'tensorflow', 'firebase', 'private'],
-    project: 'cropiq',
-    links: [
-      { label: 'Repository', href: 'https://github.com/ShreyasP10/CropIQ-Crop-Disease-Detection-App' },
-      { label: 'Website', href: 'https://cropiq-web-portal.vercel.app' },
-    ],
   },
   {
     id: 'cropiq-web',

@@ -6,14 +6,16 @@ test.describe("E2E-03 · timeline tab", () => {
 
     await expect(page.getByRole("heading", { level: 1, name: "Timeline" })).toBeVisible();
     await expect(page.getByText("LifeLensIQ Web: extension and dashboard")).toBeVisible();
-    await expect(page.getByText("Samp.Chat.In private communication platform")).toBeVisible();
-    await expect(page.getByText("DSA practice and visualization software")).toBeVisible();
-    await expect(page.getByText("CropIQ crop disease detection Android app")).toBeVisible();
-    await expect(page.getByText("TactIQ B2B procurement negotiation platform")).toBeVisible();
+    await expect(
+      page.getByText("Samp.Chat.In private communication platform — December contributions"),
+    ).toBeVisible();
+    await expect(page.getByText("Stryva DSA desktop app — December contributions")).toBeVisible();
+    await expect(page.getByText("CropIQ mobile app — October to December updates")).toBeVisible();
     await expect(page.getByText("Open-source contribution: RDR2 Checkerboard Rendering")).toBeVisible();
     await expect(page.locator(".tl-group--now")).toContainText(
       "Open-source contribution: RDR2 Checkerboard Rendering",
     );
+    await expect(page.locator(".tl-group--now")).toContainText("Stryva DSA desktop app");
     await expect(page.locator(".tl-group--done")).toContainText(
       "LifeLensIQ Web: extension and dashboard",
     );
@@ -22,10 +24,21 @@ test.describe("E2E-03 · timeline tab", () => {
     await expect(page.locator(".tl-group--planned")).toHaveCount(0);
     await expect(page.locator(".tl-group--done")).toHaveCount(0);
     await expect(page.getByText("Open-source contribution: RDR2 Checkerboard Rendering")).toBeVisible();
+    await expect(page.getByText("Dec 2026 contributions").first()).toBeVisible();
 
     await page.getByRole("button", { name: /^Done/ }).click();
     await expect(page.locator(".tl-group--planned")).toHaveCount(0);
     await expect(page.locator(".tl-group--now")).toHaveCount(0);
     await expect(page.getByText("Kepler-404 thermal super-resolution")).toBeVisible();
+    await expect(page.getByText("TactIQ B2B procurement negotiation platform")).toBeVisible();
+    await expect(page.getByText("Stryva DSA desktop app — Jan–Mar foundations")).toBeVisible();
+    await expect(page.getByText("Stryva DSA desktop app — Jun–Jul practice build")).toBeVisible();
+    await expect(
+      page.getByText("Samp.Chat.In private communication platform — Jan–Apr foundations"),
+    ).toBeVisible();
+    await expect(
+      page.getByText("Samp.Chat.In private communication platform — Jun–Oct expansion"),
+    ).toBeVisible();
+    await expect(page.getByText("CropIQ mobile app — Apr–May disease detection build")).toBeVisible();
   });
 });
