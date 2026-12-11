@@ -79,6 +79,7 @@ export default function TopSearch({
       { tab: 'projects', label: labels.projects, hint: t('Browse the repository grid') },
       { tab: 'timeline', label: labels.timeline, hint: t('Milestones and the LeetCode journey') },
       { tab: 'stack', label: labels.stack, hint: t('Languages, domains and topics') },
+      { tab: 'leetcode', label: labels.leetcode, hint: t('Daily submissions, streaks and contests') },
       { tab: 'about', label: labels.about, hint: t('Focus areas and working principles') },
       { tab: 'contact', label: labels.contact, hint: t('Email, GitHub and socials') },
     ]

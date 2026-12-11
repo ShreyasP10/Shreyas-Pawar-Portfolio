@@ -2,7 +2,15 @@
 
 import { useCallback, useMemo, useSyncExternalStore } from 'react'
 
-export const TABS = ['overview', 'projects', 'timeline', 'stack', 'about', 'contact'] as const
+export const TABS = [
+  'overview',
+  'projects',
+  'timeline',
+  'stack',
+  'leetcode',
+  'about',
+  'contact',
+] as const
 
 const DEFAULT_TAB: Tab = 'overview'
 export type Tab = (typeof TABS)[number]

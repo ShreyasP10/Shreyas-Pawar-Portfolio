@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { LEETCODE_BADGE_ASSETS } from "@/lib/site/leetcode";
 
 const USERNAME = "ShreyasPawar10";
 
@@ -12,8 +13,12 @@ export async function GET() {
     query leetHistory($username: String!) {
       matchedUser(username: $username) {
         profile { ranking }
-        submitStatsGlobal { acSubmissionNum { difficulty count } }
-        userCalendar { streak submissionCalendar }
+        submitStatsGlobal {
+          acSubmissionNum { difficulty count submissions }
+          totalSubmissionNum { difficulty count submissions }
+        }
+        userCalendar { streak totalActiveDays submissionCalendar }
+        badges { id displayName icon creationDate }
       }
       userContestRanking(username: $username) {
         attendedContestsCount
@@ -45,13 +50,24 @@ export async function GET() {
 
     const ranking: number = user.profile?.ranking ?? 0;
     const ac = user.submitStatsGlobal?.acSubmissionNum ?? [];
+    const allAc = ac.find((d: { difficulty: string }) => d.difficulty === "All");
+    const allTotal = user.submitStatsGlobal?.totalSubmissionNum?.find(
+      (d: { difficulty: string }) => d.difficulty === "All"
+    );
     const solved = {
-      all: ac.find((d: { difficulty: string }) => d.difficulty === "All")?.count ?? 0,
+      all: allAc?.count ?? 0,
       easy: ac.find((d: { difficulty: string }) => d.difficulty === "Easy")?.count ?? 0,
       medium: ac.find((d: { difficulty: string }) => d.difficulty === "Medium")?.count ?? 0,
       hard: ac.find((d: { difficulty: string }) => d.difficulty === "Hard")?.count ?? 0,
     };
+    const acceptedSubmissions = allAc?.submissions ?? allAc?.count ?? 0;
+    const totalSubmissions = allTotal?.submissions ?? 0;
+    const acceptanceRate =
+      totalSubmissions > 0
+        ? Math.round((acceptedSubmissions / totalSubmissions) * 1000) / 10
+        : null;
     const streak: number = user.userCalendar?.streak ?? 0;
+    const totalActiveDays: number = user.userCalendar?.totalActiveDays ?? 0;
 
     // Parse submissionCalendar: stringified JSON { timestamp: count }
     let calendar: CalendarPoint[] = [];
@@ -75,11 +91,32 @@ export async function GET() {
         rating: Math.round(h.rating),
         ranking: h.ranking,
         date: new Date(h.contest.startTime * 1000).toISOString().slice(0, 10),
-      }));
+      }))
+      .sort((a: { date: string }, b: { date: string }) => a.date.localeCompare(b.date));
 
     const contestRanking = json.data?.userContestRanking ?? null;
+    const badges = (user.badges ?? [])
+      .map(
+        (badge: {
+          id: string;
+          displayName: string;
+          icon: string;
+          creationDate: string;
+        }) => ({
+          id: badge.id,
+          name: badge.displayName,
+          icon:
+            LEETCODE_BADGE_ASSETS[badge.id] ??
+            (badge.icon.startsWith("http")
+              ? badge.icon
+              : `https://leetcode.com${badge.icon}`),
+          date: badge.creationDate,
+        })
+      )
+      .sort((a: { date: string }, b: { date: string }) => b.date.localeCompare(a.date));
 
-    // Build daily submissions for graph: fill gaps with 0 for last 90 days for LinkedIn-style view
+    // Fill gaps with zero so the chart always has a readable 90-day window.
+
     const last90: CalendarPoint[] = [];
     const now = Date.now();
     const map = new Map(calendar.map((p) => [p.date, p.count]));
@@ -94,10 +131,13 @@ export async function GET() {
       ranking,
       solved,
       streak,
+      totalActiveDays,
+      acceptanceRate,
       calendar,
       last90,
       contestHistory,
       contestRanking,
+      badges,
     });
   } catch {
     return NextResponse.json({ error: "Failed to fetch" }, { status: 500 });

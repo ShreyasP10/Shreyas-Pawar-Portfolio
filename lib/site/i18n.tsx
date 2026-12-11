@@ -10,6 +10,7 @@ export const labels = {
   projects: 'Projects',
   timeline: 'Timeline',
   stack: 'Stack',
+  leetcode: 'LeetCode',
   about: 'About',
   contact: 'Contact',
   request: 'Request',

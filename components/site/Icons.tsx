@@ -125,6 +125,14 @@ export function ArrowIcon() {
   )
 }
 
+export function CodeIcon() {
+  return (
+    <svg {...base} width={15} height={15}>
+      <path d="m5.5 4.5-3.5 3.5 3.5 3.5M10.5 4.5 14 8l-3.5 3.5M9 3 7 13" />
+    </svg>
+  )
+}
+
 export function ChevronIcon({ dir = 'right' }: { dir?: 'left' | 'right' }) {
   return (
     <svg {...base} width={15} height={15}>
@@ -352,6 +360,15 @@ export function StackIcon() {
     <svg {...base} width={15} height={15}>
       <path d="M8 1.9 14.2 5 8 8.1 1.8 5z" />
       <path d="M1.8 8 8 11.1 14.2 8M1.8 11 8 14.1 14.2 11" />
+    </svg>
+  )
+}
+
+export function LeetCodeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width={15} height={15} fill="currentColor" aria-hidden>
+      <path d="M13.48 1.04a1.32 1.32 0 0 1 1.87 0l8.06 8.06c.3.3.46.71.46 1.14s-.16.84-.46 1.14l-2.65 2.65-1.87-1.87 1.96-1.96-7.6-7.6-2.24 2.24-1.87-1.87 2.34-2.33zM1.26 15.74a1.32 1.32 0 0 1 0-1.87l3.28-3.28 1.87 1.87-2.59 2.6h9.25a1.32 1.32 0 0 1 0 2.64H3.82l2.59 2.59-1.87 1.87-3.28-3.28c-.5-.5-.5-1.3 0-1.87z" />
+      <path d="M10.22 10.2a1.32 1.32 0 0 1 0 2.64H6.95l-.02-2.64h3.29z" />
     </svg>
   )
 }

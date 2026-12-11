@@ -16,6 +16,7 @@ import ProjectPanel from './ProjectPanel'
 import ProjectsPane from './ProjectsPane'
 import RequestModal from './RequestModal'
 import StackPane from './StackPane'
+import LeetCodePane from './LeetCodePane'
 import ThemeToggle from './ThemeToggle'
 import TimelinePane from './TimelinePane'
 import AboutPane from './AboutPane'
@@ -26,6 +27,7 @@ import TopSearch from './TopSearch'
 import {
   AboutIcon,
   GitHubIcon,
+  LeetCodeIcon,
   MailIcon,
   OverviewIcon,
   ProjectsIcon,
@@ -39,6 +41,7 @@ const TAB_ICONS: Record<Tab, () => React.ReactNode> = {
   projects: ProjectsIcon,
   timeline: TimelineIcon,
   stack: StackIcon,
+  leetcode: LeetCodeIcon,
   about: AboutIcon,
   contact: MailIcon,
 }
@@ -321,6 +324,8 @@ function ShellContent() {
               onLanguageSelect={showLanguage}
               onOpenProject={openDetail}
             />
+          ) : tab === 'leetcode' ? (
+            <LeetCodePane />
           ) : tab === 'about' ? (
             <AboutPane projects={projects} onStartRequest={() => startRequest()} />
           ) : tab === 'contact' ? (
@@ -375,7 +380,7 @@ function ShellContent() {
             <div className="privacy__body">
               <p>
                 {t(
-                  'This site has no analytics, no cookies and no tracking. The only network request it makes is to the public GitHub API for repository data.',
+                  'This site has no analytics, no cookies and no tracking. It reads public repository data from the GitHub API and public practice data from the LeetCode GraphQL API.',
                 )}
               </p>
               <p>
