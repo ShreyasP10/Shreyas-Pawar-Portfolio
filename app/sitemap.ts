@@ -14,12 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 1,
     },
-    {
-      url: `${siteUrl}/3d`,
-      lastModified: buildDate,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
   ]
 
   const projects: MetadataRoute.Sitemap = snapshotProjects().map((project) => ({

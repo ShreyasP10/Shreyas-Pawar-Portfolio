@@ -22,8 +22,8 @@ Use this after every production deployment. The canonical production URL is
 
 - [ ] Confirm `https://shreyas-pawar-portfolio.vercel.app/robots.txt` returns 200.
 - [ ] Confirm `https://shreyas-pawar-portfolio.vercel.app/sitemap.xml` returns 200.
-- [ ] Confirm the sitemap contains the homepage, `/3d` and every project page.
-- [ ] Confirm `/api/` and `/demo` are disallowed in `robots.txt`.
+- [ ] Confirm the sitemap contains the homepage and every project page.
+- [ ] Confirm `/api/` is disallowed in `robots.txt`.
 
 ## 3. Google Search Console
 
@@ -48,6 +48,6 @@ Use this after every production deployment. The canonical production URL is
 - [ ] Run `npx tsc --noEmit`.
 - [ ] Run `npm test`.
 - [ ] Run `npm run build`.
-- [ ] Run `npm run test:e2e` and keep only the known `workspace.spec.ts` CSP failure if it is still unrelated.
+- [ ] Run `npm run test:e2e`.
 - [ ] Re-run `node scripts/fetch-activity.mjs` if GitHub activity should be refreshed.
 - [ ] Re-run `node scripts/generate-brand-assets.mjs` after changing the name, role, avatar or icon design.

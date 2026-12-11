@@ -8,8 +8,27 @@
 .tag--link:hover,
 .tag--link:focus-visible {
   color: var(--accent);
+  border-color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* Images with a light and a dark variant: only the one for the theme shows. */
+:root[data-theme='light'] .themed-dark,
+:root[data-theme='dark'] .themed-light {
+  display: none !important;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) .themed-dark {
+    display: none !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .themed-light {
+    display: none !important;
+  }
 }
 
 .collaborator {

@@ -15,19 +15,12 @@
     "@fontsource-variable/fraunces": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/manrope": "^5.3.2",
-    "@react-three/drei": "^10.7.8",
-    "@react-three/fiber": "^9.7.0",
-    "@react-three/postprocessing": "^3.0.4",
     "@vercel/analytics": "^2.0.1",
-    "animejs": "^4.5.0",
-    "framer-motion": "^13.0.0",
     "next": "16.3.0",
     "qrcode": "^1.5.4",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "recharts": "^3.10.1",
-    "three": "0.182.0",
-    "zustand": "^5.0.14"
+    "recharts": "^3.10.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.62.1",
@@ -36,7 +29,6 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/three": "^0.185.4",
     "eslint": "^9",
     "eslint-config-next": "16.3.0",
     "tailwindcss": "^4",

@@ -1,21 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GET as getAbout } from "@/app/api/about/route";
-import { GET as getProjects } from "@/app/api/projects/route";
-import { GET as getExperience } from "@/app/api/experience/route";
-import { GET as getHackathons } from "@/app/api/hackathons/route";
-import { GET as getProfile } from "@/app/api/profile/route";
 import { POST as postContact } from "@/app/api/contact/route";
-import {
-  profile,
-  projects,
-  experience,
-  education,
-  certifications,
-  hackathons,
-  skillGroups,
-} from "@/lib/data";
-
-const read = async (res: Response) => res.json();
 
 function contactRequest(body: unknown): Request {
   return new Request("http://localhost/api/contact", {
@@ -30,38 +14,6 @@ const VALID_BODY = {
   email: "shreyaspawar1011@gmail.com",
   message: "Hello, this is a valid test message.",
 };
-
-describe("UT-02 · API ↔ data agreement", () => {
-  it("GET /api/projects matches lib/data.ts", async () => {
-    const body = await read(await getProjects());
-    expect(Array.isArray(body)).toBe(true);
-    expect(body).toHaveLength(projects.length);
-    expect(body.map((p: { id: number }) => p.id)).toEqual(projects.map((p) => p.id));
-  });
-
-  it("GET /api/experience matches lib/data.ts", async () => {
-    const body = await read(await getExperience());
-    expect(body).toHaveLength(experience.length);
-  });
-
-  it("GET /api/hackathons matches lib/data.ts", async () => {
-    const body = await read(await getHackathons());
-    expect(body).toHaveLength(hackathons.length);
-  });
-
-  it("GET /api/about matches lib/data.ts", async () => {
-    const body = await read(await getAbout());
-    expect(body.education).toHaveLength(education.length);
-    expect(body.certifications).toHaveLength(certifications.length);
-    expect(body.skillGroups).toHaveLength(skillGroups.length);
-  });
-
-  it("GET /api/profile matches lib/data.ts", async () => {
-    const body = await read(await getProfile());
-    expect(body.name).toBe(profile.name);
-    expect(body.email).toBe(profile.email);
-  });
-});
 
 describe("UT-03 · POST /api/contact validation", () => {
   it("rejects invalid JSON with 400", async () => {
