@@ -5,6 +5,7 @@ test.describe("Checkerboard Rendering project page", () => {
     await page.goto("/projects/checkerboard-rendering");
 
     await expect(page.getByRole("heading", { level: 1, name: "Checkerboard Rendering" })).toBeVisible();
+    await expect(page.getByText(/community-driven native ASI graphics modification/)).toBeVisible();
     await expect(page.getByRole("link", { name: "Repository" })).toHaveAttribute(
       "href",
       "https://github.com/ShreyasP10/Checkerboard-Rendering",

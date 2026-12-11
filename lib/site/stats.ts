@@ -3,9 +3,10 @@ import { languageHue } from './format'
 import type { Project } from './types'
 
 /**
- * Aggregations behind the Stack pane. Everything is derived from repository
- * metadata and the commit history committed to `data/commit-months.json`; no
- * hand-kept totals and no dependency on the visitor's clock.
+ * Aggregations behind the Stack pane. Public projects come from repository
+ * metadata and the commit history committed to `data/commit-months.json`.
+ * Private projects have no public commit history, so their timeline work
+ * periods are carried as manual activity markers (not commit counts).
  */
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -47,6 +48,11 @@ export interface MonthPoint {
   started: number
 }
 
+export interface ActivityPeriod {
+  start: string
+  end: string
+}
+
 export interface ProjectActivity {
   name: string
   title: string
@@ -56,6 +62,8 @@ export interface ProjectActivity {
   total: number
   first: string | null
   last: string | null
+  manual?: boolean
+  periods?: ActivityPeriod[]
 }
 
 export interface ProjectRun {
@@ -99,21 +107,69 @@ function monthKey(index: number): string {
   return `${Math.floor(index / 12)}-${String((index % 12) + 1).padStart(2, '0')}`
 }
 
-/** One row per repository with real commits in the committed history. */
+const MANUAL_PERIODS: Record<string, ActivityPeriod[]> = {
+  stryva: [
+    { start: '2026-01', end: '2026-03' },
+    { start: '2026-06', end: '2026-07' },
+    { start: '2026-12', end: '2026-12' },
+  ],
+  'samp-chat-in': [
+    { start: '2026-01', end: '2026-04' },
+    { start: '2026-06', end: '2026-10' },
+    { start: '2026-12', end: '2026-12' },
+  ],
+  cropiq: [
+    { start: '2026-04', end: '2026-05' },
+    { start: '2026-10', end: '2026-12' },
+  ],
+}
+
+function manualMonths(periods: ActivityPeriod[]): Record<string, number> {
+  const months: Record<string, number> = {}
+  for (const period of periods) {
+    for (let index = monthIndex(period.start); index <= monthIndex(period.end); index++) {
+      months[monthKey(index)] = 1
+    }
+  }
+  return months
+}
+
+/** One row per repository with real commits in the committed history, plus
+ * manual timeline periods for private projects without public commit data. */
 export function projectActivity(projects: Project[]): ProjectActivity[] {
   return projects
-    .map((p) => {
+    .map((p): ProjectActivity | null => {
       const record = MONTHLY.repos[p.name]
-      if (!record || record.total === 0) return null
+      const periods = MANUAL_PERIODS[p.name]
+      if ((!record || record.total === 0) && !periods) return null
+
+      if (periods && (!record || record.total === 0)) {
+        const months = manualMonths(periods)
+        const keys = Object.keys(months).sort()
+        return {
+          name: p.name,
+          title: p.title,
+          language: p.language,
+          hue: languageHue(p.language),
+          months,
+          total: keys.length,
+          first: keys[0] ?? null,
+          last: keys[keys.length - 1] ?? null,
+          manual: true,
+          periods,
+        }
+      }
+
       return {
         name: p.name,
         title: p.title,
         language: p.language,
         hue: languageHue(p.language),
-        months: record.months,
-        total: record.total,
-        first: record.first,
-        last: record.last,
+        months: record!.months,
+        total: record!.total,
+        first: record!.first,
+        last: record!.last,
+        periods,
       }
     })
     .filter((item): item is ProjectActivity => item !== null)
@@ -127,7 +183,11 @@ export function activityMonths(activity: ProjectActivity[]): MonthPoint[] {
 
   const spans = activity
     .filter((p) => p.first && p.last)
-    .map((p) => ({ first: monthIndex(p.first!), last: monthIndex(p.last!) }))
+    .map((p) => ({
+      first: monthIndex(p.first!),
+      last: monthIndex(p.last!),
+      periods: p.periods?.map((period) => [monthIndex(period.start), monthIndex(period.end)] as const),
+    }))
   const starts = activity
     .filter((p) => p.first)
     .map((p) => monthIndex(p.first!))
@@ -145,7 +205,11 @@ export function activityMonths(activity: ProjectActivity[]): MonthPoint[] {
       at: monthAt(month),
       label: MONTHS[index % 12],
       year: Math.floor(index / 12),
-      running: spans.filter((span) => span.first <= index && index <= span.last).length,
+      running: spans.filter((span) =>
+        span.periods
+          ? span.periods.some(([start, end]) => start <= index && index <= end)
+          : span.first <= index && index <= span.last,
+      ).length,
       started: counts.get(index) ?? 0,
     })
   }
@@ -185,7 +249,7 @@ export function yearsWithActivity(activity: ProjectActivity[]): number[] {
 }
 
 export function totalCommits(activity: ProjectActivity[]): number {
-  return activity.reduce((sum, project) => sum + project.total, 0)
+  return activity.filter((project) => !project.manual).reduce((sum, project) => sum + project.total, 0)
 }
 
 export function formatRun(run: ProjectRun): string {

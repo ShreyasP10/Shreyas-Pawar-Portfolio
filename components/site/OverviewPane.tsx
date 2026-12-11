@@ -129,7 +129,7 @@ export default function OverviewPane({
           </h2>
           <p className="now__text">
             {t(
-              'Reconstructing PS4 Pro-style checkerboard frames in Red Dead Redemption 2 on PC with Vulkan and DX12.',
+              'A community-driven native ASI graphics modification implementing Checkerboard Rendering (CBR) in Red Dead Redemption 2 (PC), bringing PlayStation 4 Pro-style half-rate 2× MSAA temporal reconstruction to PC GPUs.',
             )}
           </p>
           <p className="now__note">

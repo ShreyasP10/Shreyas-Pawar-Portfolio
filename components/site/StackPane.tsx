@@ -14,10 +14,11 @@ import Metric from './Metric'
 import { ActivityChart, CommitChart, LanguageBars, SpanChart } from './Charts'
 
 /**
- * Everything here is aggregated from repository data and committed history —
- * no hand-maintained list to drift out of date. Own repositories and the forks
- * Shreyas has contributed to are counted together, because the Stack is about
- * the work, not the ownership badge.
+ * Public projects are aggregated from repository data and committed history.
+ * Private projects without public commit data appear through the manual
+ * timeline periods in `lib/site/stats.ts`, mirroring `timeline.config.ts`.
+ * Own repositories and the forks Shreyas has contributed to are counted
+ * together, because the Stack is about the work, not the ownership badge.
  *
  * Picking a language carries on into the rest of the site rather than
  * dead-ending on this tab.
@@ -136,7 +137,7 @@ export default function StackPane({
         <h2 className="section__title">{t('Activity')}</h2>
         <p className="section__hint">
           {t(
-            'Projects running each month and projects that started, including open-source contributions, counted from their first commit.',
+            'Projects running each month and projects that started, including open-source contributions and private timeline periods, counted from their first commit or period start.',
           )}
         </p>
         <ActivityChart months={scoped.months} />
@@ -146,7 +147,7 @@ export default function StackPane({
         <h2 className="section__title">{t('Project timeline')}</h2>
         <p className="section__hint">
           {t(
-            'Each bar is a run of months with commits. Change the year, then pick a lane to open it.',
+            'Each bar is a run of months with commits or a manual private timeline period. Change the year, then pick a lane to open it.',
           )}
         </p>
         <SpanChart activity={stats.activity} onOpen={onOpenProject} />

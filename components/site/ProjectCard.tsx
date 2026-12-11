@@ -3,6 +3,7 @@
 import type { Project } from '@/lib/site/types'
 import RelativeTime from './RelativeTime'
 import { useI18n } from '@/lib/site/i18n'
+import { CollaboratorAvatar } from './Collaborators'
 import { ArrowIcon, ForkIcon, LanguageIcon, StarIcon } from './Icons'
 import ProjectIcon from './ProjectIcon'
 
@@ -79,9 +80,14 @@ export default function ProjectCard({
 
       {project.collaborators?.length ? (
         <p className="card__collab">
-          {t('With {names}', {
-            names: project.collaborators.map((collaborator) => collaborator.name).join(', '),
-          })}
+          <span>{t('With')}</span>{' '}
+          {project.collaborators.map((collaborator, index) => (
+            <span key={`${collaborator.name}-${collaborator.href ?? index}`} className="collaborator collaborator--inline">
+              {index > 0 ? ', ' : null}
+              <CollaboratorAvatar collaborator={collaborator} />
+              <span>{collaborator.name}</span>
+            </span>
+          ))}
         </p>
       ) : null}
 

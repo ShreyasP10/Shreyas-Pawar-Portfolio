@@ -121,7 +121,7 @@ const config: SiteConfig = {
     'Checkerboard-Rendering': {
       title: 'Checkerboard Rendering',
       description:
-        'Open-source contribution to a native Vulkan/DX12 graphics mod that reconstructs PS4 Pro-style checkerboard frames in Red Dead Redemption 2 on PC.',
+        'A community-driven native ASI graphics modification implementing Checkerboard Rendering (CBR) in Red Dead Redemption 2 (PC), bringing PlayStation 4 Pro-style half-rate 2× MSAA temporal reconstruction to PC GPUs.',
       category: 'Desktop',
       topics: ['c++', 'vulkan', 'graphics', 'open-source'],
       collaborators: [

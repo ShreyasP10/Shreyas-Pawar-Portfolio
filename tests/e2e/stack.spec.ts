@@ -20,6 +20,17 @@ test.describe('E2E-04 · stack tab', () => {
     await expect(page.getByText('Everything')).toHaveCount(0)
 
     await expect(page.locator('.lane').filter({ hasText: 'PayNow' })).toBeVisible()
+    await expect(page.locator('.lane').filter({ hasText: 'Stryva' })).toBeVisible()
+    await expect(page.locator('.lane').filter({ hasText: 'Samp.Chat.In' })).toBeVisible()
+    await expect(page.locator('.lane[aria-label^="CropIQ —"]')).toBeVisible()
+
+    const sampLane = page.locator('.lane[aria-label^="Samp.Chat.In"]')
+    await expect(sampLane.locator('.lane__bar')).toHaveCount(3)
+    await expect(sampLane).toHaveAttribute('aria-label', /manual period/)
+    const stryvaLane = page.locator('.lane[aria-label^="Stryva"]')
+    await expect(stryvaLane.locator('.lane__bar')).toHaveCount(3)
+    const cropiqLane = page.locator('.lane[aria-label^="CropIQ —"]')
+    await expect(cropiqLane.locator('.lane__bar')).toHaveCount(2)
 
     const year = page.locator('.chart__yearlabel')
     await expect(year).toHaveText('2026')

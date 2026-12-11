@@ -32,6 +32,19 @@ test.describe("E2E-05 private project pages", () => {
     await expect(page.locator('a[href="https://github.com/The-Deep-99"] img')).toHaveCount(1);
   });
 
+  test("shows collaborator profile images on projects tab cards", async ({ page }) => {
+    await page.goto("/?tab=projects");
+
+    const stryva = page.locator(".card").filter({ hasText: "Stryva" }).first();
+    await expect(stryva.locator("img.collaborator__avatar")).toHaveCount(1);
+    await expect(stryva).toContainText("Atharva Mahajan");
+
+    const cropiq = page.locator(".card").filter({ hasText: "CropIQ" }).filter({ hasText: "Maaz" }).first();
+    await expect(cropiq.locator("img.collaborator__avatar")).toHaveCount(2);
+    await expect(cropiq).toContainText("Atharva Mahajan");
+    await expect(cropiq).toContainText("Maaz");
+  });
+
   test("shows Stryva as the desktop DSA project", async ({ page }) => {
     await page.goto("/projects/stryva");
 

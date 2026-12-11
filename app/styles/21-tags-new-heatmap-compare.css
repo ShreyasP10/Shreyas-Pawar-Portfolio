@@ -28,6 +28,10 @@
   background: var(--bg-inset);
 }
 
+.collaborator--inline {
+  vertical-align: middle;
+}
+
 .tagp__head {
   margin-bottom: 28px;
 }

@@ -522,7 +522,7 @@ export function SpanChart({
                   tabIndex={0}
                   data-recent={isRecent}
                   data-on={hover === i}
-                  aria-label={`${lane.project.title} — ${lane.project.language ?? '—'}, ${dateLabel}, ${lane.commits} commits`}
+                  aria-label={`${lane.project.title} — ${lane.project.language ?? '—'}, ${dateLabel}, ${lane.project.manual ? 'manual period' : `${lane.commits} commits`}`}
                   onClick={() => onOpen(lane.project.name)}
                   onPointerEnter={() => setHover(i)}
                   onFocus={() => setHover(i)}
@@ -573,9 +573,7 @@ export function SpanChart({
               <span className="chart__tip-title">{shown.project.title}</span>
               <span className="chart__tip-row">
                 {shown.runs.map(formatRun).join(' · ')}
-                <b>
-                  {shown.commits} {t('commits')}
-                </b>
+                <b>{shown.project.manual ? t('manual period') : `${shown.commits} ${t('commits')}`}</b>
               </span>
               {shown.project.language && <span className="chart__tip-row">{shown.project.language}</span>}
             </div>

@@ -6,18 +6,21 @@ export function collaboratorAvatar(collaborator: Collaborator): string | undefin
   return username ? `https://github.com/${username}.png?size=64` : undefined
 }
 
+export function CollaboratorAvatar({ collaborator }: { collaborator: Collaborator }) {
+  const avatar = collaboratorAvatar(collaborator)
+  if (!avatar) return null
+  return <img className="collaborator__avatar" src={avatar} alt="" width={18} height={18} loading="lazy" />
+}
+
 export default function Collaborators({ collaborators }: { collaborators?: Collaborator[] }) {
   if (!collaborators?.length) return null
 
   return (
     <span className="tagrow">
       {collaborators.map((collaborator) => {
-        const avatar = collaboratorAvatar(collaborator)
         const content = (
           <>
-            {avatar ? (
-              <img className="collaborator__avatar" src={avatar} alt="" width={18} height={18} loading="lazy" />
-            ) : null}
+            <CollaboratorAvatar collaborator={collaborator} />
             <span>{collaborator.name}</span>
           </>
         )
