@@ -18,6 +18,22 @@ export interface GitHubRepo {
 export interface Collaborator {
   name: string
   href?: string
+  avatar?: string
+}
+
+export interface ProjectAccessArea {
+  id: string
+  title: string
+  description: string
+}
+
+export interface ProjectAccess {
+  title: string
+  intro: string
+  steps: string[]
+  areas: ProjectAccessArea[]
+  empty: string
+  action: string
 }
 
 export interface Project extends GitHubRepo {
@@ -29,6 +45,7 @@ export interface Project extends GitHubRepo {
   status: 'active' | 'research' | 'private' | 'preview' | 'archived'
   isPrivate: boolean
   collaborators?: Collaborator[]
+  access?: ProjectAccess
   page?: string
   iconDark?: string
   noRequests?: boolean

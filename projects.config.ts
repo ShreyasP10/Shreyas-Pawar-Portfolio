@@ -1,9 +1,13 @@
+import type { Collaborator, ProjectAccess } from './lib/site/types'
+
 export interface ProjectOverride {
   title?: string
   description?: string
   category?: string
   topics?: string[]
   links?: { label: string; href: string }[]
+  collaborators?: Collaborator[]
+  access?: ProjectAccess
   hidden?: boolean
   show?: boolean
   status?: 'active' | 'research' | 'private' | 'preview' | 'archived'
@@ -120,6 +124,30 @@ const config: SiteConfig = {
         'Open-source contribution to a native Vulkan/DX12 graphics mod that reconstructs PS4 Pro-style checkerboard frames in Red Dead Redemption 2 on PC.',
       category: 'Desktop',
       topics: ['c++', 'vulkan', 'graphics', 'open-source'],
+      collaborators: [{ name: 'Atharva Mahajan', href: 'https://github.com/mahajanatharva1042' }],
+      access: {
+        title: 'Contribute assets',
+        intro:
+          'Sound, 3D models and textures are the parts I cannot do alone. Artists and sound designers work in private repositories on GitHub, one per area, and preview their work in Asset Lab and Sound Lab. Access is by invitation: pick the areas you would like to join and send a short request with something you made.',
+        steps: [
+          'Pick the areas you would like to work on.',
+          'Send the request from this page, with your GitHub username.',
+          'You get an invitation to those private repositories; two-factor authentication is required.',
+        ],
+        areas: [
+          { id: 'weapons', title: 'Weapons', description: 'Firearms, melee weapons, bows and explosives' },
+          { id: 'vehicles', title: 'Vehicles', description: 'Cars, trucks, boats and aircraft, with cockpits' },
+          { id: 'buildings', title: 'Buildings', description: 'Architecture, building kits, furniture and props' },
+          { id: 'clothes', title: 'Clothes', description: 'Garments, armour shells and helmets' },
+          { id: 'tools', title: 'Tools', description: 'Hand and work tools' },
+          { id: 'nature', title: 'Nature', description: 'Plants, trees, ground cover and livestock' },
+          { id: 'characters', title: 'Characters', description: 'Bodies, faces and animation clips' },
+          { id: 'sounds', title: 'Sounds', description: 'Synthesised sound designs, no recordings' },
+          { id: 'textures', title: 'Textures', description: 'Texture sources and packs' },
+        ],
+        empty: 'No area picked yet',
+        action: 'Request access',
+      },
       status: 'active',
     },
     'Edge-Optimized-POS-Analytics': {

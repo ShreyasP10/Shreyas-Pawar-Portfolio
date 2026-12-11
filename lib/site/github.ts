@@ -37,6 +37,8 @@ function toProject(repo: GitHubRepo): Project {
     category: override.category ?? inferCategory(repo),
     featured: featuredIndex !== -1,
     links: override.links ?? [],
+    collaborators: override.collaborators,
+    access: override.access,
     icon: iconFor(repo.name),
     status: override.status ?? (repo.archived ? 'archived' : 'active'),
     isPrivate: false,

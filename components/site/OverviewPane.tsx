@@ -125,12 +125,17 @@ export default function OverviewPane({
         <aside className="now" aria-labelledby="now-title">
           <p className="now__label">{t('Currently building')}</p>
           <h2 className="now__title" id="now-title">
-            {t('Something new soon')}
+            {t('Checkerboard Rendering')}
           </h2>
-          <p className="now__text">{t('Nothing public on the bench right now.')}</p>
+          <p className="now__text">
+            {t(
+              'Reconstructing PS4 Pro-style checkerboard frames in Red Dead Redemption 2 on PC with Vulkan and DX12.',
+            )}
+          </p>
           <p className="now__note">
-            <a className="now__more" href="https://github.com/ShreyasP10" target="_blank" rel="me noopener noreferrer">
-              {t('Follow along on GitHub')}
+            <a className="now__more" href={asset('/projects/checkerboard-rendering')}>
+              {t('Open project')}
+              <ArrowIcon />
             </a>
           </p>
         </aside>

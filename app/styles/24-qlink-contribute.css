@@ -4,6 +4,10 @@
   scroll-margin-top: 80px;
 }
 
+.pp-access {
+  margin: 0 0 40px;
+}
+
 /* Three short steps side by side, numbered like the request dialog. */
 .qlp-contrib__steps {
   margin: 0 0 16px;

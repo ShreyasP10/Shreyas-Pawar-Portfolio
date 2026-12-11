@@ -3,19 +3,27 @@
 import { useEffect, useState } from 'react'
 import { asset } from '@/lib/site/basePath'
 import { formatMonth, languageHue } from '@/lib/site/format'
-import { loadProjects, snapshotProjects } from '@/lib/site/github'
+import { contributionProjects, loadProjects, snapshotProjects } from '@/lib/site/github'
 import { projectPageHref, relatedProjects } from '@/lib/site/projectPages'
+import { requestHref } from '@/lib/site/request'
 import { useI18n } from '@/lib/site/i18n'
 import type { Project } from '@/lib/site/types'
 import Collaborators from './Collaborators'
 import CopyProjectLink from './CopyProjectLink'
 import Metric from './Metric'
+import ProjectAccess from './ProjectAccess'
 import ProjectIcon from './ProjectIcon'
 import Readme from './Readme'
 import RelativeTime from './RelativeTime'
 import SocialLinks from './SocialLinks'
 import ThemeToggle from './ThemeToggle'
 import { ArrowIcon, ChevronIcon, GitHubIcon, LinkIcon, RequestIcon } from './Icons'
+
+function projectCatalog(): Project[] {
+  const byName = new Map<string, Project>()
+  for (const project of [...snapshotProjects(), ...contributionProjects()]) byName.set(project.name, project)
+  return [...byName.values()]
+}
 
 function projectStatus(project: Project, t: (text: string) => string) {
   if (project.isPrivate) {
@@ -27,17 +35,21 @@ function projectStatus(project: Project, t: (text: string) => string) {
 
 export default function ProjectPage({ name }: { name: string }) {
   const { t } = useI18n()
-  const [projects, setProjects] = useState<Project[]>(snapshotProjects)
+  const [projects, setProjects] = useState<Project[]>(projectCatalog)
 
   useEffect(() => {
     const controller = new AbortController()
     loadProjects(controller.signal).then((result) => {
-      if (!controller.signal.aborted && result.source === 'live') setProjects(result.projects)
+      if (controller.signal.aborted || result.source !== 'live') return
+      setProjects([
+        ...result.projects,
+        ...contributionProjects().filter((p) => !result.projects.some((live) => live.name === p.name)),
+      ])
     })
     return () => controller.abort()
   }, [])
 
-  const project = projects.find((p) => p.name === name) ?? snapshotProjects().find((p) => p.name === name)
+  const project = projects.find((p) => p.name === name) ?? projectCatalog().find((p) => p.name === name)
 
   if (!project) {
     return (
@@ -83,7 +95,7 @@ export default function ProjectPage({ name }: { name: string }) {
           {!project.noRequests && (
             <a
               className="btn btn--request btn--sm"
-              href={asset(`/?request=1&for=${encodeURIComponent(project.name)}`)}
+              href={requestHref(project.name)}
             >
               <RequestIcon />
               <span className="btn__label">{t('Ask about this')}</span>
@@ -128,6 +140,22 @@ export default function ProjectPage({ name }: { name: string }) {
                 {link.label}
               </a>
             ))}
+            {!project.noRequests && project.access && (
+              <>
+                <a className="btn" href={requestHref(project.name, { type: 'access' })}>
+                  <RequestIcon />
+                  {t('Request a test version')}
+                </a>
+                <a className="btn" href="#contribute">
+                  <LinkIcon />
+                  {t(project.access.title)}
+                </a>
+                <a className="btn" href={requestHref(project.name, { type: 'other' })}>
+                  <RequestIcon />
+                  {t('Share an idea')}
+                </a>
+              </>
+            )}
             <CopyProjectLink project={project} />
           </div>
 
@@ -139,6 +167,8 @@ export default function ProjectPage({ name }: { name: string }) {
               <Metric value={<RelativeTime iso={project.pushed_at} />} label={t('Last push')} />
             </div>
           )}
+
+          {project.access && <ProjectAccess project={project} access={project.access} />}
 
           <div className="pp-body">
             <section className="pp-readme">

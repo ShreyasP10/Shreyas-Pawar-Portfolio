@@ -20,6 +20,8 @@ export interface AppState {
   project: string | null
   request: boolean
   requestFor: string[]
+  requestType: string
+  requestMessage: string
 }
 
 const listeners = new Set<() => void>()
@@ -51,6 +53,8 @@ function parse(search: string): AppState {
     project: params.get('p'),
     request: params.get('request') === '1' || legacyRequestTab,
     requestFor: forParam ? forParam.split(',').filter(Boolean) : [],
+    requestType: params.get('type') ?? '',
+    requestMessage: params.get('message') ?? '',
   }
 }
 
@@ -59,6 +63,8 @@ function serialise(state: AppState): string {
   if (state.tab !== DEFAULT_TAB) params.set('tab', state.tab)
   if (state.project) params.set('p', state.project)
   if (state.request) params.set('request', '1')
+  if (state.request && state.requestType) params.set('type', state.requestType)
+  if (state.request && state.requestMessage) params.set('message', state.requestMessage)
   if (state.requestFor.length) params.set('for', state.requestFor.join(','))
   const query = params.toString()
   return query ? `?${query}` : location.pathname

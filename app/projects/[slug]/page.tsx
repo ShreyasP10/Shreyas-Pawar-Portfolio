@@ -2,17 +2,23 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import ProjectPage from '@/components/site/ProjectPage'
 import { SITE_URL } from '@/lib/site/basePath'
-import { snapshotProjects } from '@/lib/site/github'
+import { contributionProjects, snapshotProjects } from '@/lib/site/github'
 import { projectPagePath, projectSlug } from '@/lib/site/projectPages'
 
 export const dynamicParams = false
 
+function allProjects() {
+  const byName = new Map<string, ReturnType<typeof snapshotProjects>[number]>()
+  for (const project of [...snapshotProjects(), ...contributionProjects()]) byName.set(project.name, project)
+  return [...byName.values()]
+}
+
 export function generateStaticParams() {
-  return snapshotProjects().map((project) => ({ slug: projectSlug(project) }))
+  return allProjects().map((project) => ({ slug: projectSlug(project) }))
 }
 
 function find(slug: string) {
-  return snapshotProjects().find((project) => projectSlug(project) === slug)
+  return allProjects().find((project) => projectSlug(project) === slug)
 }
 
 export async function generateMetadata({

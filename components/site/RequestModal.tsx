@@ -56,19 +56,25 @@ export default function RequestModal({
   selected,
   onSelectedChange,
   onClose,
+  initialType,
+  initialMessage,
 }: {
   projects: Project[]
   selected: string[]
   onSelectedChange: (names: string[]) => void
   onClose: () => void
+  initialType?: string
+  initialMessage?: string
 }) {
   const { t } = useI18n()
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
-  const [type, setType] = useState<InquiryTypeId>('question')
+  const [type, setType] = useState<InquiryTypeId>(() =>
+    INQUIRY_TYPES.some((option) => option.id === initialType) ? (initialType as InquiryTypeId) : 'question',
+  )
   const [areas, setAreas] = useState<ServiceAreaId[]>([])
   const [timeline, setTimeline] = useState<RequestDraft['timeline']>(TIMELINES[0])
-  const [message, setMessage] = useState('')
+  const [message, setMessage] = useState(initialMessage ?? '')
   const [status, setStatus] = useState<SendStatus>('idle')
   const [sendError, setSendError] = useState('')
   const [touched, setTouched] = useState(false)

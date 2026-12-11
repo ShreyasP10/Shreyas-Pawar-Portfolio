@@ -1,3 +1,4 @@
+import { asset } from './basePath'
 import type { Project } from './types'
 
 export const INQUIRY_EMAIL = 'shreyaspawar1011@gmail.com'
@@ -45,6 +46,16 @@ export type RequestDraft = {
 
 export function typeOf(id: InquiryTypeId) {
   return INQUIRY_TYPES.find((t) => t.id === id) ?? INQUIRY_TYPES[0]
+}
+
+export function requestHref(
+  projectName: string,
+  options: { type?: InquiryTypeId; message?: string } = {},
+): string {
+  const params = new URLSearchParams({ request: '1', for: projectName })
+  if (options.type) params.set('type', options.type)
+  if (options.message) params.set('message', options.message)
+  return asset(`/?${params.toString()}`)
 }
 
 export function looksLikeEmail(value: string): boolean {

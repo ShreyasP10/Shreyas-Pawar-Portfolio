@@ -68,7 +68,7 @@ export default function OverviewShell() {
 
 function ShellContent() {
   const { labels, t } = useI18n()
-  const [{ tab, project: openName, request, requestFor }, navigate] = useAppState()
+  const [{ tab, project: openName, request, requestFor, requestType, requestMessage }, navigate] = useAppState()
   const [projects, setProjects] = useState<Project[]>(snapshotProjects)
   const [source, setSource] = useState<DataSource>('snapshot')
   // Search text and the language filter live here rather than in the projects
@@ -413,6 +413,8 @@ function ShellContent() {
           selected={requestFor}
           onSelectedChange={setRequestFor}
           onClose={closeRequest}
+          initialType={requestType}
+          initialMessage={requestMessage}
         />
       )}
     </div>
