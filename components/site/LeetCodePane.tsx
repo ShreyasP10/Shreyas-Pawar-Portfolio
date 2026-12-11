@@ -18,6 +18,12 @@ import { ArrowIcon, CodeIcon, LeetCodeIcon } from './Icons'
 
 const DSA_TOPICS = ['Arrays', 'Sorting', 'Greedy', 'Dynamic programming'] as const
 
+const BADGE_COLUMNS = [
+  { label: 'Milestones', ids: ['10818733', '11087709'] },
+  { label: 'Skills', ids: ['10891712', '10799004'] },
+  { label: 'Challenges', ids: ['10833762', '10961139'] },
+] as const
+
 export default function LeetCodePane() {
   const { t } = useI18n()
   const { data, loading, error } = useFetch<LeetCodeHistory>('/api/leetcode-history')
@@ -215,32 +221,51 @@ export default function LeetCodePane() {
                 </span>
               </div>
               <p className="section__hint">
-                {t('Every badge on the public LeetCode profile, newest first.')}
+                {t('Every badge on the public LeetCode profile, grouped by milestone, skill and challenge.')}
               </p>
-              <ul className="lc-badges">
-                {badges.map((badge) => (
-                  <li key={badge.id} className="lc-badge">
-                    <img
-                      className="lc-badge__icon"
-                      src={badge.icon.startsWith('http') ? badge.icon : asset(badge.icon)}
-                      alt=""
-                      width={56}
-                      height={56}
-                      loading="lazy"
-                    />
-                    <span className="lc-badge__text">
-                      <strong>{badge.name}</strong>
-                      <small>
-                        {new Date(badge.date).toLocaleDateString('en-GB', {
-                          month: 'short',
-                          year: 'numeric',
-                          timeZone: 'UTC',
-                        })}
-                      </small>
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <div className="lc-badges">
+                {BADGE_COLUMNS.map((column, columnIndex) => {
+                  const known = new Set<string>(BADGE_COLUMNS.flatMap((group) => group.ids))
+                  const columnBadges = column.ids.flatMap((id) => {
+                    const badge = badges.find((item) => item.id === id)
+                    return badge ? [badge] : []
+                  })
+                  const extra =
+                    columnIndex === BADGE_COLUMNS.length - 1
+                      ? badges.filter((badge) => !known.has(badge.id))
+                      : []
+
+                  return (
+                    <section key={column.label} className="lc-badge-col">
+                      <h3 className="lc-badge-col__label">{t(column.label)}</h3>
+                      <ul className="lc-badge-col__list">
+                        {[...columnBadges, ...extra].map((badge) => (
+                          <li key={badge.id} className="lc-badge">
+                            <img
+                              className="lc-badge__icon"
+                              src={badge.icon.startsWith('http') ? badge.icon : asset(badge.icon)}
+                              alt=""
+                              width={56}
+                              height={56}
+                              loading="lazy"
+                            />
+                            <span className="lc-badge__text">
+                              <strong>{badge.name}</strong>
+                              <small>
+                                {new Date(badge.date).toLocaleDateString('en-GB', {
+                                  month: 'short',
+                                  year: 'numeric',
+                                  timeZone: 'UTC',
+                                })}
+                              </small>
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )
+                })}
+              </div>
             </section>
           )}
         </>

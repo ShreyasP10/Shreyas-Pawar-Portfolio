@@ -85,3 +85,15 @@ export function buildMailto(draft: RequestDraft): string {
   const params = new URLSearchParams({ subject: buildSubject(draft), body: buildBody(draft) })
   return `mailto:${INQUIRY_EMAIL}?${params.toString().replace(/\+/g, '%20')}`
 }
+
+export function buildGmailCompose(draft: RequestDraft): string {
+  const params = new URLSearchParams({
+    view: 'cm',
+    fs: '1',
+    tf: '1',
+    to: INQUIRY_EMAIL,
+    su: buildSubject(draft),
+    body: buildBody(draft),
+  })
+  return `https://mail.google.com/mail/?${params.toString().replace(/\+/g, '%20')}`
+}

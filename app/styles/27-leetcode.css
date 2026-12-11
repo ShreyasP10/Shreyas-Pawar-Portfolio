@@ -441,8 +441,36 @@
 
 .lc-badges {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.lc-badge-col {
+  display: flex;
+  flex-direction: column;
   gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--bg-inset) 36%, var(--bg-panel));
+}
+
+.lc-badge-col__label {
+  margin: 0;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.lc-badge-col__list {
+  display: grid;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -453,7 +481,7 @@
   align-items: center;
   gap: 12px;
   min-width: 0;
-  padding: 12px 14px;
+  padding: 10px 11px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg-panel);

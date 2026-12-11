@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { commitSummary, commitWeeks, weeksSince } from '@/lib/site/commits'
 import {
   activityMonths,
@@ -22,9 +22,6 @@ import { ActivityChart, CommitChart, LanguageBars, SpanChart } from './Charts'
  * Picking a language carries on into the rest of the site rather than
  * dead-ending on this tab.
  */
-type Range = 6 | 12 | 'all'
-const RANGES: Range[] = [6, 12, 'all']
-
 export default function StackPane({
   projects,
   onLanguageSelect,
@@ -35,7 +32,6 @@ export default function StackPane({
   onOpenProject: (name: string) => void
 }) {
   const { t } = useI18n()
-  const [range, setRange] = useState<Range>(12)
 
   const stats = useMemo(() => {
     const categories = new Map<string, number>()
@@ -61,19 +57,18 @@ export default function StackPane({
     }
   }, [projects])
 
-  // The slice of the timeline the range picks: the last N months of monthly
-  // commit counts, plus the weekly history used by the commit chart.
+  // Use the full committed history. GitHub keeps a year of weekly commit
+  // counts, so the weekly chart naturally covers the same window.
   const scoped = useMemo(() => {
-    const months = range === 'all' ? stats.months : stats.months.slice(-range)
+    const months = stats.months
     const since = months[0]?.at ?? 0
-    // GitHub keeps a year of weekly commit counts; "everything" is that year.
     const weeks = weeksSince(commitWeeks(), since)
     return {
       months,
       weeks,
       commits: commitSummary(weeks),
     }
-  }, [stats, range])
+  }, [stats])
 
   return (
     <div className="pane stack-pane">
@@ -124,23 +119,11 @@ export default function StackPane({
         </div>
       </section>
 
-      {/* One time range for everything below it that runs over time. */}
-      <div className="rangebar" data-reveal>
-        <span className="rangebar__label">{t('Time range')}</span>
-        <div className="viewtoggle" role="group" aria-label={t('Time range')}>
-          {RANGES.map((r) => (
-            <button key={r} type="button" aria-pressed={range === r} onClick={() => setRange(r)}>
-              {r === 'all' ? t('Everything') : t('{n} months', { n: r })}
-            </button>
-          ))}
-        </div>
-      </div>
-
       {scoped.weeks.length > 0 && (
         <section className="section">
           <h2 className="section__title">{t('Commits per week')}</h2>
           <p className="section__hint">
-            {t('{total} commits across the selected range, about {perWeek} per week.', {
+            {t('{total} commits across the full history, about {perWeek} per week.', {
               total: scoped.commits.total,
               perWeek: scoped.commits.perWeek,
             })}

@@ -14,6 +14,10 @@ test.describe('E2E-04 · stack tab', () => {
     await expect(page.getByText('Show as table')).toHaveCount(0)
     await expect(page.getByRole('heading', { name: 'Project timeline' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Topics used more than once' })).toHaveCount(0)
+    await expect(page.getByText('Time range')).toHaveCount(0)
+    await expect(page.getByText('6 months')).toHaveCount(0)
+    await expect(page.getByText('12 months')).toHaveCount(0)
+    await expect(page.getByText('Everything')).toHaveCount(0)
 
     await expect(page.locator('.lane').filter({ hasText: 'PayNow' })).toBeVisible()
 

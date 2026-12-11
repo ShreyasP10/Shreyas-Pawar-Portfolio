@@ -5,17 +5,17 @@ import { createPortal } from 'react-dom'
 import {
   INQUIRY_EMAIL,
   INQUIRY_TYPES,
-  MAILTO_LIMIT,
   SERVICE_AREAS,
   TIMELINES,
   buildBody,
-  buildMailto,
+  buildGmailCompose,
   buildSubject,
   looksLikeEmail,
   type InquiryTypeId,
   type RequestDraft,
   type ServiceAreaId,
 } from '@/lib/site/request'
+import { asset } from '@/lib/site/basePath'
 import { useI18n } from '@/lib/site/i18n'
 import type { Project } from '@/lib/site/types'
 import {
@@ -49,6 +49,8 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   )
 }
 
+type SendStatus = 'idle' | 'sending' | 'sent' | 'fallback' | 'error'
+
 export default function RequestModal({
   projects,
   selected,
@@ -67,7 +69,8 @@ export default function RequestModal({
   const [areas, setAreas] = useState<ServiceAreaId[]>([])
   const [timeline, setTimeline] = useState<RequestDraft['timeline']>(TIMELINES[0])
   const [message, setMessage] = useState('')
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState<SendStatus>('idle')
+  const [sendError, setSendError] = useState('')
   const [touched, setTouched] = useState(false)
   const [copied, setCopied] = useState(false)
   const [showDetails, setShowDetails] = useState(selected.length > 0)
@@ -75,7 +78,6 @@ export default function RequestModal({
   const messageRef = useRef<HTMLTextAreaElement>(null)
   const nameRef = useRef<HTMLInputElement>(null)
   const emailRef = useRef<HTMLInputElement>(null)
-  const sendRef = useRef<HTMLAnchorElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
 
   const chosen = useMemo(
@@ -86,7 +88,6 @@ export default function RequestModal({
   const draft: RequestDraft = { name, email, type, areas, timeline, message, projects: chosen }
   const subject = buildSubject(draft)
   const body = buildBody(draft)
-  const mailto = buildMailto(draft)
 
   const missing: string[] = []
   if (!name.trim()) missing.push(t('name'))
@@ -120,13 +121,67 @@ export default function RequestModal({
     el.scrollIntoView({ block: 'center', behavior: 'smooth' })
   }
 
+  function openGmailDraft() {
+    const gmailWindow = window.open(buildGmailCompose(draft), '_blank')
+    if (gmailWindow) gmailWindow.opener = null
+    return Boolean(gmailWindow)
+  }
+
   function trySend() {
-    if (ready) {
-      sendRef.current?.click()
+    if (!ready) {
+      setTouched(true)
+      jumpTo(!message.trim() ? 'message' : !name.trim() ? 'name' : 'email')
       return
     }
-    setTouched(true)
-    jumpTo(!message.trim() ? 'message' : !name.trim() ? 'name' : 'email')
+    void sendRequest()
+  }
+
+  async function sendRequest() {
+    if (status === 'sending' || status === 'sent') return
+
+    setStatus('sending')
+    setSendError('')
+
+    try {
+      const res = await fetch(asset('/api/contact'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          message: body,
+        }),
+      })
+      const data = (await res.json().catch(() => null)) as {
+        success?: boolean
+        error?: string
+        mailto?: string
+      } | null
+
+      if (!res.ok || !data?.success) {
+        throw new Error(data?.error ?? t('Could not send the request.'))
+      }
+
+      if (data.mailto) {
+        if (openGmailDraft()) {
+          setStatus('fallback')
+        } else {
+          setStatus('error')
+          setSendError(
+            t('Email delivery is unavailable. Open a Gmail draft or copy the text below.'),
+          )
+        }
+      } else {
+        setStatus('sent')
+      }
+    } catch (error) {
+      if (openGmailDraft()) {
+        setStatus('fallback')
+      } else {
+        setStatus('error')
+        setSendError(error instanceof Error ? error.message : t('Could not send the request.'))
+      }
+    }
   }
 
   function toggleArea(id: ServiceAreaId) {
@@ -165,7 +220,7 @@ export default function RequestModal({
               {t('Start a request')}
             </h2>
             <p className="modal__sub">
-              {t('Ask about a project, share an idea or say hello. Nothing is sent from here — you send the mail yourself.')}
+              {t('Ask about a project, share an idea or say hello. Send it from here - no mail app needed.')}
             </p>
           </div>
           <button ref={closeRef} type="button" className="iconbtn" onClick={onClose} aria-label={t('Close')}>
@@ -361,25 +416,53 @@ export default function RequestModal({
               <pre className="rq-mail__body">{body}</pre>
             </div>
             <p className="rq-note">
-              {mailto.length > MAILTO_LIMIT
-                ? t('Long message — use Copy draft, some mail apps truncate links.')
-                : t('Nothing is sent from here. You send it from your own mail app.')}
+              {t(
+                'Requests are sent directly. If email delivery is unavailable, a Gmail draft opens instead.',
+              )}
             </p>
           </aside>
         </div>
 
         <footer className="modal__foot">
-          {sent ? (
+          {status === 'sent' ? (
             <p className="rq-sent" role="status">
               <span className="rq-checks__dot" aria-hidden>
                 <CheckIcon />
               </span>
               <span>
-                {t('Mail app opened.')} {t('Nothing happened?')}{' '}
-                <button type="button" className="rq-linkbtn" onClick={copyDraft}>
-                  {copied ? t('Copied') : t('Copy the text')}
+                {t('Request sent. I will reply to')} <span className="mono">{email.trim()}</span>.
+              </span>
+            </p>
+          ) : status === 'fallback' ? (
+            <p className="rq-sent" role="status">
+              <span className="rq-checks__dot" aria-hidden>
+                <CheckIcon />
+              </span>
+              <span>
+                {t('A Gmail draft was opened with your request. Review it and press Send there.')}{' '}
+                <button type="button" className="rq-linkbtn" onClick={openGmailDraft}>
+                  {t('Open Gmail draft')}
                 </button>{' '}
-                {t('and send it to')} <span className="mono">{INQUIRY_EMAIL}</span>
+                {t('or')}{' '}
+                <button type="button" className="rq-linkbtn" onClick={copyDraft}>
+                  {copied ? t('Copied') : t('copy the text')}
+                </button>
+                .
+              </span>
+            </p>
+          ) : status === 'error' ? (
+            <p className="rq-sent rq-sent--error" role="alert">
+              <span className="rq-checks__dot" aria-hidden />
+              <span>
+                {sendError || t('Could not send the request.')}{' '}
+                <button type="button" className="rq-linkbtn" onClick={openGmailDraft}>
+                  {t('Open Gmail draft')}
+                </button>{' '}
+                {t('or')}{' '}
+                <button type="button" className="rq-linkbtn" onClick={copyDraft}>
+                  {copied ? t('Copied') : t('copy the text')}
+                </button>
+                .
               </span>
             </p>
           ) : (
@@ -409,23 +492,20 @@ export default function RequestModal({
               </span>
               {copied ? t('Copied') : t('Copy draft')}
             </button>
-            <a
-              ref={sendRef}
+            <button
+              type="button"
               className={`btn btn--request${ready ? '' : ' btn--disabled'}`}
-              href={ready ? mailto : undefined}
-              aria-disabled={!ready}
-              onClick={(e) => {
-                if (!ready) {
-                  e.preventDefault()
-                  trySend()
-                  return
-                }
-                setSent(true)
-              }}
+              onClick={trySend}
+              disabled={status === 'sending' || status === 'sent'}
+              aria-disabled={!ready || status === 'sending' || status === 'sent'}
             >
               <SendIcon />
-              {t('Open in email app')}
-            </a>
+              {status === 'sending'
+                ? t('Sending...')
+                : status === 'sent'
+                  ? t('Sent')
+                  : t('Send request')}
+            </button>
           </div>
         </footer>
       </div>

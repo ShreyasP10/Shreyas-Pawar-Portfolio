@@ -49,6 +49,32 @@ test.describe("E2E-08 · contact", () => {
     await expect(page.getByRole("dialog")).toBeVisible();
   });
 
+  test("sends a request through the contact API without opening a mail app", async ({ page }) => {
+    const payloads: Array<Record<string, string>> = [];
+    await page.route("**/api/contact", async (route) => {
+      payloads.push(route.request().postDataJSON());
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ success: true, message: "Message sent" }),
+      });
+    });
+
+    await page.goto("/?request=1");
+    await page.locator(".rq-message").fill("I would like to discuss a project with you.");
+    await page.locator('input[autocomplete="name"]').fill("Test User");
+    await page.locator('input[type="email"]').fill("test@example.com");
+    await page.getByRole("button", { name: "Send request" }).click();
+
+    await expect(page.getByText("Request sent. I will reply to")).toBeVisible();
+    expect(payloads).toHaveLength(1);
+    expect(payloads[0]).toMatchObject({
+      name: "Test User",
+      email: "test@example.com",
+    });
+    expect(payloads[0].message).toContain("I would like to discuss a project with you.");
+  });
+
   test("accepts a valid payload", async ({ request }) => {
     const res = await request.post("/api/contact", { data: VALID_BODY });
     if (process.env.RESEND_API_KEY) {

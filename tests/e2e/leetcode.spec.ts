@@ -41,6 +41,30 @@ const MOCK = {
       icon: '/leetcode-badges/50-days-2026.png',
       date: '2026-09-25',
     },
+    {
+      id: '10961139',
+      name: 'Oct LeetCoding Challenge',
+      icon: '/leetcode-badges/oct-leetcoding-2026.png',
+      date: '2026-10-31',
+    },
+    {
+      id: '10833762',
+      name: 'Sep LeetCoding Challenge',
+      icon: '/leetcode-badges/sep-leetcoding-2026.png',
+      date: '2026-09-30',
+    },
+    {
+      id: '10891712',
+      name: 'Top SQL 50',
+      icon: '/leetcode-badges/top-sql-50.png',
+      date: '2026-11-23',
+    },
+    {
+      id: '10799004',
+      name: 'Introduction to Pandas',
+      icon: '/leetcode-badges/intro-pandas.png',
+      date: '2026-11-23',
+    },
   ],
 }
 
@@ -93,8 +117,15 @@ test.describe('E2E-09 LeetCode analytics', () => {
       '/projects/dsa-practice',
     )
     await expect(page.getByRole('heading', { name: 'Badges' })).toBeVisible()
-    await expect(page.locator('.lc-badge')).toHaveCount(2)
-    await expect(page.getByText('100 Days Badge 2026')).toBeVisible()
+    await expect(page.locator('.lc-badge-col')).toHaveCount(3)
+    await expect(page.locator('.lc-badge')).toHaveCount(6)
+    const columns = page.locator('.lc-badge-col')
+    await expect(columns.nth(0)).toContainText('50 Days Badge 2026')
+    await expect(columns.nth(0)).toContainText('100 Days Badge 2026')
+    await expect(columns.nth(1)).toContainText('Top SQL 50')
+    await expect(columns.nth(1)).toContainText('Introduction to Pandas')
+    await expect(columns.nth(2)).toContainText('Sep LeetCoding Challenge')
+    await expect(columns.nth(2)).toContainText('Oct LeetCoding Challenge')
     await expect(page.getByRole('link', { name: /Open profile/ })).toHaveAttribute(
       'href',
       'https://leetcode.com/u/ShreyasPawar10/',

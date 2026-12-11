@@ -473,7 +473,7 @@
   border-radius: 4px;
 }
 
-/* After the mail app was opened. */
+/* After the request was sent, or after a Gmail draft fallback. */
 .rq-sent {
   flex: 1;
   min-width: 0;
@@ -492,6 +492,15 @@
   background: var(--success);
   border-color: var(--success);
   color: light-dark(#fff, #0b0e14);
+}
+
+.rq-sent--error {
+  color: var(--text);
+}
+
+.rq-sent--error .rq-checks__dot {
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .rq-sent .mono {
