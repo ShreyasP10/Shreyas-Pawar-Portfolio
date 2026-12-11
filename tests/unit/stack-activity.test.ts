@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { PRIVATE_PROJECTS } from "@/lib/site/privateProjects";
-import { activityMonths, projectActivity, runsForYear, totalCommits } from "@/lib/site/stats";
+import {
+  activityMonths,
+  isRecentRun,
+  latestActivityTime,
+  projectActivity,
+  runsForYear,
+  totalCommits,
+} from "@/lib/site/stats";
+import { contributionProjects, snapshotProjects } from "@/lib/site/github";
 
 describe("manual Stack activity periods", () => {
   it("includes the private timeline periods as manual activity", () => {
@@ -33,5 +41,23 @@ describe("manual Stack activity periods", () => {
     expect(months.get("2026-08")?.running).toBe(1); // Samp.Chat.In only.
     expect(months.get("2026-12")?.running).toBe(3); // All three December contributions.
     expect(months.get("2026-01")?.started).toBe(2); // Stryva and Samp.Chat.In start in January.
+  });
+
+  it("marks only runs containing a commit from the last 30 days as recent", () => {
+    const activity = projectActivity([...snapshotProjects(), ...contributionProjects()]);
+    const byName = new Map(activity.map((project) => [project.name, project]));
+    const latest = latestActivityTime(activity);
+    const recentFlags = (name: string) =>
+      runsForYear(byName.get(name)!, 2026).map((run) => isRecentRun(byName.get(name)!, 2026, run, latest));
+
+    // Latest overall commit is 2026-12-08 in the committed snapshot.
+    expect(new Date(latest).toISOString().slice(0, 10)).toBe("2026-12-08");
+    expect(recentFlags("samp-chat-in")).toEqual([false, false, true]);
+    expect(recentFlags("stryva")).toEqual([false, false, true]);
+    expect(recentFlags("cropiq")).toEqual([false, true]);
+    expect(recentFlags("Checkerboard-Rendering").at(-1)).toBe(true);
+    expect(recentFlags("Edge-Optimized-POS-Analytics").some(Boolean)).toBe(true); // 2026-11-09 is within 30 days.
+    expect(recentFlags("AURA-AGI").some(Boolean)).toBe(false); // 2026-10-15 is older than 30 days.
+    expect(recentFlags("PayNow").some(Boolean)).toBe(false);
   });
 });

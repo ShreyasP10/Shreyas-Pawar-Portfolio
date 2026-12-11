@@ -5,7 +5,8 @@ import { useI18n } from '@/lib/site/i18n'
 import type { CommitWeek } from '@/lib/site/commits'
 import {
   formatRun,
-  monthIndex,
+  isRecentRun,
+  latestActivityTime,
   runsForYear,
   yearsWithActivity,
   type LanguageSlice,
@@ -409,9 +410,10 @@ function shortName(title: string): string {
 
 /**
  * One lane per repository, broken into bars for each run of consecutive months
- * with commits. The year controls page between calendar years, so January is
- * always the first column. "Recent" is measured against the newest month in
- * the committed history, not the visitor's clock.
+ * with commits. Lanes are sorted A–Z by project title. The year controls page
+ * between calendar years, so January is always the first column. A run is
+ * highlighted only when it contains a commit from the last 30 days; older
+ * runs in the same lane stay grey.
  */
 export function SpanChart({
   activity,
@@ -434,24 +436,15 @@ export function SpanChart({
             project,
             runs,
             commits: runs.reduce((sum, run) => sum + run.commits, 0),
-            first: runs[0]?.start ?? 12,
           }
         })
         .filter((lane) => lane.runs.length > 0)
-        .sort((a, b) => a.first - b.first || a.project.title.localeCompare(b.project.title)),
+        .sort((a, b) => a.project.title.localeCompare(b.project.title)),
     [activity, year],
   )
 
   if (activity.length === 0 || years.length === 0) return null
-
-  const latest = Math.max(
-    ...activity.map((project) => (project.last ? monthIndex(project.last) : Number.NEGATIVE_INFINITY)),
-  )
-  const recent = (run: { start: number; end: number }) => {
-    const from = year * 12 + run.start
-    const to = year * 12 + run.end
-    return to >= latest - 1 && from <= latest
-  }
+  const latestTime = latestActivityTime(activity)
   const x = (month: number) => S.plot + (month / 12) * S_PLOT_W
   const height = S.head + lanes.length * S.row + 8
   const shown = hover !== null ? lanes[hover] : null
@@ -490,7 +483,7 @@ export function SpanChart({
         </button>
       </div>
 
-      <div className="chart__scroll">
+      <div className="chart__fit">
         <div className="chart__plot" onPointerLeave={() => setHover(null)}>
           <svg
             viewBox={`0 0 ${S.w} ${height}`}
@@ -510,7 +503,6 @@ export function SpanChart({
               const top = S.head + i * S.row
               const middle = top + S.row / 2
               const name = shortName(lane.project.title)
-              const isRecent = lane.runs.some(recent)
               const ranges = lane.runs.map(formatRun).join(' · ')
               const dateLabel = `${year}: ${ranges}`
 
@@ -520,7 +512,6 @@ export function SpanChart({
                   className="lane"
                   role="button"
                   tabIndex={0}
-                  data-recent={isRecent}
                   data-on={hover === i}
                   aria-label={`${lane.project.title} — ${lane.project.language ?? '—'}, ${dateLabel}, ${lane.project.manual ? 'manual period' : `${lane.commits} commits`}`}
                   onClick={() => onOpen(lane.project.name)}
@@ -541,17 +532,25 @@ export function SpanChart({
                   {lane.runs.map((run) => {
                     const start = x(run.start) + 1
                     const end = x(run.end + 1) - 1
+                    const recent = isRecentRun(lane.project, year, run, latestTime)
                     return (
                       <g key={`${run.start}-${run.end}`}>
                         <rect
                           className="lane__bar"
+                          data-recent={recent}
                           x={start}
                           y={middle - 3.5}
                           width={Math.max(6, end - start)}
                           height="7"
                           rx="3.5"
                         />
-                        <circle className="lane__end" cx={Math.max(start + 6, end)} cy={middle} r="3.6" />
+                        <circle
+                          className="lane__end"
+                          data-recent={recent}
+                          cx={Math.max(start + 6, end)}
+                          cy={middle}
+                          r="3.6"
+                        />
                       </g>
                     )
                   })}
@@ -582,8 +581,8 @@ export function SpanChart({
       </div>
 
       <figcaption className="chart__legend">
-        <span className="chart__key chart__key--recent">{t('Pushed in the last month')}</span>
-        <span className="chart__key chart__key--quiet">{t('Quiet for a while')}</span>
+        <span className="chart__key chart__key--recent">{t('Recent (last 30 days)')}</span>
+        <span className="chart__key chart__key--quiet">{t('Older runs')}</span>
       </figcaption>
     </figure>
   )

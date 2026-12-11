@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { commitSummary, commitWeeks, weeksSince } from '@/lib/site/commits'
 import {
   activityMonths,
@@ -23,6 +23,14 @@ import { ActivityChart, CommitChart, LanguageBars, SpanChart } from './Charts'
  * Picking a language carries on into the rest of the site rather than
  * dead-ending on this tab.
  */
+type WeekRange = '6m' | '12m' | 'all'
+
+const WEEK_RANGES: { id: WeekRange; label: string; weeks?: number }[] = [
+  { id: '6m', label: '6 months', weeks: 26 },
+  { id: '12m', label: '12 months', weeks: 52 },
+  { id: 'all', label: 'Everything' },
+]
+
 export default function StackPane({
   projects,
   onLanguageSelect,
@@ -33,6 +41,7 @@ export default function StackPane({
   onOpenProject: (name: string) => void
 }) {
   const { t } = useI18n()
+  const [weekRange, setWeekRange] = useState<WeekRange>('all')
 
   const stats = useMemo(() => {
     const categories = new Map<string, number>()
@@ -58,18 +67,21 @@ export default function StackPane({
     }
   }, [projects])
 
-  // Use the full committed history. GitHub keeps a year of weekly commit
-  // counts, so the weekly chart naturally covers the same window.
+  // Activity always uses the full history. Commits per week can be narrowed
+  // to the latest 6 or 12 months (26 or 52 weekly buckets) on request.
   const scoped = useMemo(() => {
     const months = stats.months
     const since = months[0]?.at ?? 0
-    const weeks = weeksSince(commitWeeks(), since)
+    const allWeeks = weeksSince(commitWeeks(), since)
+    const limit = WEEK_RANGES.find((range) => range.id === weekRange)?.weeks
+    const weeks = limit ? allWeeks.slice(-limit) : allWeeks
     return {
       months,
       weeks,
+      rangedWeeks: weeks,
       commits: commitSummary(weeks),
     }
-  }, [stats])
+  }, [stats, weekRange])
 
   return (
     <div className="pane stack-pane">
@@ -123,13 +135,32 @@ export default function StackPane({
       {scoped.weeks.length > 0 && (
         <section className="section">
           <h2 className="section__title">{t('Commits per week')}</h2>
+          <div className="chips stack-range" role="group" aria-label={t('Commits per week range')}>
+            {WEEK_RANGES.map((range) => (
+              <button
+                key={range.id}
+                type="button"
+                className="chip"
+                aria-pressed={weekRange === range.id}
+                onClick={() => setWeekRange(range.id)}
+              >
+                {t(range.label)}
+              </button>
+            ))}
+          </div>
           <p className="section__hint">
-            {t('{total} commits across the full history, about {perWeek} per week.', {
-              total: scoped.commits.total,
-              perWeek: scoped.commits.perWeek,
-            })}
+            {weekRange === 'all'
+              ? t('{total} commits across the full history, about {perWeek} per week.', {
+                  total: scoped.commits.total,
+                  perWeek: scoped.commits.perWeek,
+                })
+              : t('{total} commits in the last {range}, about {perWeek} per week.', {
+                  total: scoped.commits.total,
+                  range: t(WEEK_RANGES.find((range) => range.id === weekRange)?.label ?? ''),
+                  perWeek: scoped.commits.perWeek,
+                })}
           </p>
-          <CommitChart weeks={scoped.weeks} />
+          <CommitChart key={weekRange} weeks={scoped.rangedWeeks} />
         </section>
       )}
 

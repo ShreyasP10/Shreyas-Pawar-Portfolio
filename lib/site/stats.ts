@@ -1,3 +1,4 @@
+import dailyCommitsData from '@/data/commit-days.json'
 import monthlyCommitsData from '@/data/commit-months.json'
 import { languageHue } from './format'
 import type { Project } from './types'
@@ -24,7 +25,13 @@ interface MonthlyCommitFile {
   repos: Record<string, RepoMonths>
 }
 
+interface DailyCommitFile {
+  latest: string
+  repos: Record<string, { last: string | null }>
+}
+
 const MONTHLY = monthlyCommitsData as MonthlyCommitFile
+const DAILY = dailyCommitsData as DailyCommitFile
 
 export interface LanguageSlice {
   name: string
@@ -62,6 +69,7 @@ export interface ProjectActivity {
   total: number
   first: string | null
   last: string | null
+  lastDate?: string | null
   manual?: boolean
   periods?: ActivityPeriod[]
 }
@@ -134,6 +142,37 @@ function manualMonths(periods: ActivityPeriod[]): Record<string, number> {
   return months
 }
 
+function dateValue(value: string | null | undefined): number {
+  if (!value) return Number.NEGATIVE_INFINITY
+  const [year, month, day = 1] = value.split('-').map(Number)
+  if (!year || !month) return Number.NEGATIVE_INFINITY
+  return Date.UTC(year, month - 1, day || 1)
+}
+
+/** Newest exact commit date in the activity set (manual periods use their month start). */
+export function latestActivityTime(activity: readonly ProjectActivity[]): number {
+  return Math.max(
+    ...activity.map((project) => dateValue(project.lastDate ?? project.last)),
+    Number.NEGATIVE_INFINITY,
+  )
+}
+
+/** A run is recent when it contains the project's latest commit and that commit
+ * landed within 30 days of the newest commit in the whole activity set. */
+export function isRecentRun(
+  project: ProjectActivity,
+  year: number,
+  run: ProjectRun,
+  latestTime: number,
+): boolean {
+  const last = dateValue(project.lastDate ?? project.last)
+  if (!Number.isFinite(last) || !Number.isFinite(latestTime)) return false
+  if (latestTime - last > 30 * 86_400_000) return false
+  const start = Date.UTC(year, run.start, 1)
+  const end = Date.UTC(year, run.end + 1, 1)
+  return last >= start && last < end
+}
+
 /** One row per repository with real commits in the committed history, plus
  * manual timeline periods for private projects without public commit data. */
 export function projectActivity(projects: Project[]): ProjectActivity[] {
@@ -155,6 +194,7 @@ export function projectActivity(projects: Project[]): ProjectActivity[] {
           total: keys.length,
           first: keys[0] ?? null,
           last: keys[keys.length - 1] ?? null,
+          lastDate: keys.length ? `${keys[keys.length - 1]}-01` : null,
           manual: true,
           periods,
         }
@@ -169,11 +209,12 @@ export function projectActivity(projects: Project[]): ProjectActivity[] {
         total: record!.total,
         first: record!.first,
         last: record!.last,
+        lastDate: DAILY.repos[p.name]?.last ?? (record!.last ? `${record!.last}-01` : null),
         periods,
       }
     })
     .filter((item): item is ProjectActivity => item !== null)
-    .sort((a, b) => (a.first ?? '').localeCompare(b.first ?? '') || a.title.localeCompare(b.title))
+    .sort((a, b) => a.title.localeCompare(b.title))
 }
 
 /** Month-by-month project counts, with quiet gaps included. */

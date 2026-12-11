@@ -253,8 +253,7 @@
   background: color-mix(in srgb, var(--text-faint) 42%, transparent);
 }
 
-/* The timeline needs a minimum width to stay readable; below that it scrolls
-   inside its own card rather than shrinking the labels into nothing. */
+/* The project timeline fits its card width instead of scrolling sideways. */
 .chart--lanes {
   padding: 10px 6px 8px;
 }
@@ -264,8 +263,14 @@
   overscroll-behavior-x: contain;
 }
 
+.chart__fit {
+  overflow: visible;
+}
+
 .chart--lanes svg {
-  min-width: 680px;
+  width: 100%;
+  height: auto;
+  min-width: 0;
 }
 
 .lane {
