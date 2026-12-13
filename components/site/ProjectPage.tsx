@@ -41,9 +41,10 @@ export default function ProjectPage({ name }: { name: string }) {
     const controller = new AbortController()
     loadProjects(controller.signal).then((result) => {
       if (controller.signal.aborted || result.source !== 'live') return
+      const contributions = result.contributions ?? contributionProjects()
       setProjects([
         ...result.projects,
-        ...contributionProjects().filter((p) => !result.projects.some((live) => live.name === p.name)),
+        ...contributions.filter((p) => !result.projects.some((live) => live.name === p.name)),
       ])
     })
     return () => controller.abort()

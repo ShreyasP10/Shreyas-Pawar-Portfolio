@@ -40,11 +40,13 @@ const formatDate = (iso: string) =>
 
 export default function OverviewPane({
   projects,
+  latestPush: liveLatestPush,
   onNavigate,
   onOpenProject,
   onStartRequest,
 }: {
   projects: Project[]
+  latestPush?: string
   onNavigate: (tab: Tab) => void
   onOpenProject: (name: string) => void
   onStartRequest: () => void
@@ -53,7 +55,7 @@ export default function OverviewPane({
   const hasHeat = useMemo(() => commitDays(commitWeeks()).length > 0, [])
   const openProjects = useMemo(() => projects.filter((p) => !p.isPrivate), [projects])
   const stats = useMemo(() => {
-    let lastPush = latestPush()
+    let lastPush = [latestPush(), liveLatestPush ?? ''].sort().at(-1) ?? ''
 
     for (const p of openProjects) {
       if (p.pushed_at > lastPush) lastPush = p.pushed_at
@@ -64,7 +66,7 @@ export default function OverviewPane({
       lastPush,
       languages: profileStats.languages.map((language) => [language.name, language.repos] as const),
     }
-  }, [openProjects])
+  }, [openProjects, liveLatestPush])
 
   const gallery = useMemo(() => {
     const featured = sortProjects(

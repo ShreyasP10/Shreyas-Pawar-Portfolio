@@ -200,16 +200,22 @@ export function projectActivity(projects: Project[]): ProjectActivity[] {
         }
       }
 
+      const months = { ...record!.months }
+      const liveDate = p.pushed_at ? p.pushed_at.slice(0, 10) : null
+      const liveMonth = liveDate ? liveDate.slice(0, 7) : null
+      if (liveMonth && !months[liveMonth]) months[liveMonth] = 1
+      const last = [record!.last, liveMonth].filter(Boolean).sort().at(-1) ?? null
+
       return {
         name: p.name,
         title: p.title,
         language: p.language,
         hue: languageHue(p.language),
-        months: record!.months,
+        months,
         total: record!.total,
         first: record!.first,
-        last: record!.last,
-        lastDate: DAILY.repos[p.name]?.last ?? (record!.last ? `${record!.last}-01` : null),
+        last,
+        lastDate: liveDate ?? DAILY.repos[p.name]?.last ?? (record!.last ? `${record!.last}-01` : null),
         periods,
       }
     })

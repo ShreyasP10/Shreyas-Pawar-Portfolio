@@ -77,6 +77,8 @@ function normalise(raw: Record<string, unknown>): GitHubRepo {
 
 export interface ProjectsResult {
   projects: Project[]
+  contributions: Project[]
+  latestPush: string
   source: DataSource
 }
 
@@ -96,6 +98,42 @@ export function contributionProjects(): Project[] {
     .map(toProject)
 }
 
+function latestPushedAt(repos: readonly GitHubRepo[]): string {
+  return repos.reduce((latest, repo) => (repo.pushed_at > latest ? repo.pushed_at : latest), '')
+}
+
+async function fetchRepo(fullName: string, signal?: AbortSignal): Promise<GitHubRepo | null> {
+  try {
+    const res = await fetch(`${API}/repos/${fullName}`, {
+      signal,
+      headers: { Accept: 'application/vnd.github+json' },
+    })
+    if (!res.ok) return null
+    return normalise((await res.json()) as Record<string, unknown>)
+  } catch {
+    return null
+  }
+}
+
+async function liveContributions(raw: GitHubRepo[], signal?: AbortSignal): Promise<Project[]> {
+  const byName = new Map(raw.map((repo) => [repo.name, repo]))
+  const projects: Project[] = []
+
+  for (const name of config.contributions) {
+    const live = byName.get(name)
+    if (live) {
+      projects.push(toProject(live))
+      continue
+    }
+    const snap = (snapshot as GitHubRepo[]).find((repo) => repo.name === name)
+    if (snap?.full_name) {
+      const fetched = await fetchRepo(snap.full_name, signal)
+      if (fetched) projects.push(toProject(fetched))
+    }
+  }
+  return projects
+}
+
 export async function loadProjects(signal?: AbortSignal): Promise<ProjectsResult> {
   try {
     const res = await fetch(
@@ -105,9 +143,16 @@ export async function loadProjects(signal?: AbortSignal): Promise<ProjectsResult
     if (!res.ok) throw new Error(`GitHub API responded ${res.status}`)
     const raw = (await res.json()) as Record<string, unknown>[]
     if (!Array.isArray(raw) || raw.length === 0) throw new Error('empty repo list')
-    return { projects: build(raw.map(normalise)), source: 'live' }
+    const repos = raw.map(normalise)
+    return {
+      projects: build(repos),
+      contributions: await liveContributions(repos, signal),
+      latestPush: latestPushedAt(repos),
+      source: 'live',
+    }
   } catch {
-    return { projects: build(snapshot as GitHubRepo[]), source: 'snapshot' }
+    const repos = snapshot as GitHubRepo[]
+    return { projects: build(repos), contributions: contributionProjects(), latestPush: latestPushedAt(repos), source: 'snapshot' }
   }
 }
 

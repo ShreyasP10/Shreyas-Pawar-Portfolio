@@ -16,6 +16,7 @@ import {
   timelineDisplayEntries,
   timelineTags,
   timelineYears,
+  type CommitDayRepo,
 } from '@/lib/site/timeline'
 import type { Project } from '@/lib/site/types'
 import { useI18n } from '@/lib/site/i18n'
@@ -42,9 +43,27 @@ export default function TimelinePane({
   const [older, setOlder] = useState(false)
   const [zoomed, setZoomed] = useState<TimelineImage | null>(null)
 
-  const asOf = formatTimelineDate(TIMELINE_AS_OF)
-
-  const all = useMemo(() => timelineDisplayEntries(timeline), [])
+  const liveRepos = useMemo(() => {
+    const repos: Record<string, CommitDayRepo> = {}
+    for (const project of projects) {
+      if (!project.pushed_at) continue
+      const last = project.pushed_at.slice(0, 10)
+      repos[project.name] = {
+        days: { [last]: 1 },
+        total: 1,
+        first: project.created_at ? project.created_at.slice(0, 10) : null,
+        last,
+        mode: 'owner',
+      }
+    }
+    return repos
+  }, [projects])
+  const asOfIso = useMemo(
+    () => [TIMELINE_AS_OF, ...Object.values(liveRepos).map((repo) => repo.last ?? '')].sort().at(-1) ?? TIMELINE_AS_OF,
+    [liveRepos],
+  )
+  const asOf = formatTimelineDate(asOfIso)
+  const all = useMemo(() => timelineDisplayEntries(timeline, asOfIso, liveRepos), [liveRepos, asOfIso])
   const topics = useMemo(() => timelineTags(timeline, 2).slice(0, 14), [])
   const years = useMemo(() => timelineYears(all), [all])
   const known = useMemo(() => new Set(projects.map((p) => p.name)), [projects])

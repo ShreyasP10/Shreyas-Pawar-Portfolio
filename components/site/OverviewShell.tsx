@@ -46,8 +46,6 @@ const TAB_ICONS: Record<Tab, () => React.ReactNode> = {
   contact: MailIcon,
 }
 
-const CONTRIBUTIONS = contributionProjects()
-
 function tick() {
   if (typeof navigator === 'undefined' || !navigator.vibrate) return
   if (!matchMedia('(pointer: coarse)').matches) return
@@ -70,6 +68,8 @@ function ShellContent() {
   const { labels, t } = useI18n()
   const [{ tab, project: openName, request, requestFor, requestType, requestMessage }, navigate] = useAppState()
   const [projects, setProjects] = useState<Project[]>(snapshotProjects)
+  const [contributions, setContributions] = useState<Project[]>(contributionProjects)
+  const [liveLatestPush, setLiveLatestPush] = useState('')
   const [source, setSource] = useState<DataSource>('snapshot')
   // Search text and the language filter live here rather than in the projects
   // tab, so the Stack tab can hand either one over when you pick a topic or a
@@ -130,6 +130,8 @@ function ShellContent() {
     loadProjects(controller.signal).then((result) => {
       if (controller.signal.aborted || result.source !== 'live') return
       setProjects(result.projects)
+      setContributions(result.contributions ?? contributionProjects())
+      setLiveLatestPush(result.latestPush ?? '')
       setSource('live')
     })
     return () => controller.abort()
@@ -160,12 +162,11 @@ function ShellContent() {
 
   const closeRequest = useCallback(() => navigate({ request: false }), [navigate])
 
-  const orderedProjects = sortProjects(projects, 'featured')
-
   const stackProjects = useMemo(() => {
     const names = new Set(projects.map((p) => p.name))
-    return [...projects, ...CONTRIBUTIONS.filter((p) => !names.has(p.name))]
-  }, [projects])
+    return [...projects, ...contributions.filter((p) => !names.has(p.name))]
+  }, [projects, contributions])
+  const orderedStackProjects = useMemo(() => sortProjects(stackProjects, 'featured'), [stackProjects])
 
   const panelProject = openName
     ? stackProjects.find((p) => p.name === openName) ?? null
@@ -302,7 +303,8 @@ function ShellContent() {
         <div id="pane" role="tabpanel" aria-labelledby={`tab-${tab}`}>
           {tab === 'overview' ? (
             <OverviewPane
-              projects={projects}
+              projects={stackProjects}
+              latestPush={liveLatestPush}
               onNavigate={selectTab}
               onOpenProject={openDetail}
               onStartRequest={() => startRequest()}
@@ -317,7 +319,7 @@ function ShellContent() {
               onLanguageChange={setLanguage}
             />
           ) : tab === 'timeline' ? (
-            <TimelinePane projects={projects} onOpenProject={openDetail} />
+            <TimelinePane projects={stackProjects} onOpenProject={openDetail} />
           ) : tab === 'stack' ? (
             <StackPane
               projects={stackProjects}
@@ -342,7 +344,7 @@ function ShellContent() {
       {panelProject && (
         <ProjectPanel
           project={panelProject}
-          projects={orderedProjects}
+          projects={orderedStackProjects}
           onClose={() => navigate({ project: null })}
           onOpen={openDetail}
           onRequest={startRequest}
