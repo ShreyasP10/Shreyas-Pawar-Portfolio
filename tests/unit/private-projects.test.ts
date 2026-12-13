@@ -41,6 +41,7 @@ describe("UT-06 private project collaborators", () => {
     expect(byName.get("stryva")?.title).toBe("Stryva");
     expect(byName.get("stryva")?.category).toBe("Desktop");
     expect(byName.get("stryva")?.description).toContain("DSA practice desktop app");
+    expect(byName.get("stryva")?.cover).toBe("/projects/stryva-cover.png");
     expect(byName.get("cropiq")?.category).toBe("Mobile");
 
     for (const project of PRIVATE_PROJECTS) {
@@ -48,5 +49,23 @@ describe("UT-06 private project collaborators", () => {
         expect(collaborator.avatar).toMatch(/^https:\/\/avatars\.githubusercontent\.com\//);
       }
     }
+  });
+
+  it("carries local readme content for Samp, Stryva and TactIQ", () => {
+    const byName = new Map(PRIVATE_PROJECTS.map((project) => [project.name, project]));
+    const headings = (name: string) => byName.get(name)?.readme?.sections.map((section) => section.heading);
+
+    expect(byName.get("samp-chat-in")?.readme?.title).toBe("Samp.Chat.In");
+    expect(headings("samp-chat-in")).toContain("Core modules");
+    expect(headings("samp-chat-in")).toContain("Development timeline");
+
+    expect(byName.get("stryva")?.readme?.title).toBe("Stryva");
+    expect(headings("stryva")).toContain("Progress snapshot");
+    expect(headings("stryva")).toContain("Inside the app");
+
+    expect(byName.get("tactiq")?.readme?.title).toContain("Autonomous B2B Procurement Negotiator");
+    expect(headings("tactiq")).toContain("Architecture");
+    expect(headings("tactiq")).toContain("API highlights");
+    expect(headings("tactiq")).toContain("Demo benchmarks");
   });
 });

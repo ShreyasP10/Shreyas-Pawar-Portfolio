@@ -11,6 +11,7 @@ import type { Project } from '@/lib/site/types'
 import Collaborators from './Collaborators'
 import CopyProjectLink from './CopyProjectLink'
 import Metric from './Metric'
+import PrivateReadme, { ProjectCover } from './PrivateReadme'
 import ProjectAccess from './ProjectAccess'
 import ProjectIcon from './ProjectIcon'
 import Readme from './Readme'
@@ -171,10 +172,16 @@ export default function ProjectPage({ name }: { name: string }) {
 
           {project.access && <ProjectAccess project={project} access={project.access} />}
 
+          <ProjectCover project={project} />
+
           <div className="pp-body">
             <section className="pp-readme">
               <h2 className="pp-label">{t('Readme')}</h2>
-              <Readme key={project.name} project={project} />
+              {project.readme ? (
+                <PrivateReadme key={project.name} project={project} />
+              ) : (
+                <Readme key={project.name} project={project} />
+              )}
             </section>
 
             <div className="pp-side">

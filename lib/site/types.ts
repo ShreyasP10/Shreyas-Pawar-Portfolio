@@ -36,6 +36,20 @@ export interface ProjectAccess {
   action: string
 }
 
+export interface ProjectReadmeSection {
+  heading: string
+  paragraphs?: string[]
+  bullets?: string[]
+  code?: string
+  table?: { headers: string[]; rows: string[][] }
+}
+
+export interface ProjectReadme {
+  title: string
+  tagline?: string
+  sections: ProjectReadmeSection[]
+}
+
 export interface Project extends GitHubRepo {
   title: string
   category: string
@@ -46,6 +60,8 @@ export interface Project extends GitHubRepo {
   isPrivate: boolean
   collaborators?: Collaborator[]
   access?: ProjectAccess
+  cover?: string
+  readme?: ProjectReadme
   page?: string
   iconDark?: string
   noRequests?: boolean

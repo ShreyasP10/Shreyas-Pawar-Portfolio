@@ -101,6 +101,20 @@
   margin-bottom: 40px;
 }
 
+.pp-cover {
+  margin: 0 0 40px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-inset);
+}
+
+.pp-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .pp-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;

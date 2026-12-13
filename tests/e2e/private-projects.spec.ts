@@ -52,5 +52,21 @@ test.describe("E2E-05 private project pages", () => {
     await expect(page.locator(".pp-head__kicker")).toContainText("Desktop");
     await expect(page.getByText(/DSA practice desktop app/)).toBeVisible();
     await expect(page.getByRole("link", { name: "Atharva Mahajan" })).toBeVisible();
+    await expect(page.locator(".pp-cover img")).toHaveAttribute("src", /\/projects\/stryva-cover\.png$/);
+    await expect(page.locator(".pp-readme-body")).toContainText("Learn DSA by pattern, not by count");
+    await expect(page.locator(".pp-readme-body")).toContainText("194");
+    await expect(page.locator(".pp-readme-body")).toContainText("Progress snapshot");
+  });
+
+  test("shows local readmes for Samp.Chat.In and TactIQ", async ({ page }) => {
+    await page.goto("/projects/samp-chat-in");
+    await expect(page.locator(".pp-readme-body")).toContainText("Private communication and productivity");
+    await expect(page.locator(".pp-readme-body")).toContainText("Core modules");
+    await expect(page.locator(".pp-readme-body")).toContainText("Whitelisted access only");
+
+    await page.goto("/projects/tactiq");
+    await expect(page.locator(".pp-readme-body")).toContainText("Autonomous B2B Procurement Negotiator");
+    await expect(page.locator(".pp-readme-body")).toContainText("Architecture");
+    await expect(page.locator(".pp-readme-body")).toContainText("Demo benchmarks");
   });
 });
