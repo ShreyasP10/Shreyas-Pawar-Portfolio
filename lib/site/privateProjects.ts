@@ -135,6 +135,7 @@ export const PRIVATE_PROJECTS: Project[] = [
     ['dsa', 'algorithms', 'visualization', 'education', 'desktop'],
     {
       category: 'Desktop',
+      categories: ['Desktop', 'Private'],
       cover: '/projects/stryva-cover.png',
       collaborators: [ATHARVA],
       readme: {
@@ -230,6 +231,7 @@ export const PRIVATE_PROJECTS: Project[] = [
     {
       language: 'TypeScript',
       html_url: 'https://github.com/The-Deep-99/TactIQ',
+      hideRepository: true,
       collaborators: [ATHARVA, MAAZ],
       readme: {
         title: 'TactIQ — Autonomous B2B Procurement Negotiator',

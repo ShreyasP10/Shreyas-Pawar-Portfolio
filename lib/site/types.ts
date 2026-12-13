@@ -53,6 +53,7 @@ export interface ProjectReadme {
 export interface Project extends GitHubRepo {
   title: string
   category: string
+  categories?: string[]
   featured: boolean
   links: { label: string; href: string }[]
   icon: string | null
@@ -62,9 +63,19 @@ export interface Project extends GitHubRepo {
   access?: ProjectAccess
   cover?: string
   readme?: ProjectReadme
+  hideRepository?: boolean
   page?: string
   iconDark?: string
   noRequests?: boolean
+}
+
+/** Every category a project belongs to. A private project is always also
+ * in the Private category, on top of its domain category (e.g. Desktop). */
+export function projectCategories(project: Pick<Project, 'category' | 'categories' | 'isPrivate'>): string[] {
+  const own = project.categories?.length ? project.categories : [project.category]
+  const categories = [...new Set(own.filter(Boolean))]
+  if (project.isPrivate && !categories.includes('Private')) categories.push('Private')
+  return categories
 }
 
 export type SortKey = 'featured' | 'stars' | 'updated' | 'name'

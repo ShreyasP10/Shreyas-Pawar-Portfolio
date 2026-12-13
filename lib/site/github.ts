@@ -35,6 +35,7 @@ function toProject(repo: GitHubRepo): Project {
     topics: override.topics ?? repo.topics,
     title: override.title ?? repo.name,
     category: override.category ?? inferCategory(repo),
+    categories: override.categories,
     featured: featuredIndex !== -1,
     links: override.links ?? [],
     collaborators: override.collaborators,
@@ -134,7 +135,28 @@ async function liveContributions(raw: GitHubRepo[], signal?: AbortSignal): Promi
   return projects
 }
 
+async function loadFromApi(signal?: AbortSignal): Promise<ProjectsResult | null> {
+  if (typeof window === 'undefined') return null
+  try {
+    const res = await fetch(asset('/api/github'), { signal, headers: { Accept: 'application/json' } })
+    if (!res.ok) return null
+    const data = (await res.json()) as Partial<ProjectsResult>
+    if (!Array.isArray(data.projects)) return null
+    return {
+      projects: data.projects,
+      contributions: Array.isArray(data.contributions) ? data.contributions : contributionProjects(),
+      latestPush: typeof data.latestPush === 'string' ? data.latestPush : '',
+      source: 'live',
+    }
+  } catch {
+    return null
+  }
+}
+
 export async function loadProjects(signal?: AbortSignal): Promise<ProjectsResult> {
+  const fromApi = await loadFromApi(signal)
+  if (fromApi) return fromApi
+
   try {
     const res = await fetch(
       `${API}/users/${config.username}/repos?per_page=100&sort=updated`,
@@ -198,7 +220,7 @@ export function searchProjects(projects: Project[], query: string): Project[] {
   const q = query.trim().toLowerCase()
   if (!q) return projects
   return projects.filter((p) =>
-    [p.title, p.name, p.description ?? '', p.language ?? '', p.category, ...p.topics]
+    [p.title, p.name, p.description ?? '', p.language ?? '', p.category, ...(p.categories ?? []), ...p.topics]
       .join(' ')
       .toLowerCase()
       .includes(q),

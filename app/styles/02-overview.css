@@ -10,7 +10,7 @@
 
 .hero {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 16px;
   padding: 20px;
   background: linear-gradient(
@@ -36,6 +36,7 @@
 }
 
 .hero__text {
+  flex: 1;
   min-width: 0;
 }
 

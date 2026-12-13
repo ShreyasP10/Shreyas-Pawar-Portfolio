@@ -5,10 +5,11 @@ import { formatMonth, languageHue } from '@/lib/site/format'
 import RelativeTime from './RelativeTime'
 import { useI18n } from '@/lib/site/i18n'
 import { projectPageHref } from '@/lib/site/projectPages'
-import type { Project } from '@/lib/site/types'
+import { projectCategories, type Project } from '@/lib/site/types'
 import { ChevronIcon, CloseIcon, GitHubIcon, LinkIcon, RequestIcon } from './Icons'
 import Collaborators from './Collaborators'
 import CopyProjectLink from './CopyProjectLink'
+import PrivateReadme, { ProjectCover } from './PrivateReadme'
 import Readme from './Readme'
 import ProjectIcon from './ProjectIcon'
 
@@ -111,7 +112,7 @@ export default function ProjectPanel({
   }, [onClose, onOpen, previous, next])
 
   const links = [
-    ...(project.html_url
+    ...(project.html_url && !project.hideRepository
       ? [{ label: t('Repository'), href: project.html_url, icon: <GitHubIcon size={14} /> }]
       : []),
     ...(project.homepage ? [{ label: t('Homepage'), href: project.homepage, icon: <LinkIcon /> }] : []),
@@ -154,7 +155,10 @@ export default function ProjectPanel({
             <p className="panel__sub">
               <span className="mono">{project.isPrivate ? t('private project') : project.full_name}</span>
               {' · '}
-              {t(project.category)}
+              {projectCategories(project)
+                .filter((category) => !(project.isPrivate && category === 'Private'))
+                .map((category) => t(category))
+                .join(' · ')}
             </p>
           </div>
           <div className="panel__step">
@@ -195,6 +199,8 @@ export default function ProjectPanel({
 
         <div className="panel__body">
           {project.description && <p className="panel__desc">{project.description}</p>}
+
+          <ProjectCover project={project} />
 
           <section className="panel__section">
             <div className="panel__actions">
@@ -312,7 +318,11 @@ export default function ProjectPanel({
 
           <section className="panel__section">
             <p className="panel__label">{t('Readme')}</p>
-            <Readme key={project.name} project={project} />
+            {project.readme ? (
+              <PrivateReadme key={project.name} project={project} />
+            ) : (
+              <Readme key={project.name} project={project} />
+            )}
           </section>
         </div>
       </aside>

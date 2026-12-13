@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PRIVATE_PROJECTS } from "@/lib/site/privateProjects";
+import { projectCategories } from "@/lib/site/types";
 
 const APPROVED_COLLABORATORS = new Set(["Atharva Mahajan", "Maaz"]);
 
@@ -63,6 +64,10 @@ describe("UT-06 private project collaborators", () => {
     expect(headings("stryva")).toContain("Progress snapshot");
     expect(headings("stryva")).toContain("Inside the app");
 
+    expect(projectCategories(byName.get("stryva")!)).toEqual(["Desktop", "Private"]);
+    expect(projectCategories(byName.get("cropiq")!)).toContain("Mobile");
+    expect(projectCategories(byName.get("cropiq")!)).toContain("Private");
+    expect(byName.get("tactiq")?.hideRepository).toBe(true);
     expect(byName.get("tactiq")?.readme?.title).toContain("Autonomous B2B Procurement Negotiator");
     expect(headings("tactiq")).toContain("Architecture");
     expect(headings("tactiq")).toContain("API highlights");

@@ -7,6 +7,7 @@ import { CARD_SIZES } from '@/lib/site/images'
 import RelativeTime from './RelativeTime'
 import { commitDays, commitWeeks, latestPush } from '@/lib/site/commits'
 import { sortProjects } from '@/lib/site/github'
+import { projectPageHref } from '@/lib/site/projectPages'
 import { profileStats } from '@/lib/site/profile'
 import { useI18n } from '@/lib/site/i18n'
 import type { Project } from '@/lib/site/types'
@@ -67,6 +68,18 @@ export default function OverviewPane({
       languages: profileStats.languages.map((language) => [language.name, language.repos] as const),
     }
   }, [openProjects, liveLatestPush])
+
+  const recentWorking = useMemo(() => {
+    const wanted = ['Checkerboard-Rendering', 'tactiq', 'stryva', 'samp-chat-in']
+    const byName = new Map(projects.map((project) => [project.name, project]))
+    const ordered = wanted
+      .map((name) => byName.get(name))
+      .filter((project): project is Project => Boolean(project))
+    const rest = [...projects]
+      .filter((project) => !project.isPrivate && !wanted.includes(project.name))
+      .sort((a, b) => b.pushed_at.localeCompare(a.pushed_at))
+    return [...ordered, ...rest].slice(0, 4)
+  }, [projects])
 
   const gallery = useMemo(() => {
     const featured = sortProjects(
@@ -134,6 +147,19 @@ export default function OverviewPane({
               'A community-driven native ASI graphics modification implementing Checkerboard Rendering (CBR) in Red Dead Redemption 2 (PC), bringing PlayStation 4 Pro-style half-rate 2× MSAA temporal reconstruction to PC GPUs.',
             )}
           </p>
+          {recentWorking.length > 0 && (
+            <p className="now__also">
+              <span className="now__also-label">{t('Currently working on')}</span>
+              {recentWorking.map((project, index) => (
+                <span key={project.name}>
+                  {index > 0 ? ', ' : null}
+                  <a className="now__more" href={projectPageHref(project)}>
+                    {project.title}
+                  </a>
+                </span>
+              ))}
+            </p>
+          )}
           <p className="now__note">
             <a className="now__more" href={asset('/projects/checkerboard-rendering')}>
               {t('Open project')}

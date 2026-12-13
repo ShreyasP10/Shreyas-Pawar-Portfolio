@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react'
 import config from '@/projects.config'
 import { searchProjects, sortProjects } from '@/lib/site/github'
-import type { Project, SortKey } from '@/lib/site/types'
+import { projectCategories, type Project, type SortKey } from '@/lib/site/types'
 import { useI18n } from '@/lib/site/i18n'
 import ProjectCard from './ProjectCard'
 import ProjectRow from './ProjectRow'
@@ -71,7 +71,9 @@ export default function ProjectsPane({
 
   const categories = useMemo(() => {
     const counts = new Map<string, number>()
-    for (const p of projects) counts.set(p.category, (counts.get(p.category) ?? 0) + 1)
+    for (const p of projects) {
+      for (const category of projectCategories(p)) counts.set(category, (counts.get(category) ?? 0) + 1)
+    }
     return [...counts.entries()].sort((a, b) => b[1] - a[1])
   }, [projects])
 
@@ -91,7 +93,7 @@ export default function ProjectsPane({
     let list = pool
     if (visibility === 'public') list = list.filter((p) => !p.isPrivate)
     if (visibility === 'private') list = list.filter((p) => p.isPrivate)
-    if (category !== 'all') list = list.filter((p) => p.category === category)
+    if (category !== 'all') list = list.filter((p) => projectCategories(p).includes(category))
     if (language !== 'all') list = list.filter((p) => p.language === language)
     return sortProjects(searchProjects(list, query), sort)
   }, [pool, visibility, category, language, query, sort])

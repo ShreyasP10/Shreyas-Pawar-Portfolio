@@ -7,7 +7,7 @@ import { contributionProjects, loadProjects, snapshotProjects } from '@/lib/site
 import { projectPageHref, relatedProjects } from '@/lib/site/projectPages'
 import { requestHref } from '@/lib/site/request'
 import { useI18n } from '@/lib/site/i18n'
-import type { Project } from '@/lib/site/types'
+import { projectCategories, type Project } from '@/lib/site/types'
 import Collaborators from './Collaborators'
 import CopyProjectLink from './CopyProjectLink'
 import Metric from './Metric'
@@ -74,12 +74,20 @@ export default function ProjectPage({ name }: { name: string }) {
   const home = asset('/')
   const related = relatedProjects(project, projects)
   const links = [
-    ...(project.html_url
+    ...(project.html_url && !project.hideRepository
       ? [{ label: t('Repository'), href: project.html_url, icon: <GitHubIcon size={14} /> }]
       : []),
     ...(project.homepage ? [{ label: t('Homepage'), href: project.homepage, icon: <LinkIcon /> }] : []),
     ...project.links.map((link) => ({ ...link, icon: <LinkIcon /> })),
   ]
+  const readmeExcerpt =
+    project.readme?.tagline ??
+    project.readme?.sections[0]?.paragraphs?.[0] ??
+    project.description ??
+    t('Notes, setup and details for this project.')
+  const displayCategories = projectCategories(project).filter(
+    (category) => !(project.isPrivate && category === 'Private'),
+  )
 
   return (
     <div className="shell">
@@ -121,7 +129,7 @@ export default function ProjectPage({ name }: { name: string }) {
               <p className="pp-head__kicker">
                 <a href={asset('/?tab=projects')}>{t('Projects')}</a>
                 <span aria-hidden>/</span>
-                {t(project.category)}
+                {displayCategories.map((category) => t(category)).join(' · ')}
                 {projectStatus(project, t)}
               </p>
               <h1 className="pp-head__title">{project.title}</h1>
@@ -175,7 +183,7 @@ export default function ProjectPage({ name }: { name: string }) {
           <ProjectCover project={project} />
 
           <div className="pp-body">
-            <section className="pp-readme">
+            <section className="pp-readme" id="readme">
               <h2 className="pp-label">{t('Readme')}</h2>
               {project.readme ? (
                 <PrivateReadme key={project.name} project={project} />
@@ -240,6 +248,15 @@ export default function ProjectPage({ name }: { name: string }) {
                     </>
                   ) : null}
                 </dl>
+              </section>
+
+              <section>
+                <h2 className="pp-label">{t('Readme')}</h2>
+                <p className="pp-side__readme-text">{readmeExcerpt}</p>
+                <a className="btn btn--sm" href="#readme">
+                  <LinkIcon />
+                  {t('Jump to readme')}
+                </a>
               </section>
 
               {related.length > 0 && (

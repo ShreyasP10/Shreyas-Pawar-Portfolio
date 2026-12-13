@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("E2E-05 private project pages", () => {
-  test("shows TactIQ collaborators and repository link", async ({ page }) => {
+  test("shows TactIQ collaborators without a GitHub button", async ({ page }) => {
     await page.goto("/projects/tactiq");
 
     await expect(page.getByRole("heading", { level: 1, name: "TactIQ" })).toBeVisible();
@@ -14,10 +14,7 @@ test.describe("E2E-05 private project pages", () => {
       "href",
       "https://github.com/The-Deep-99",
     );
-    await expect(page.getByRole("link", { name: "Repository" })).toHaveAttribute(
-      "href",
-      "https://github.com/The-Deep-99/TactIQ",
-    );
+    await expect(page.getByRole("link", { name: "Repository" })).toHaveCount(0);
     await expect(page.locator('a[href="https://github.com/mahajanatharva1042"] img')).toHaveCount(1);
     await expect(page.locator('a[href="https://github.com/The-Deep-99"] img')).toHaveCount(1);
   });
@@ -56,6 +53,31 @@ test.describe("E2E-05 private project pages", () => {
     await expect(page.locator(".pp-readme-body")).toContainText("Learn DSA by pattern, not by count");
     await expect(page.locator(".pp-readme-body")).toContainText("194");
     await expect(page.locator(".pp-readme-body")).toContainText("Progress snapshot");
+    await expect(page.locator(".pp-side")).toContainText("Readme");
+    await expect(page.getByRole("link", { name: /Jump to readme/ })).toHaveAttribute("href", "#readme");
+  });
+
+  test("shows descriptions for selected public projects in the main list", async ({ page }) => {
+    await page.goto("/?tab=projects");
+
+    await expect(
+      page.locator(".card").filter({ hasText: "Offline-Mesh-Communication-Android-Application" }),
+    ).toContainText("Android mesh chat that discovers peers over BLE");
+    await expect(page.locator(".card").filter({ hasText: "Smart-Browser-Home-Page" })).toContainText(
+      "space-themed, customizable start page PWA",
+    );
+    await expect(page.locator(".card").filter({ hasText: "Blog-App" })).toContainText(
+      "Kotlin Android blog app with Firebase Authentication",
+    );
+    await expect(page.locator(".card").filter({ hasText: "SIH-Internal" })).toContainText(
+      "ingests and normalises logs",
+    );
+    await expect(page.locator(".card").filter({ hasText: "13-class subset of Fruits-360" })).toContainText(
+      "13-class subset of Fruits-360",
+    );
+    await expect(
+      page.locator(".card").filter({ hasText: "Smart-City-Traffic-Forcasting" }),
+    ).toContainText("learns traffic patterns from historical data");
   });
 
   test("shows local readmes for Samp.Chat.In and TactIQ", async ({ page }) => {

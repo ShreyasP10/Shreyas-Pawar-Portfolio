@@ -4,6 +4,7 @@ export interface ProjectOverride {
   title?: string
   description?: string
   category?: string
+  categories?: string[]
   topics?: string[]
   links?: { label: string; href: string }[]
   collaborators?: Collaborator[]
@@ -170,6 +171,48 @@ const config: SiteConfig = {
         'Open-source contribution to a local-only Flutter digital-wallet demo covering payments, budgets, investments, loans and rewards.',
       category: 'Mobile',
       topics: ['flutter', 'dart', 'fintech', 'open-source'],
+      status: 'active',
+    },
+    'Offline-Mesh-Communication-Android-Application': {
+      description:
+        'Android mesh chat that discovers peers over BLE, connects over Wi-Fi Direct, relays messages hop by hop and adds store-and-forward plus delivery acknowledgements when the network drops.',
+      category: 'Mobile',
+      topics: ['android', 'ble', 'wifi-direct'],
+      status: 'active',
+    },
+    'Smart-Browser-Home-Page': {
+      description:
+        'A space-themed, customizable start page PWA: multi-engine search, Tools and AI shortcut grids, drag-and-drop editing, JSON import/export and offline caching. Built with plain HTML, CSS and JavaScript.',
+      category: 'Web Apps',
+      topics: ['javascript', 'pwa', 'web'],
+      status: 'active',
+    },
+    'Blog-App': {
+      description:
+        'Kotlin Android blog app with Firebase Authentication, Realtime Database and Storage. Users can create, edit, delete and bookmark articles, upload images and manage their profiles.',
+      category: 'Mobile',
+      topics: ['kotlin', 'firebase', 'android'],
+      status: 'active',
+    },
+    'SIH-Internal': {
+      description:
+        'SIH26S01 pipeline that ingests and normalises logs, runs detection and correlation, then produces risk, explanation, response and report output through a dashboard.',
+      category: 'AI & Data',
+      topics: ['cybersecurity', 'agents', 'python'],
+      status: 'active',
+    },
+    Tensorflow: {
+      description:
+        'TensorFlow/Keras project trained on a 13-class subset of Fruits-360 with MobileNetV2 and EfficientNetB0 transfer learning, then exported as TFLite and INT8 quantized edge models.',
+      category: 'AI & Data',
+      topics: ['tensorflow', 'tflite', 'computer-vision'],
+      status: 'active',
+    },
+    'Smart-City-Traffic-Forcasting': {
+      description:
+        'An ML prototype that learns traffic patterns from historical data and live TomTom and weather inputs, calibrates US-trained patterns to Indian cities, and serves forecasts through a Streamlit dashboard and React views.',
+      category: 'AI & Data',
+      topics: ['ml', 'streamlit', 'traffic'],
       status: 'active',
     },
   },

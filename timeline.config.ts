@@ -337,7 +337,6 @@ const timeline: TimelineEntry[] = [
     text: 'A private procurement negotiation platform built with Atharva Mahajan and Maaz. Next.js and FastAPI handle the product surface while LangGraph agents model negotiation strategy, supplier trade-offs and structured deal recommendations.',
     tags: ['nextjs', 'fastapi', 'langgraph', 'private'],
     project: 'tactiq',
-    links: [{ label: 'Repository', href: 'https://github.com/The-Deep-99/TactIQ' }],
   },
   {
     id: 'ecommerce-upi',

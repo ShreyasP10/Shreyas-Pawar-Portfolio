@@ -173,6 +173,10 @@
   margin-bottom: 16px;
 }
 
+.panel__body .pp-cover {
+  margin-bottom: 16px;
+}
+
 .panel__label {
   margin: 0 0 8px;
   font-size: 11px;

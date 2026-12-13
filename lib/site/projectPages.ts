@@ -1,5 +1,5 @@
 import { asset } from './basePath'
-import type { Project } from './types'
+import { projectCategories, type Project } from './types'
 
 export function projectSlug(project: Pick<Project, 'title'>): string {
   return project.title
@@ -26,8 +26,9 @@ export function relatedProjects(project: Project, all: readonly Project[], count
   const closeness = (p: Project) =>
     p.topics.filter((topic) => topics.has(topic)).length +
     (project.language && p.language === project.language ? 1 : 0)
+  const own = projectCategories(project)
   return all
-    .filter((p) => p.name !== project.name && p.category === project.category)
+    .filter((p) => p.name !== project.name && projectCategories(p).some((category) => own.includes(category)))
     .sort((a, b) => closeness(b) - closeness(a) || b.stargazers_count - a.stargazers_count)
     .slice(0, count)
 }

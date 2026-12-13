@@ -8,7 +8,7 @@ import {
   projectActivity,
   totalCommits,
 } from '@/lib/site/stats'
-import type { Project } from '@/lib/site/types'
+import { projectCategories, type Project } from '@/lib/site/types'
 import { useI18n } from '@/lib/site/i18n'
 import Metric from './Metric'
 import { ActivityChart, CommitChart, LanguageBars, SpanChart } from './Charts'
@@ -49,7 +49,9 @@ export default function StackPane({
 
     for (const p of projects) {
       stars += p.stargazers_count
-      categories.set(p.category, (categories.get(p.category) ?? 0) + 1)
+      for (const category of projectCategories(p)) {
+        categories.set(category, (categories.get(category) ?? 0) + 1)
+      }
     }
 
     const sortDesc = (m: Map<string, number>) =>
