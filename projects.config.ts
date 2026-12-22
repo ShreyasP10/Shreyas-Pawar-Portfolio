@@ -42,9 +42,14 @@ const config: SiteConfig = {
     'Notes-Application-using-JavaFX',
   ],
 
-  contributions: ['Checkerboard-Rendering', 'Edge-Optimized-POS-Analytics', 'PayNow'],
+  contributions: [
+    'Checkerboard-Rendering',
+    'Edge-Optimized-POS-Analytics',
+    'PayNow',
+    'Real-time-PCB-defect-detection-with-cited-IPC-A-610-and-BOM-rework-guidance-by-traceable-evidence',
+  ],
 
-  hidden: ['ShreyasP10', 'Shreyas-Pawar-Portfolio'],
+  hidden: ['ShreyasP10'],
 
   showForks: false,
   showArchived: false,
@@ -109,6 +114,37 @@ const config: SiteConfig = {
       category: 'AI & Data',
       topics: ['nextjs', 'gemini', 'bigquery', 'analytics'],
       links: [{ label: 'Live demo', href: 'https://camptel-ai.vercel.app' }],
+      status: 'active',
+    },
+    'Shreyas-Pawar-Portfolio': {
+      title: 'Shreyas Pawar — Portfolio',
+      description:
+        'This portfolio: a live-data overview, project pages and timeline rebuilt around GitHub, with Stack analytics, LeetCode analytics and private project pages.',
+      category: 'Web Apps',
+      topics: ['nextjs', 'typescript', 'portfolio'],
+      status: 'active',
+    },
+    'Real-time-PCB-defect-detection-with-cited-IPC-A-610-and-BOM-rework-guidance-by-traceable-evidence': {
+      title: 'Real-time PCB Defect Detection',
+      description:
+        'Real-time PCB defect detection with cited IPC-A-610 guidance and BOM rework guidance by traceable evidence. Started December 2026.',
+      category: 'AI & Data',
+      topics: ['python', 'computer-vision', 'pcb'],
+      status: 'active',
+    },
+    'Asynchronous-Camera-Reprojection': {
+      title: 'Asynchronous Camera Reprojection',
+      description: 'Asynchronous camera reprojection work started in December 2026.',
+      category: 'AI & Data',
+      topics: ['computer-vision'],
+      status: 'active',
+    },
+    'charger-watch': {
+      title: 'Charger Watch',
+      description:
+        'Laptop charger and battery telemetry on the Windows taskbar: charge rate, temperature and power spikes. Started December 2026.',
+      category: 'Desktop',
+      topics: ['rust', 'windows', 'telemetry'],
       status: 'active',
     },
     'Notes-Application-using-JavaFX': {

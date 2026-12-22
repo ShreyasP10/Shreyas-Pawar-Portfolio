@@ -33,10 +33,12 @@ const WEEK_RANGES: { id: WeekRange; label: string; weeks?: number }[] = [
 
 export default function StackPane({
   projects,
+  activityTick = 0,
   onLanguageSelect,
   onOpenProject,
 }: {
   projects: Project[]
+  activityTick?: number
   onLanguageSelect: (language: string) => void
   onOpenProject: (name: string) => void
 }) {
@@ -83,7 +85,8 @@ export default function StackPane({
       rangedWeeks: weeks,
       commits: commitSummary(weeks),
     }
-  }, [stats, weekRange])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stats, weekRange, activityTick])
 
   return (
     <div className="pane stack-pane">

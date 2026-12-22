@@ -180,7 +180,29 @@ export function projectActivity(projects: Project[]): ProjectActivity[] {
     .map((p): ProjectActivity | null => {
       const record = MONTHLY.repos[p.name]
       const periods = MANUAL_PERIODS[p.name]
-      if ((!record || record.total === 0) && !periods) return null
+      const hasNoMonths = !record || Object.keys(record.months).length === 0
+      if (((!record || record.total === 0) && !periods) || (hasNoMonths && !periods && (p.created_at || p.pushed_at))) {
+        // New live repos may have no commit-search history yet; their
+        // created/pushed span still counts for Activity and the timeline.
+        const first = (p.created_at || p.pushed_at || '').slice(0, 7)
+        const last = (p.pushed_at || p.created_at || '').slice(0, 7)
+        if (!first || !last) return null
+        const months: Record<string, number> = {}
+        for (let index = monthIndex(first); index <= monthIndex(last); index++) {
+          months[monthKey(index)] = months[monthKey(index)] ?? 1
+        }
+        return {
+          name: p.name,
+          title: p.title,
+          language: p.language,
+          hue: languageHue(p.language),
+          months,
+          total: record?.total ?? 0,
+          first,
+          last,
+          lastDate: p.pushed_at ? p.pushed_at.slice(0, 10) : null,
+        }
+      }
 
       if (periods && (!record || record.total === 0)) {
         const months = manualMonths(periods)

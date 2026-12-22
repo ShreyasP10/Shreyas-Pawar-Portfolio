@@ -11,8 +11,25 @@ export interface CommitDay {
   commits: number
 }
 
+export interface ActivityFeed {
+  weeks: CommitWeek[]
+  latestPush: string
+  fetchedAt?: string
+  source?: string
+}
+
 export function commitWeeks(): CommitWeek[] {
-  return (data as { weeks: CommitWeek[] }).weeks
+  return feedWeeks
+}
+
+let feedWeeks: CommitWeek[] = (data as { weeks: CommitWeek[] }).weeks
+let feedLatestPush: string = (data as { latestPush?: string }).latestPush ?? ''
+
+/** Replace the committed snapshot with the live feed (browser only). */
+export function setLiveActivity(feed: Partial<ActivityFeed> | null | undefined): void {
+  if (!feed) return
+  if (Array.isArray(feed.weeks) && feed.weeks.length) feedWeeks = feed.weeks
+  if (typeof feed.latestPush === 'string' && feed.latestPush) feedLatestPush = feed.latestPush
 }
 
 /** The weeks starting on or after `since` (epoch ms). */
@@ -35,7 +52,22 @@ export function commitSummary(weeks: readonly CommitWeek[]): {
 
 /** Latest push anywhere on the public profile, newer than any featured repo. */
 export function latestPush(): string {
-  return (data as { latestPush?: string }).latestPush ?? ''
+  return feedLatestPush
+}
+
+/** Fetch the live contribution calendar through the same-origin proxy. */
+export async function loadLiveActivity(signal?: AbortSignal): Promise<ActivityFeed | null> {
+  try {
+    const { asset } = await import('./basePath')
+    const res = await fetch(asset('/api/activity'), { signal, headers: { Accept: 'application/json' } })
+    if (!res.ok) return null
+    const feed = (await res.json()) as ActivityFeed
+    if (!Array.isArray(feed.weeks) || !feed.weeks.length) return null
+    setLiveActivity(feed)
+    return feed
+  } catch {
+    return null
+  }
 }
 
 export function commitDays(

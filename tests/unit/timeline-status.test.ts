@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  PINNED_STATUSES,
   statusesForEntry,
   timelineDisplayEntries,
   type CommitDayRepo,
@@ -44,6 +45,23 @@ describe("UT-05 · timeline status derivation", () => {
     expect(
       statusesForEntry(ENTRY, AS_OF, { "Test-Repo": repo("2026-12-02", "2026-12-04") }).statuses,
     ).toEqual(["done"]);
+  });
+
+  it("pins completed and in-progress projects regardless of commit recency", () => {
+    const done = statusesForEntry(
+      { ...ENTRY, project: "stryva", status: "now" },
+      AS_OF,
+      { stryva: repo("2026-12-09", "2026-12-09") },
+    );
+    expect(done.statuses).toEqual(["done"]);
+    expect(PINNED_STATUSES.stryva).toBe("done");
+
+    const progress = statusesForEntry(
+      { ...ENTRY, project: "Asynchronous-Camera-Reprojection", status: "done" },
+      AS_OF,
+      {},
+    );
+    expect(progress.statuses).toEqual(["now"]);
   });
 
   it("falls back to the configured status without commit data", () => {

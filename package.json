@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/fetch-activity.mjs",
+    "prebuild": "node scripts/refresh-data.mjs && node scripts/fetch-activity.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

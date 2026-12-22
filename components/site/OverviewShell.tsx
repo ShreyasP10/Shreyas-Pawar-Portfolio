@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { asset } from '@/lib/site/basePath'
+import { loadLiveActivity } from '@/lib/site/commits'
 import {
   contributionProjects,
   loadProjects,
@@ -70,6 +71,7 @@ function ShellContent() {
   const [projects, setProjects] = useState<Project[]>(snapshotProjects)
   const [contributions, setContributions] = useState<Project[]>(contributionProjects)
   const [liveLatestPush, setLiveLatestPush] = useState('')
+  const [activityTick, setActivityTick] = useState(0)
   const [source, setSource] = useState<DataSource>('snapshot')
   // Search text and the language filter live here rather than in the projects
   // tab, so the Stack tab can hand either one over when you pick a topic or a
@@ -124,6 +126,16 @@ function ShellContent() {
       window.removeEventListener('resize', measure)
     }
   }, [tab, projects.length])
+
+  useEffect(() => {
+    const controller = new AbortController()
+    loadLiveActivity(controller.signal).then((feed) => {
+      if (controller.signal.aborted || !feed) return
+      setActivityTick((tick) => tick + 1)
+      if (feed.latestPush) setLiveLatestPush(feed.latestPush)
+    })
+    return () => controller.abort()
+  }, [])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -305,6 +317,7 @@ function ShellContent() {
             <OverviewPane
               projects={stackProjects}
               latestPush={liveLatestPush}
+              activityTick={activityTick}
               onNavigate={selectTab}
               onOpenProject={openDetail}
               onStartRequest={() => startRequest()}
@@ -323,6 +336,7 @@ function ShellContent() {
           ) : tab === 'stack' ? (
             <StackPane
               projects={stackProjects}
+              activityTick={activityTick}
               onLanguageSelect={showLanguage}
               onOpenProject={openDetail}
             />

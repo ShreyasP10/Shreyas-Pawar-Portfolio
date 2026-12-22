@@ -50,14 +50,19 @@ describe("manual Stack activity periods", () => {
     const recentFlags = (name: string) =>
       runsForYear(byName.get(name)!, 2026).map((run) => isRecentRun(byName.get(name)!, 2026, run, latest));
 
-    // Latest overall commit is 2026-12-08 in the committed snapshot.
-    expect(new Date(latest).toISOString().slice(0, 10)).toBe("2026-12-08");
+    // Latest overall commit in the refreshed snapshot (Dec 2026 starts).
+    expect(new Date(latest).toISOString().slice(0, 10)).toBe("2026-12-22");
     expect(recentFlags("samp-chat-in")).toEqual([false, false, true]);
     expect(recentFlags("stryva")).toEqual([false, false, true]);
     expect(recentFlags("cropiq")).toEqual([false, true]);
     expect(recentFlags("Checkerboard-Rendering").at(-1)).toBe(true);
-    expect(recentFlags("Edge-Optimized-POS-Analytics").some(Boolean)).toBe(true); // 2026-11-09 is within 30 days.
+    expect(recentFlags("Edge-Optimized-POS-Analytics").some(Boolean)).toBe(false); // 2026-11-09 is >30 days before 2026-12-21.
     expect(recentFlags("AURA-AGI").some(Boolean)).toBe(false); // 2026-10-15 is older than 30 days.
     expect(recentFlags("PayNow").some(Boolean)).toBe(false);
+
+    const byTitle = new Map(activity.map((project) => [project.title, project]));
+    expect(byTitle.get("Charger Watch")?.months["2026-12"]).toBeGreaterThan(0);
+    expect(byTitle.get("Asynchronous Camera Reprojection")?.months["2026-12"]).toBeGreaterThan(0);
+    expect(byTitle.get("Real-time PCB Defect Detection")?.months["2026-12"]).toBeGreaterThan(0);
   });
 });

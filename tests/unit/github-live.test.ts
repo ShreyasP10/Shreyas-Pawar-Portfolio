@@ -56,8 +56,8 @@ describe("live GitHub project fetching", () => {
       ["Edge-Optimized-POS-Analytics", "2026-12-12T09:00:00Z"],
       ["PayNow", "2026-12-12T12:00:00Z"],
     ]);
-    // Hidden/fork repos stay out of the visible projects list.
-    expect(result.projects.map((project) => project.name)).not.toContain("Shreyas-Pawar-Portfolio");
+    // The portfolio repo is now a visible project; forks/hidden repos stay out.
+    expect(result.projects.map((project) => project.name)).toContain("Shreyas-Pawar-Portfolio");
     expect(result.projects.map((project) => project.name)).not.toContain("Checkerboard-Rendering");
   });
 });

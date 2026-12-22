@@ -9,13 +9,14 @@ test.describe("E2E-03 · timeline tab", () => {
     await expect(
       page.getByText("Samp.Chat.In private communication platform — December contributions"),
     ).toBeVisible();
-    await expect(page.getByText("Stryva DSA desktop app — December contributions")).toBeVisible();
-    await expect(page.getByText("CropIQ mobile app — October to December updates")).toBeVisible();
+    await expect(page.getByText("Stryva DSA desktop app — completed")).toBeVisible();
+    await expect(page.getByText("CropIQ mobile app — October to December updates (completed)")).toBeVisible();
     await expect(page.getByText("Open-source contribution: RDR2 Checkerboard Rendering")).toBeVisible();
-    await expect(page.locator(".tl-group--now")).toContainText(
-      "Open-source contribution: RDR2 Checkerboard Rendering",
-    );
-    await expect(page.locator(".tl-group--now")).toContainText("Stryva DSA desktop app");
+    await expect(page.locator(".tl-group--now")).toContainText("Real-time PCB defect detection");
+    await expect(page.locator(".tl-group--now")).toContainText("Asynchronous Camera Reprojection");
+    await expect(page.locator(".tl-group--now")).toContainText("DWT-UNet skull stripping");
+    await expect(page.locator(".tl-group--done")).toContainText("Stryva DSA desktop app");
+    await expect(page.locator(".tl-group--done")).toContainText("CropIQ mobile app");
     await expect(page.locator(".tl-group--done")).toContainText(
       "LifeLensIQ Web: extension and dashboard",
     );
@@ -25,6 +26,8 @@ test.describe("E2E-03 · timeline tab", () => {
     await expect(page.locator(".tl-group--done")).toHaveCount(0);
     await expect(page.getByText("Open-source contribution: RDR2 Checkerboard Rendering")).toBeVisible();
     await expect(page.getByText("Dec 2026 contributions").first()).toBeVisible();
+
+    await expect(page.locator(".tl-group--now")).toContainText("Asynchronous Camera Reprojection");
 
     await page.getByRole("button", { name: /^Done/ }).click();
     await expect(page.locator(".tl-group--planned")).toHaveCount(0);
@@ -40,5 +43,6 @@ test.describe("E2E-03 · timeline tab", () => {
       page.getByText("Samp.Chat.In private communication platform — Jun–Oct expansion"),
     ).toBeVisible();
     await expect(page.getByText("CropIQ mobile app — Apr–May disease detection build")).toBeVisible();
+    await expect(page.getByText("Shreyas Pawar — portfolio (completed)")).toBeVisible();
   });
 });

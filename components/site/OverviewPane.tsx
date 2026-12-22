@@ -42,18 +42,24 @@ const formatDate = (iso: string) =>
 export default function OverviewPane({
   projects,
   latestPush: liveLatestPush,
+  activityTick = 0,
   onNavigate,
   onOpenProject,
   onStartRequest,
 }: {
   projects: Project[]
   latestPush?: string
+  activityTick?: number
   onNavigate: (tab: Tab) => void
   onOpenProject: (name: string) => void
   onStartRequest: () => void
 }) {
   const { t, labels, href } = useI18n()
-  const hasHeat = useMemo(() => commitDays(commitWeeks()).length > 0, [])
+  const hasHeat = useMemo(
+    () => commitDays(commitWeeks()).length > 0,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [activityTick],
+  )
   const openProjects = useMemo(() => projects.filter((p) => !p.isPrivate), [projects])
   const stats = useMemo(() => {
     let lastPush = [latestPush(), liveLatestPush ?? ''].sort().at(-1) ?? ''
@@ -247,7 +253,7 @@ export default function OverviewPane({
               </p>
             </div>
           </div>
-          <CommitHeatmap />
+          <CommitHeatmap key={activityTick} />
         </section>
       )}
 

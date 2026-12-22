@@ -1,206 +1,14 @@
 {
-  "generatedAt": "2026-12-09T14:32:54.741Z",
+  "generatedAt": "2026-12-22T16:19:45.390Z",
   "repos": {
-    "LifeLensIQ-Web": {
+    "QuizApp": {
       "months": {
-        "2026-12": 3,
-        "2026-11": 21,
-        "2026-10": 1,
-        "2026-09": 18,
-        "2026-08": 44
-      },
-      "total": 87,
-      "first": "2026-08",
-      "last": "2026-12",
-      "mode": "owner"
-    },
-    "Resolvance": {
-      "months": {
-        "2026-09": 36,
-        "2026-08": 9
-      },
-      "total": 45,
-      "first": "2026-08",
-      "last": "2026-09",
-      "mode": "owner"
-    },
-    "Offline-Mesh-Communication-Android-Application": {
-      "months": {
-        "2026-09": 21
-      },
-      "total": 21,
-      "first": "2026-09",
-      "last": "2026-09",
-      "mode": "owner"
-    },
-    "Checkerboard-Rendering": {
-      "months": {
-        "2026-12": 30,
-        "2026-11": 83,
-        "2026-10": 41,
-        "2026-09": 2
-      },
-      "total": 156,
-      "first": "2026-09",
-      "last": "2026-12",
-      "mode": "contributor"
-    },
-    "KAN": {
-      "months": {},
-      "total": 0,
-      "first": null,
-      "last": null,
-      "mode": "owner"
-    },
-    "Edge-Optimized-POS-Analytics": {
-      "months": {
-        "2026-11": 3
+        "2025-02": 1,
+        "2025-01": 2
       },
       "total": 3,
-      "first": "2026-11",
-      "last": "2026-11",
-      "mode": "contributor"
-    },
-    "Kepler-404": {
-      "months": {
-        "2026-07": 7,
-        "2026-06": 4
-      },
-      "total": 11,
-      "first": "2026-06",
-      "last": "2026-07",
-      "mode": "owner"
-    },
-    "Notes-Application-using-JavaFX": {
-      "months": {
-        "2026-09": 1,
-        "2026-07": 5,
-        "2026-06": 1,
-        "2026-05": 1,
-        "2025-09": 1,
-        "2025-07": 2,
-        "2025-06": 1,
-        "2025-05": 3,
-        "2025-01": 1,
-        "2024-12": 3
-      },
-      "total": 19,
-      "first": "2024-12",
-      "last": "2026-09",
-      "mode": "owner"
-    },
-    "Data-Science": {
-      "months": {
-        "2026-07": 1,
-        "2026-06": 7
-      },
-      "total": 8,
-      "first": "2026-06",
-      "last": "2026-07",
-      "mode": "owner"
-    },
-    "ConeectLink": {
-      "months": {
-        "2025-06": 7
-      },
-      "total": 7,
-      "first": "2025-06",
-      "last": "2025-06",
-      "mode": "owner"
-    },
-    "Smart-City-Traffic-Forcasting": {
-      "months": {
-        "2026-10": 7
-      },
-      "total": 7,
-      "first": "2026-10",
-      "last": "2026-10",
-      "mode": "owner"
-    },
-    "AURA-AGI": {
-      "months": {
-        "2026-10": 16,
-        "2026-09": 22
-      },
-      "total": 38,
-      "first": "2026-09",
-      "last": "2026-10",
-      "mode": "owner"
-    },
-    "SIH-Internal": {
-      "months": {
-        "2026-09": 2
-      },
-      "total": 2,
-      "first": "2026-09",
-      "last": "2026-09",
-      "mode": "owner"
-    },
-    "Tensorflow": {
-      "months": {
-        "2026-10": 6,
-        "2026-09": 14,
-        "2026-08": 8,
-        "2026-07": 8
-      },
-      "total": 36,
-      "first": "2026-07",
-      "last": "2026-10",
-      "mode": "owner"
-    },
-    "camptel-ai": {
-      "months": {
-        "2026-08": 1,
-        "2026-07": 16
-      },
-      "total": 17,
-      "first": "2026-07",
-      "last": "2026-08",
-      "mode": "owner"
-    },
-    "Sportify-Web-API": {
-      "months": {
-        "2026-04": 1,
-        "2025-07": 4
-      },
-      "total": 5,
-      "first": "2025-07",
-      "last": "2026-04",
-      "mode": "owner"
-    },
-    "MSBTE-Result-Fetcher": {
-      "months": {
-        "2026-07": 3
-      },
-      "total": 3,
-      "first": "2026-07",
-      "last": "2026-07",
-      "mode": "owner"
-    },
-    "GeoGuide": {
-      "months": {
-        "2026-07": 2,
-        "2026-06": 3,
-        "2025-07": 3,
-        "2025-06": 1,
-        "2025-04": 1,
-        "2025-03": 2,
-        "2025-02": 10,
-        "2025-01": 3
-      },
-      "total": 25,
       "first": "2025-01",
-      "last": "2026-07",
-      "mode": "owner"
-    },
-    "ML-": {
-      "months": {
-        "2026-07": 1,
-        "2026-06": 1
-      },
-      "total": 2,
-      "first": "2026-06",
-      "last": "2026-07",
+      "last": "2025-02",
       "mode": "owner"
     },
     "PlantIQ": {
@@ -212,27 +20,13 @@
       "last": "2025-02",
       "mode": "owner"
     },
-    "QuizApp": {
+    "ConeectLink": {
       "months": {
-        "2025-02": 1,
-        "2025-01": 2
+        "2025-06": 7
       },
-      "total": 3,
-      "first": "2025-01",
-      "last": "2025-02",
-      "mode": "owner"
-    },
-    "CropIQ-Web-Portal": {
-      "months": {
-        "2026-09": 5,
-        "2026-08": 7,
-        "2026-07": 12,
-        "2026-06": 5,
-        "2026-05": 7
-      },
-      "total": 36,
-      "first": "2026-05",
-      "last": "2026-09",
+      "total": 7,
+      "first": "2025-06",
+      "last": "2025-06",
       "mode": "owner"
     },
     "Hotel-Management-Application---StayEase": {
@@ -244,6 +38,16 @@
       "total": 5,
       "first": "2025-04",
       "last": "2025-09",
+      "mode": "owner"
+    },
+    "Sportify-Web-API": {
+      "months": {
+        "2026-04": 1,
+        "2025-07": 4
+      },
+      "total": 5,
+      "first": "2025-07",
+      "last": "2026-04",
       "mode": "owner"
     },
     "SeatWise": {
@@ -265,6 +69,31 @@
       "total": 12,
       "first": "2026-06",
       "last": "2026-06",
+      "mode": "owner"
+    },
+    "GeoGuide": {
+      "months": {
+        "2026-07": 2,
+        "2026-06": 3,
+        "2025-07": 3,
+        "2025-06": 1,
+        "2025-04": 1,
+        "2025-03": 2,
+        "2025-02": 10,
+        "2025-01": 3
+      },
+      "total": 25,
+      "first": "2025-01",
+      "last": "2026-07",
+      "mode": "owner"
+    },
+    "MSBTE-Result-Fetcher": {
+      "months": {
+        "2026-07": 3
+      },
+      "total": 3,
+      "first": "2026-07",
+      "last": "2026-07",
       "mode": "owner"
     },
     "Blog-App": {
@@ -306,6 +135,36 @@
       "last": "2026-07",
       "mode": "owner"
     },
+    "Data-Science": {
+      "months": {
+        "2026-07": 1,
+        "2026-06": 7
+      },
+      "total": 8,
+      "first": "2026-06",
+      "last": "2026-07",
+      "mode": "owner"
+    },
+    "Kepler-404": {
+      "months": {
+        "2026-07": 7,
+        "2026-06": 4
+      },
+      "total": 11,
+      "first": "2026-06",
+      "last": "2026-07",
+      "mode": "owner"
+    },
+    "camptel-ai": {
+      "months": {
+        "2026-08": 1,
+        "2026-07": 16
+      },
+      "total": 17,
+      "first": "2026-07",
+      "last": "2026-08",
+      "mode": "owner"
+    },
     "PayNow": {
       "months": {
         "2026-07": 11,
@@ -316,23 +175,286 @@
       "last": "2026-07",
       "mode": "contributor"
     },
+    "typegpu-inspector": {
+      "months": {},
+      "total": 0,
+      "first": "2026-08-28",
+      "last": "2026-08-27",
+      "mode": "contributor"
+    },
     "LifeLensIQ-App": {
       "months": {
-        "2026-08": 29
+        "2026-08": 5
       },
-      "total": 29,
+      "total": 5,
       "first": "2026-08",
-      "last": "2026-08",
+      "last": "2026-08-29",
       "mode": "owner"
     },
     "Chatrix": {
       "months": {
-        "2026-08": 16,
+        "2026-08": 11,
         "2026-07": 44
       },
-      "total": 60,
+      "total": 55,
       "first": "2026-07",
-      "last": "2026-08",
+      "last": "2026-08-30",
+      "mode": "owner"
+    },
+    "SIH-Internal": {
+      "months": {
+        "2026-09": 2
+      },
+      "total": 2,
+      "first": "2026-09",
+      "last": "2026-09-01",
+      "mode": "owner"
+    },
+    "testingmantis": {
+      "months": {},
+      "total": 0,
+      "first": "2026-09-06",
+      "last": "2026-09-06",
+      "mode": "contributor"
+    },
+    "opensourceui": {
+      "months": {},
+      "total": 0,
+      "first": "2026-09-09",
+      "last": "2026-09-06",
+      "mode": "contributor"
+    },
+    "Resolvance": {
+      "months": {
+        "2026-08": 2,
+        "2026-09": 32
+      },
+      "total": 34,
+      "first": "2026-08",
+      "last": "2026-09-12",
+      "mode": "owner"
+    },
+    "Notes-Application-using-JavaFX": {
+      "months": {
+        "2026-09": 1,
+        "2026-07": 5,
+        "2026-06": 1,
+        "2026-05": 1,
+        "2025-09": 1,
+        "2025-07": 2,
+        "2025-06": 1,
+        "2025-05": 3,
+        "2025-01": 1,
+        "2024-12": 3
+      },
+      "total": 19,
+      "first": "2024-12",
+      "last": "2026-09-14",
+      "mode": "owner"
+    },
+    "CropIQ-Web-Portal": {
+      "months": {
+        "2026-09": 5,
+        "2026-07": 12,
+        "2026-06": 5,
+        "2026-05": 7
+      },
+      "total": 29,
+      "first": "2026-05",
+      "last": "2026-09-24",
+      "mode": "owner"
+    },
+    "Offline-Mesh-Communication-Android-Application": {
+      "months": {
+        "2026-09": 15
+      },
+      "total": 15,
+      "first": "2026-09",
+      "last": "2026-09-26",
+      "mode": "owner"
+    },
+    "taichi": {
+      "months": {},
+      "total": 0,
+      "first": "2026-10-26",
+      "last": "2026-10-05",
+      "mode": "contributor"
+    },
+    "Tensorflow": {
+      "months": {
+        "2026-09": 12,
+        "2026-10": 4,
+        "2026-07": 8
+      },
+      "total": 24,
+      "first": "2026-07",
+      "last": "2026-10-08",
+      "mode": "owner"
+    },
+    "KAN": {
+      "months": {},
+      "total": 0,
+      "first": "2026-10-10",
+      "last": "2026-10-10",
+      "mode": "owner"
+    },
+    "Smart-City-Traffic-Forcasting": {
+      "months": {
+        "2026-10": 7
+      },
+      "total": 7,
+      "first": "2026-10",
+      "last": "2026-10-11",
+      "mode": "owner"
+    },
+    "AURA-AGI": {
+      "months": {},
+      "total": 0,
+      "first": "2026-09",
+      "last": "2026-10-15",
+      "mode": "owner"
+    },
+    "AMD-NR---OptiScaler": {
+      "months": {},
+      "total": 0,
+      "first": "2026-10-25",
+      "last": "2026-10-31",
+      "mode": "contributor"
+    },
+    "REWO-LANDER": {
+      "months": {},
+      "total": 0,
+      "first": "2026-11-13",
+      "last": "2026-11-08",
+      "mode": "contributor"
+    },
+    "Edge-Optimized-POS-Analytics": {
+      "months": {},
+      "total": 0,
+      "first": "2026-11",
+      "last": "2026-11-09",
+      "mode": "contributor"
+    },
+    "openclaw": {
+      "months": {},
+      "total": 0,
+      "first": "2026-11-11",
+      "last": "2026-11-11",
+      "mode": "contributor"
+    },
+    "trips-ci": {
+      "months": {},
+      "total": 0,
+      "first": "2026-12-18",
+      "last": "2026-11-19",
+      "mode": "contributor"
+    },
+    "wasmdroid": {
+      "months": {},
+      "total": 0,
+      "first": "2026-12-19",
+      "last": "2026-12-13",
+      "mode": "contributor"
+    },
+    "Shreyas-Pawar-Portfolio": {
+      "months": {
+        "2026-08": 9,
+        "2026-09": 13,
+        "2026-10": 2,
+        "2026-11": 2,
+        "2026-12": 18
+      },
+      "total": 44,
+      "first": "2026-08-05",
+      "last": "2026-12-13",
+      "mode": "owner"
+    },
+    "sculta": {
+      "months": {},
+      "total": 0,
+      "first": "2026-12-19",
+      "last": "2026-12-14",
+      "mode": "contributor"
+    },
+    "ShreyasP10": {
+      "months": {},
+      "total": 0,
+      "first": "2023-07-02",
+      "last": "2026-12-14",
+      "mode": "owner"
+    },
+    "charger-watch": {
+      "months": {
+        "2026-12": 14
+      },
+      "total": 14,
+      "first": "2026-12-15",
+      "last": "2026-12-15",
+      "mode": "owner"
+    },
+    "wireless-battery": {
+      "months": {},
+      "total": 0,
+      "first": "2026-12-15",
+      "last": "2026-12-16",
+      "mode": "contributor"
+    },
+    "LifeLensIQ-Web": {
+      "months": {
+        "2026-08": 10,
+        "2026-09": 18,
+        "2026-10": 1,
+        "2026-11": 21,
+        "2026-12": 5
+      },
+      "total": 55,
+      "first": "2026-08",
+      "last": "2026-12-20",
+      "mode": "owner"
+    },
+    "Asynchronous-Camera-Reprojection": {
+      "months": {},
+      "total": 0,
+      "first": "2026-12-21",
+      "last": "2026-12-21",
+      "mode": "owner"
+    },
+    "Checkerboard-Rendering": {
+      "months": {},
+      "total": 0,
+      "first": "2026-09",
+      "last": "2026-12-21",
+      "mode": "contributor"
+    },
+    "plannotator": {
+      "months": {},
+      "total": 0,
+      "first": "2026-12-22",
+      "last": "2026-12-22",
+      "mode": "contributor"
+    },
+    "agent-infra-benchmarking": {
+      "months": {},
+      "total": 0,
+      "first": "2026-12-21",
+      "last": "2026-12-22",
+      "mode": "contributor"
+    },
+    "Real-time-PCB-defect-detection-with-cited-IPC-A-610-and-BOM-rework-guidance-by-traceable-evidence": {
+      "months": {},
+      "total": 0,
+      "first": "2026-12-17",
+      "last": "2026-12-22",
+      "mode": "contributor"
+    },
+    "ML-": {
+      "months": {
+        "2026-07": 1,
+        "2026-06": 1
+      },
+      "total": 2,
+      "first": "2026-06",
+      "last": "2026-07",
       "mode": "owner"
     }
   }

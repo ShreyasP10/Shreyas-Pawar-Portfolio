@@ -46,10 +46,29 @@ export interface EntryStatus {
   last: string | null
 }
 
+// Manual status pins from the project owner. These win over the
+// commit-recency derivation so a project can be marked done/in-progress
+// deliberately (e.g. portfolio shipped, new Dec 2026 starts still under way).
+export const PINNED_STATUSES: Record<string, TimelineStatus> = {
+  // Completed
+  'Shreyas-Pawar-Portfolio': 'done',
+  'LifeLensIQ-Web': 'done',
+  'LifeLensIQ-App': 'done',
+  stryva: 'done',
+  cropiq: 'done',
+  'CropIQ-Web-Portal': 'done',
+  // In progress
+  'Real-time-PCB-defect-detection-with-cited-IPC-A-610-and-BOM-rework-guidance-by-traceable-evidence': 'now',
+  Public: 'now',
+  'Asynchronous-Camera-Reprojection': 'now',
+  'DWT-UNet-Based-Automated-Skull-Stripping-and-GM-WM-CSF-Segmentation-of-Brain-MRI': 'now',
+  'charger-watch': 'now',
+}
+
 /** New projects are planned for 7 days after their first commit; anything
  *  with a commit in the last 5 days is also in progress. Everything without a
  *  recent commit is done. A planned project can therefore also be in progress
- *  or done. */
+ *  or done. Pinned statuses (above) always win. */
 export function statusesForEntry(
   entry: TimelineEntry,
   asOf = TIMELINE_AS_OF,
@@ -57,6 +76,12 @@ export function statusesForEntry(
 ): EntryStatus {
   if (!entry.project) {
     return { statuses: [entry.status], first: null, last: null }
+  }
+
+  const pinned = PINNED_STATUSES[entry.project]
+  if (pinned) {
+    const repo = repos[entry.project]
+    return { statuses: [pinned], first: repo?.first ?? null, last: repo?.last ?? null }
   }
 
   const repo = repos[entry.project]
